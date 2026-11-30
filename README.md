@@ -128,7 +128,7 @@ The eleven personas are `tradeops`, `examiner`, `examlead`, `headops`, `sharia`,
 
 After the demo is deployed, the user exeprience for an examiner would be like below :
 
-<video src="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/assets/HP-2-user-journey.mp4" controls width="720"></video>
+![HP-2 scenario - examiner experience](Assets\HP-2-user-journey.gif)
 
 ## What was measured
 
@@ -268,7 +268,5 @@ The Microsoft Azure architecture icons in the schematics are Microsoft material 
 ## Licence
 
 [MIT](LICENSE) for original code, scripts and text. Third-party material is excluded, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-
 
 <upload-id></upload>
