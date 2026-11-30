@@ -67,11 +67,11 @@ The six agents are five specialists and `tf-supervisor`, which summarises a case
 
 Each agent version is meant to be treated as a model: registered, pinned, validated, run in shadow, monitored through examiner overrides, with a kill switch. The figure shows that design. The demo implements the per-agent stop and re-arm control (two of three kill-switch layers; identity disable is not implemented) and the `modelowner` persona. It does not claim the registry, the evaluation pipeline, shadow runs or periodic tests (see the [deviation register](Demo/docs/architecture/deviations.md)).
 
-![Workflow for one presentation, with parallel checks, four human gates and legal clocks](article/assets/figure-3-presentation-workflow.png)
+![Workflow for one presentation, with parallel checks, four human gates and legal clocks](Article/assets/figure-3-presentation-workflow.png)
 
 ## Architecture
 
-![Proof-of-concept deployment architecture](article/assets/figure-simplified-architecture.png)
+![Proof-of-concept deployment architecture](Article/assets/figure-simplified-architecture.png)
 
 The Azure icons in the figure are Microsoft material. They are not covered by the MIT licence; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
