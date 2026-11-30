@@ -134,7 +134,7 @@ After the demo is deployed, the user exeprience for an examiner would be like be
 
 After having deployed the POC in Sweden Central, backed by GPT-5.1 deployments as Global, and from the dataset embedded in the repository, that you can use yourself if needed, we get the following results. from a few sets of runs. They are prototype figures on synthetic data, from one run per scenario, not results from a production deployment, and they don't predict the performance of any other deployment.
 
-![Stacked horizontal bars for scenarios HP-1, HP-2 and HP-4 showing extraction, examination and release time in seconds, with human gate sign-off shown as an open-ended green tail that is not counted](https://file+.vscode-resource.vscode-cdn.net/c%3A/Users/bapho/Repositories/multi-agent-trade-finance-examination/Article/assets/prototype-phase-chart.png)
+![Stacked horizontal bars for scenarios HP-1, HP-2 and HP-4 showing extraction, examination and release time in seconds, with human gate sign-off shown as an open-ended green tail that is not counted](Article/assets/prototype-phase-chart.png)
 
 *Figure 2.3. Measured agent and system time per scenario in the prototype, one run each on synthetic documents; human sign-off at the gates comes on top.*
 
