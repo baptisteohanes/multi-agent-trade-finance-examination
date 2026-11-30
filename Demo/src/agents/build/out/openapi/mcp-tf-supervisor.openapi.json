@@ -1,0 +1,234 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-supervisor tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-supervisor (product tf-supervisor). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-supervisor."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-supervisor"
+    }
+  ],
+  "paths": {
+    "/get_case_state": {
+      "post": {
+        "operationId": "get_case_state",
+        "summary": "get_case_state",
+        "description": "Get the role-neutral state of this presentation: state, applicable gates and their status, the clocks the workflow computed (banking day reached, banking days left, deadline, escalations sent), counts of findings by status, pending field reviews and agent step statuses. Contains no screening detail and no customer names. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "banking_day": {
+                      "type": "integer",
+                      "description": ""
+                    },
+                    "banking_days_left": {
+                      "type": "integer",
+                      "description": ""
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "escalations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "integer",
+                            "description": ""
+                          },
+                          "sent_at": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "level",
+                          "sent_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "gates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gate": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "applicable": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "not_started",
+                              "pending",
+                              "approved",
+                              "rejected",
+                              "referred"
+                            ],
+                            "description": "One of: not_started, pending, approved, rejected, referred."
+                          },
+                          "waiting_since": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "role": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "gate",
+                          "applicable",
+                          "status",
+                          "waiting_since",
+                          "role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "findings": {
+                      "type": "object",
+                      "properties": {
+                        "proposed": {
+                          "type": "integer",
+                          "description": ""
+                        },
+                        "accepted": {
+                          "type": "integer",
+                          "description": ""
+                        },
+                        "edited": {
+                          "type": "integer",
+                          "description": ""
+                        },
+                        "rejected": {
+                          "type": "integer",
+                          "description": ""
+                        }
+                      },
+                      "required": [
+                        "proposed",
+                        "accepted",
+                        "edited",
+                        "rejected"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "field_reviews_pending": {
+                      "type": "integer",
+                      "description": ""
+                    },
+                    "agent_steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "agent": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "started_at": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "ended_at": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "agent",
+                          "status",
+                          "started_at",
+                          "ended_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "elapsed_minutes": {
+                      "type": "integer",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "banking_day",
+                    "banking_days_left",
+                    "deadline_at",
+                    "escalations",
+                    "gates",
+                    "findings",
+                    "field_reviews_pending",
+                    "agent_steps",
+                    "elapsed_minutes"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

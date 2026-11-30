@@ -1,0 +1,17 @@
+{
+  "dataset": "commodity_prices",
+  "label": "SYNTHETIC reference prices for the TBML over/under-invoicing band check; not market prices.",
+  "maps_to": "scr.commodity_price (hs_code, unit, currency, reference_price, band_pct)",
+  "rows": [
+    {"hs_code": "690721", "unit": "m2", "currency": "USD", "reference_price": 11.50, "band_pct": 30.0},
+    {"hs_code": "400942", "unit": "pcs", "currency": "USD", "reference_price": 42.00, "band_pct": 25.0},
+    {"hs_code": "851713", "unit": "pcs", "currency": "USD", "reference_price": 210.00, "band_pct": 25.0},
+    {"hs_code": "520811", "unit": "m", "currency": "USD", "reference_price": 2.10, "band_pct": 30.0},
+    {"hs_code": "090111", "unit": "kg", "currency": "USD", "reference_price": 4.80, "band_pct": 25.0},
+    {"hs_code": "100630", "unit": "kg", "currency": "USD", "reference_price": 1.15, "band_pct": 25.0},
+    {"hs_code": "841370", "unit": "pcs", "currency": "USD", "reference_price": 2400.00, "band_pct": 25.0},
+    {"hs_code": "220421", "unit": "l", "currency": "USD", "reference_price": 9.50, "band_pct": 40.0},
+    {"hs_code": "520512", "unit": "kg", "currency": "USD", "reference_price": 3.40, "band_pct": 30.0},
+    {"hs_code": "630260", "unit": "pcs", "currency": "USD", "reference_price": 6.20, "band_pct": 30.0}
+  ]
+}

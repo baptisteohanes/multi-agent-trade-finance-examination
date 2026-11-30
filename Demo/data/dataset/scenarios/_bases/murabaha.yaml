@@ -1,0 +1,30 @@
+# Murabaha base: an Islamic-structured credit. The bank buys from the supplier and sells to the customer on Murabaha terms.
+# The recorded events (tfs.murabaha_event) and the supporting documents carry the same dates; both come from this one definition.
+base: std
+
+credit:
+  product: murabaha
+  applicant: APP-005
+  required_documents: [commercial_invoice, bill_of_lading, packing_list, certificate_of_origin, insurance_document, inspection_certificate]
+
+documents:
+  items:
+    - {key: commercial_invoice,     type: commercial_invoice,     variant: digital, lang: bilingual}
+    - {key: bill_of_lading,         type: bill_of_lading,         variant: digital, lang: bilingual}
+    - {key: packing_list,           type: packing_list,           variant: scan,    lang: bilingual}
+    - {key: certificate_of_origin,  type: certificate_of_origin,  variant: digital, lang: bilingual}
+    - {key: insurance_document,     type: insurance_document,     variant: digital, lang: bilingual}
+    - {key: inspection_certificate, type: inspection_certificate, variant: scan,    lang: en}
+
+murabaha:
+  profit_pct: "6.0"
+  profit_basis: fixed lump sum agreed at the time of sale
+  payment_terms: single payment 180 days after the sale date
+  late_payment_clause: "Late payment: the customer undertakes to donate to charity an amount equal to the delay; nothing is payable to the bank."
+  supplier_relationship: independent of the customer
+  agency: none
+  events:
+    - {type: PROMISE,    date: {offset_days: -26}}
+    - {type: PURCHASE,   date: {offset_days: -19}}
+    - {type: POSSESSION, date: {offset_days: -7}}
+    - {type: SALE,       date: {offset_days: -1}}

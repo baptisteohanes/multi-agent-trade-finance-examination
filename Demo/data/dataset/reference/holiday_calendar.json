@@ -1,0 +1,26 @@
+{
+  "dataset": "holiday_calendar",
+  "label": "SYNTHETIC banking calendar for the demo (Dubai, Saturday and Sunday weekend). Fixed-date holidays are authored from public information. Islamic holiday dates depend on moon sighting and are ESTIMATES (est = true); a real bank would load the official circular. Do not use for any real settlement date.",
+  "maps_to": {
+    "place": "dir.calendar_place (place, time_zone, weekend_days, coverage_from, coverage_to, label)",
+    "holidays": "dir.holiday_calendar (place, calendar_date, name, is_banking_day)"
+  },
+  "place": {"place": "Dubai", "time_zone": "Asia/Dubai", "weekend_days": "SAT,SUN", "coverage_from": "2026-08-01", "coverage_to": "2027-07-31",
+            "label": "Dubai (Saturday and Sunday weekend); synthetic holiday table, Islamic dates estimated"},
+  "coverage_rule": "A run date is accepted when run_date - 30 days >= coverage_from and run_date + 90 days <= coverage_to, i.e. run dates from 2026-08-31 to 2027-05-02.",
+  "holidays": [
+    {"date": "2026-08-25", "name": "Prophet's Birthday (estimated)", "est": true},
+    {"date": "2026-12-02", "name": "National Day", "est": false},
+    {"date": "2026-12-03", "name": "National Day holiday", "est": false},
+    {"date": "2027-01-01", "name": "New Year's Day", "est": false},
+    {"date": "2027-03-09", "name": "Eid al-Fitr holiday, day 1 (estimated)", "est": true},
+    {"date": "2027-03-10", "name": "Eid al-Fitr holiday, day 2 (estimated)", "est": true},
+    {"date": "2027-03-11", "name": "Eid al-Fitr holiday, day 3 (estimated)", "est": true},
+    {"date": "2027-03-12", "name": "Eid al-Fitr holiday, day 4 (estimated)", "est": true},
+    {"date": "2027-05-14", "name": "Arafat Day holiday (estimated)", "est": true},
+    {"date": "2027-05-17", "name": "Eid al-Adha holiday, day 1 (estimated)", "est": true},
+    {"date": "2027-05-18", "name": "Eid al-Adha holiday, day 2 (estimated)", "est": true},
+    {"date": "2027-05-19", "name": "Eid al-Adha holiday, day 3 (estimated)", "est": true},
+    {"date": "2027-06-07", "name": "Islamic New Year holiday (estimated)", "est": true}
+  ]
+}

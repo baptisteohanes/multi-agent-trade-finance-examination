@@ -1,0 +1,681 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-examination tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-examination (product tf-examination). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-examination."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-examination"
+    }
+  ],
+  "paths": {
+    "/get_credit_terms": {
+      "post": {
+        "operationId": "get_credit_terms",
+        "summary": "get_credit_terms",
+        "description": "Get the terms of this presentation's letter of credit as issued and amended, field by field with MT700 tags (for example 45A, 46A, 47A, 48), and the status of each amendment (accepted, pending or rejected by the beneficiary). Also returns the parties: applicant_name (the applicant's name) and beneficiary_id (the beneficiary's identifier in the bank's records; no beneficiary name). Free-text terms are returned in untrusted_* fields. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "credit_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "rules": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "applicant_name": {
+                      "type": "string",
+                      "description": "The applicant's name as recorded on the credit. Third-party data."
+                    },
+                    "beneficiary_id": {
+                      "type": "string",
+                      "description": "The beneficiary's identifier in the bank's records, not a name. Empty when the credit has none."
+                    },
+                    "amount": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "currency": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "tolerance_plus_percent": {
+                      "type": "number",
+                      "description": ""
+                    },
+                    "tolerance_minus_percent": {
+                      "type": "number",
+                      "description": ""
+                    },
+                    "expiry_date": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "expiry_place": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "latest_shipment_date": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "untrusted_fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "tag": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "item": {
+                            "type": "integer",
+                            "description": ""
+                          },
+                          "untrusted_text": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "tag",
+                          "item",
+                          "untrusted_text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "amendments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "number": {
+                            "type": "integer",
+                            "description": ""
+                          },
+                          "date": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "untrusted_changes": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "number",
+                          "date",
+                          "status",
+                          "untrusted_changes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "credit_ref",
+                    "rules",
+                    "applicant_name",
+                    "beneficiary_id",
+                    "amount",
+                    "currency",
+                    "tolerance_plus_percent",
+                    "tolerance_minus_percent",
+                    "expiry_date",
+                    "expiry_place",
+                    "latest_shipment_date",
+                    "untrusted_fields",
+                    "amendments"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/get_extracted_fields": {
+      "post": {
+        "operationId": "get_extracted_fields",
+        "summary": "get_extracted_fields",
+        "description": "Get the extracted fields of this presentation's documents, with value, original text, translation, page, confidence and review status (accepted, confirmed or corrected). Fields pending review are excluded from the output and reported only as document and field ids in blocked_by_pending_fields; their number is the length of that list. Pass document_id to read one document, or an empty string for all. Text values are third-party data. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^([0-9a-fA-F-]{36})?$",
+                    "description": "One document id (a GUID), or empty for all documents. At most 36 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "document_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "document_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "document_type": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "field_id": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "present": {
+                                  "type": "boolean",
+                                  "description": ""
+                                },
+                                "untrusted_value": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "untrusted_original_text": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "translation": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "page": {
+                                  "type": "integer",
+                                  "description": ""
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "description": ""
+                                },
+                                "review_status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "accepted",
+                                    "confirmed",
+                                    "corrected"
+                                  ],
+                                  "description": "One of: accepted, confirmed, corrected."
+                                }
+                              },
+                              "required": [
+                                "field_id",
+                                "present",
+                                "untrusted_value",
+                                "untrusted_original_text",
+                                "translation",
+                                "page",
+                                "confidence",
+                                "review_status"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "document_id",
+                          "document_type",
+                          "fields"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "blocked_by_pending_fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "document_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "field_id": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "document_id",
+                          "field_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Fields pending review, excluded from this output: ids only."
+                    }
+                  },
+                  "required": [
+                    "documents",
+                    "blocked_by_pending_fields"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/search_rulebook": {
+      "post": {
+        "operationId": "search_rulebook",
+        "summary": "search_rulebook",
+        "description": "Search the rulebook snapshot pinned for this step: UCP600, ISBP821, EUCP21 and BANK_POLICY. Returns up to eight passages with passage_id, source, clause, title and licensed text. Cite only passage ids returned here. The snapshot is chosen by the service; you cannot select another. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300,
+                    "pattern": "\\S",
+                    "description": "Specific query: document type plus issue. 1 to 300 characters."
+                  },
+                  "sources": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "pattern": "^[A-Za-z0-9_, ]*$",
+                    "description": "Comma-separated subset of UCP600,ISBP821,EUCP21,BANK_POLICY; empty for all. Any other source is refused. At most 100 characters."
+                  },
+                  "top": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8,
+                    "description": "Number of passages wanted. 1 to 8."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "query",
+                  "sources",
+                  "top"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "snapshot_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "passages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "passage_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "source": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "clause": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "version": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "licence_ref": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "passage_id",
+                          "source",
+                          "clause",
+                          "title",
+                          "text",
+                          "version",
+                          "licence_ref"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "snapshot_id",
+                    "passages"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/check_citations": {
+      "post": {
+        "operationId": "check_citations",
+        "summary": "check_citations",
+        "description": "Run the deterministic citation checker on draft findings: every cited clause must exist in the pinned snapshot with the passage id given, and every quote must appear in the extracted text of the document named. Returns valid or the errors per finding. Read-only. Array elements (property without a type = string; all required unless marked `?`; no extras): findings: {finding_id,citations:{source,clause,passage_id}[],evidence:{document_id,page:integer,quote}[]}[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "findings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "finding_id": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "type": "string",
+                                "description": ""
+                              },
+                              "clause": {
+                                "type": "string",
+                                "description": ""
+                              },
+                              "passage_id": {
+                                "type": "string",
+                                "description": ""
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "clause",
+                              "passage_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": ""
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "document_id": {
+                                "type": "string",
+                                "description": ""
+                              },
+                              "page": {
+                                "type": "integer",
+                                "description": ""
+                              },
+                              "quote": {
+                                "type": "string",
+                                "description": ""
+                              }
+                            },
+                            "required": [
+                              "document_id",
+                              "page",
+                              "quote"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": ""
+                        }
+                      },
+                      "required": [
+                        "finding_id",
+                        "citations",
+                        "evidence"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": ""
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "findings"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "finding_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "valid": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "errors": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "enum": [
+                                    "CLAUSE_NOT_IN_SNAPSHOT",
+                                    "PASSAGE_CLAUSE_MISMATCH",
+                                    "QUOTE_NOT_FOUND",
+                                    "DOCUMENT_NOT_IN_PRESENTATION",
+                                    "MISSING_UCP",
+                                    "MISSING_ISBP"
+                                  ],
+                                  "description": "One of: CLAUSE_NOT_IN_SNAPSHOT, PASSAGE_CLAUSE_MISMATCH, QUOTE_NOT_FOUND, DOCUMENT_NOT_IN_PRESENTATION, MISSING_UCP, MISSING_ISBP."
+                                },
+                                "detail": {
+                                  "type": "string",
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "detail"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "finding_id",
+                          "valid",
+                          "errors"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

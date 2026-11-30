@@ -1,0 +1,58 @@
+# CS22 demo: files that are never committed. Probe outputs have their own rules in scripts/probes/.gitignore.
+
+# azd environments and everything generated per deployment (env values, the Entra object-ID manifest, state)
+.azure/
+entra-objects.json
+*.manifest.json
+
+# credentials and local settings: nothing secret is ever written into the repository
+.env
+.env.*
+!.env.example
+local.settings.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.publishsettings
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.python_packages/
+
+# Node (workbench SPA)
+node_modules/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# build staging (image contexts, function packages, bicep build output)
+.build/
+*.zip
+dist/
+*.bicep.json
+
+# scenario-run evidence written by the runner and the skeleton harness (traces, recordings, per-run logs)
+tests/e2e/runs/
+scripts/smoke/runs/
+scripts/skeleton/runs/
+*.har
+*.trace.zip
+
+# editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

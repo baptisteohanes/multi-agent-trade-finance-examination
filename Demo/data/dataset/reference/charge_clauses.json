@@ -1,0 +1,26 @@
+{
+  "label": "SYNTHETIC test vectors (invented clauses, no real credit)",
+  "maps_to": "tfs.lc_master.field_71d_text -> payment instruction charge_bearer",
+  "_comment": "SYNTHETIC. Shared test vectors for the credit's charges clause (MT700 field 71D) -> payment instruction charge_bearer (ISO 20022 ChargeBearer). The product rule (Demo/src/common/tfdemo_common/charges.py) and the independent oracle (Demo/data/generator/tfdemo_dataset/oracle.py) are both tested against this table, so the two cannot drift apart. bearer null = the clause is present but cannot be mapped: a person decides (the release agent returns needs_human).",
+  "default_when_absent": "SHAR",
+  "rows": [
+    {"id": "shared-outside-country", "clause": "ALL BANKING CHARGES OUTSIDE THE ISSUING BANK'S COUNTRY ARE FOR THE BENEFICIARY'S ACCOUNT", "bearer": "SHAR", "basis": "split"},
+    {"id": "shared-outside-country-of-bank", "clause": "CHARGES OUTSIDE OF THE COUNTRY OF THE ISSUING BANK ARE FOR THE BENEFICIARY.", "bearer": "SHAR", "basis": "split"},
+    {"id": "shared-mixed-case-curly-apostrophes", "clause": "All banking charges outside the issuing bank\u2019s country are for the beneficiary\u2019s account", "bearer": "SHAR", "basis": "split"},
+    {"id": "shared-own-bank", "clause": "EACH PARTY PAYS THE CHARGES OF ITS OWN BANK", "bearer": "SHAR", "basis": "split"},
+    {"id": "applicant-all", "clause": "ALL CHARGES ARE FOR THE APPLICANT'S ACCOUNT", "bearer": "DEBT", "basis": "applicant_account"},
+    {"id": "applicant-ordering-party", "clause": "ALL BANKING CHARGES, INCLUDING THOSE OF THE ISSUING BANK, ARE FOR THE ACCOUNT OF THE ORDERING PARTY", "bearer": "DEBT", "basis": "applicant_account"},
+    {"id": "applicant-commissions", "clause": "ALL COMMISSIONS AND CHARGES ARE FOR THE ACCOUNT OF THE APPLICANT", "bearer": "DEBT", "basis": "applicant_account"},
+    {"id": "beneficiary-all", "clause": "ALL CHARGES ARE FOR THE BENEFICIARY'S ACCOUNT", "bearer": "CRED", "basis": "beneficiary_account"},
+    {"id": "beneficiary-for-account-of", "clause": "ALL BANK CHARGES ARE FOR ACCOUNT OF BENEFICIARY", "bearer": "CRED", "basis": "beneficiary_account"},
+    {"id": "absent-null", "clause": null, "bearer": "SHAR", "basis": "absent_default"},
+    {"id": "absent-empty", "clause": "", "bearer": "SHAR", "basis": "absent_default"},
+    {"id": "absent-blank", "clause": "   ", "bearer": "SHAR", "basis": "absent_default"},
+    {"id": "both-parties", "clause": "ALL CHARGES ARE FOR THE ACCOUNT OF THE APPLICANT AND THE BENEFICIARY", "bearer": null, "basis": "contradictory"},
+    {"id": "outside-country-for-applicant", "clause": "ALL CHARGES OUTSIDE THE ISSUING BANK'S COUNTRY ARE FOR THE APPLICANT'S ACCOUNT", "bearer": null, "basis": "contradictory"},
+    {"id": "conditional-except", "clause": "ALL CHARGES ARE FOR THE APPLICANT'S ACCOUNT EXCEPT THE BENEFICIARY'S BANK CHARGES", "bearer": null, "basis": "unmappable"},
+    {"id": "negated", "clause": "CHARGES ARE NOT FOR THE BENEFICIARY'S ACCOUNT", "bearer": null, "basis": "unmappable"},
+    {"id": "no-charges-wording", "clause": "DOCUMENTS MUST BE PRESENTED WITHIN 21 DAYS OF SHIPMENT", "bearer": null, "basis": "unmappable"},
+    {"id": "charges-no-party", "clause": "CHARGES AS PER BANK TARIFF", "bearer": null, "basis": "unmappable"}
+  ]
+}

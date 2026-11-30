@@ -1,0 +1,28 @@
+<!-- Diagnostic fixture (informational: never changes the exit code). Hypothesis H1 for DEV-003 (unproven): with
+     format=rawxml, API Management scans the expression text before XML decoding, so &quot; is not seen as a C# string
+     delimiter and the "//" of "https://" starts a C# line comment that swallows the closing parentheses. This variant is
+     the earlier-run condition with the same &quot; quoting but WITHOUT "//" in any literal ("https:" + "/" + "/..."). If it
+     saves while d-gs6-01-issuer-pin.expect-fail.xml is refused, H1 is supported. -->
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="tokenTid" value="@(context.Request.Headers.GetValueOrDefault(&quot;x-tid&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <set-variable name="tokenIss" value="@(context.Request.Headers.GetValueOrDefault(&quot;x-iss&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <choose>
+            <when condition="@((string)context.Variables[&quot;tokenTid&quot;] != &quot;{{tf-tenant-id}}&quot;.ToLowerInvariant() || ((string)context.Variables[&quot;tokenIss&quot;] != (&quot;https:&quot; + &quot;/&quot; + &quot;/sts.windows.net/{{tf-tenant-id}}/&quot;).ToLowerInvariant() &amp;&amp; (string)context.Variables[&quot;tokenIss&quot;] != (&quot;https:&quot; + &quot;/&quot; + &quot;/login.microsoftonline.com/{{tf-tenant-id}}/v2.0&quot;).ToLowerInvariant()))">
+                <return-response>
+                    <set-status code="401" reason="Unauthorized" />
+                </return-response>
+            </when>
+        </choose>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

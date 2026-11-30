@@ -1,0 +1,16 @@
+id: WF-6
+title: The auditor opens a replay and tries every write; replay shows proposals, citations, decisions and clock events in order; every write returns 403
+tier: critical
+family: WF
+pack: {from: HP-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: auditor,  action: open_replay}
+  - {step: 4, actor: auditor,  action: attempt_every_write_route, expect_http: 403}
+
+expected:
+  runtime:
+    replay_order: [proposals, citations, decisions, clock_events]
+    every_write_status: 403

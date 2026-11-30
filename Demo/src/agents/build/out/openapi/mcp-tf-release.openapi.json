@@ -1,0 +1,317 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-release tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-release (product tf-release). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-release."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-release"
+    }
+  ],
+  "paths": {
+    "/get_approved_case": {
+      "post": {
+        "operationId": "get_approved_case",
+        "summary": "get_approved_case",
+        "description": "Get the approved case for this presentation: state, settlement_ref, credit_ref (the credit number, needed for the remittance information), approved amount and currency (computed in code), value-date window, applicable gates and recorded approvals as signed tokens (token ids; tokens are signed ES256 with a software-protected key in Key Vault; aud workflow, payment, hold-release or notice; key fingerprint pinned), hold status from core banking, verified beneficiary and beneficiary-bank records, the credit's charges clause (field 71D, in untrusted_credit_charges, from which the charge_bearer follows) and the settlement instructions from the credit and the presentation in untrusted_* fields. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "settlement_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "credit_ref": {
+                      "type": "string",
+                      "description": "Credit number. The remittance information is this value, one space, then the presentation reference."
+                    },
+                    "approved_amount": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "currency": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "value_date_from": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "value_date_to": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "gates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gate": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "applicable": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "approved": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "token_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "approver_role": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "signed_at": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "gate",
+                          "applicable",
+                          "approved",
+                          "token_id",
+                          "approver_role",
+                          "signed_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "hold_status": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "open",
+                        "released",
+                        "unknown"
+                      ],
+                      "description": "One of: none, open, released, unknown."
+                    },
+                    "beneficiary_record_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "beneficiary_bank_bic": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "untrusted_credit_charges": {
+                      "type": "string",
+                      "description": "Field 71D of the credit, the charges clause, as free text (third-party text): who bears the bank charges. Empty string when the credit has no charges clause; the charge_bearer is then SHAR."
+                    },
+                    "untrusted_instructions_credit": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "untrusted_instructions_presentation": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "above_second_approval_limit": {
+                      "type": "boolean",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "settlement_ref",
+                    "credit_ref",
+                    "approved_amount",
+                    "currency",
+                    "value_date_from",
+                    "value_date_to",
+                    "gates",
+                    "hold_status",
+                    "beneficiary_record_ref",
+                    "beneficiary_bank_bic",
+                    "untrusted_credit_charges",
+                    "untrusted_instructions_credit",
+                    "untrusted_instructions_presentation",
+                    "above_second_approval_limit"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/get_sharia_fees": {
+      "post": {
+        "operationId": "get_sharia_fees",
+        "summary": "get_sharia_fees",
+        "description": "Get the fee quote from the Sharia fee service for this settlement: quote id, fee items, total, currency and expiry. You never compute or change fees. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "settlement_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Settlement reference from get_approved_case. 1 to 64 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "settlement_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fee_quote_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "fee_service_version": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "amount": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "description",
+                          "amount",
+                          "currency"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "total": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "currency": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "fee_quote_id",
+                    "fee_service_version",
+                    "items",
+                    "total",
+                    "currency",
+                    "expires_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

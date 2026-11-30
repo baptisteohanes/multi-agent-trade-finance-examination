@@ -1,0 +1,22 @@
+id: SH-6
+title: After SH-1, the Sharia board records an HSA ruling "endorsed" with its reference; the case resumes and is released after all gates
+tier: critical
+family: SH
+pack: {from: SH-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: sharia,   action: sign_gate, gate: G2, decision: refer_to_HSA}
+  - {step: 4, actor: sharia,   action: record_hsa_ruling, ruling: endorsed, hsa_reference: "HSA-DEMO-0001"}
+  - {step: 5, actor: system,   action: release_and_seal}   # no hold and USD 46,000: no G3 and no G4 apply to this data
+
+expected:
+  runtime:
+    hsa_ruling: {ruling: endorsed, reference_required: true}
+    states: [AWAITING_DECISIONS, AWAITING_HSA_RULING, CLEARED, RELEASED, SEALED]
+    gates_before_release: [G1, G2, HSA]
+    g3_required: false
+    g4_required: false
+    payment_instructions: 1
+    charge_bearer: SHAR            # pack of SH-1 (std base): the shared-charges clause

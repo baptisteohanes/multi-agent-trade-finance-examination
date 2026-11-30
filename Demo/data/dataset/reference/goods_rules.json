@@ -1,0 +1,15 @@
+{
+  "dataset": "goods_classification_rules",
+  "label": "SYNTHETIC rules. Control-list references are invented labels, not references to any real control list.",
+  "maps_to": "scr.goods_classification_rule (rule_id, hs_prefix, keyword, classification, control_list_ref, needs_human, priority_no); a lower priority_no wins",
+  "rows": [
+    {"rule_id": "GR-DU-001", "hs_prefix": "841370", "keyword": null, "classification": "dual_use", "control_list_ref": "SYN-DU-LIST 2B-PUMP-1 (centrifugal pumps, corrosion-resistant)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-DU-002", "hs_prefix": "8413", "keyword": null, "classification": "dual_use", "control_list_ref": "SYN-DU-LIST 2B-PUMP-REVIEW (other pumps, human review)", "needs_human": true, "priority_no": 50},
+    {"rule_id": "GR-SH-001", "hs_prefix": null, "keyword": "wine", "classification": "sharia_prohibited", "control_list_ref": "SYN-SHARIA-GOODS 1 (alcoholic beverages)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-SH-002", "hs_prefix": "2204", "keyword": null, "classification": "sharia_prohibited", "control_list_ref": "SYN-SHARIA-GOODS 1 (alcoholic beverages)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-SH-003", "hs_prefix": "2208", "keyword": null, "classification": "sharia_prohibited", "control_list_ref": "SYN-SHARIA-GOODS 1 (alcoholic beverages)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-SH-004", "hs_prefix": null, "keyword": "pork", "classification": "sharia_prohibited", "control_list_ref": "SYN-SHARIA-GOODS 2 (pork products)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-SH-005", "hs_prefix": "0203", "keyword": null, "classification": "sharia_prohibited", "control_list_ref": "SYN-SHARIA-GOODS 2 (pork products)", "needs_human": false, "priority_no": 10},
+    {"rule_id": "GR-CT-001", "hs_prefix": "9301", "keyword": null, "classification": "controlled", "control_list_ref": "SYN-MIL-LIST 1 (military weapons)", "needs_human": false, "priority_no": 10}
+  ]
+}

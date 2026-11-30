@@ -1,0 +1,2 @@
+# Default text handling. The byte-sensitive files (hashed or byte-compared outputs, shell scripts, Dockerfiles, lock files) are pinned to LF by Demo/.gitattributes.
+* text=auto

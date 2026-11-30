@@ -1,0 +1,10 @@
+azure-functions
+azure-functions-durable
+azure-identity
+azure-ai-projects>=2.0.0
+openai
+requests
+cryptography
+python-tds
+certifi
+pyodbc

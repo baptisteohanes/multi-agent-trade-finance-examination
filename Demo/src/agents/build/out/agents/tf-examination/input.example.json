@@ -1,0 +1,106 @@
+{
+  "envelope_version": "tf-envelope/1.0",
+  "task": "examine_presentation",
+  "presentation_ref": "PRS-2026-000123",
+  "step_id": "STEP-EXM-01",
+  "agent_version_expected": "tf-examination:1",
+  "credit_ref": "CR-2026-004512",
+  "corpus_snapshot_id": "rulebook-ucp-v1",
+  "checklist": {
+    "version": "chk-ucp-v1",
+    "items": [
+      {
+        "item_id": "C-01",
+        "title": "Every document required by 46A presented, in the originals and copies required",
+        "applies_to": [
+          "all"
+        ]
+      },
+      {
+        "item_id": "C-02",
+        "title": "Invoice issuer, addressee, currency and goods description",
+        "applies_to": [
+          "commercial_invoice"
+        ]
+      },
+      {
+        "item_id": "C-03",
+        "title": "Bill of lading carrier, signature, on-board notation, ports, originals, clauses",
+        "applies_to": [
+          "bill_of_lading"
+        ]
+      },
+      {
+        "item_id": "C-04",
+        "title": "Insurance issuer, date, amount, currency, risks and places",
+        "applies_to": [
+          "insurance_document"
+        ]
+      },
+      {
+        "item_id": "C-05",
+        "title": "Certificate of origin issuer and data",
+        "applies_to": [
+          "certificate_of_origin"
+        ]
+      },
+      {
+        "item_id": "C-06",
+        "title": "Draft drawee, amount and tenor",
+        "applies_to": [
+          "draft"
+        ]
+      },
+      {
+        "item_id": "C-07",
+        "title": "Data consistent across documents and with the credit",
+        "applies_to": [
+          "all"
+        ]
+      },
+      {
+        "item_id": "C-08",
+        "title": "Additional conditions (47A) and non-documentary conditions",
+        "applies_to": [
+          "all"
+        ]
+      }
+    ]
+  },
+  "prechecks": {
+    "version": "pre-v1",
+    "results": [
+      {
+        "check_id": "PC-EXPIRY",
+        "result": "pass",
+        "detail": "Presented on 2026-11-10 at the counters in Dubai; credit expires 2026-12-15 in Dubai."
+      },
+      {
+        "check_id": "PC-LATEST-SHIPMENT",
+        "result": "pass",
+        "detail": "On-board date 2026-10-12; latest shipment date 2026-10-31."
+      },
+      {
+        "check_id": "PC-PRESENTATION-PERIOD",
+        "result": "fail",
+        "detail": "Presented 29 calendar days after the on-board date; credit field 48 allows 21 days."
+      },
+      {
+        "check_id": "PC-AMOUNT-TOLERANCE",
+        "result": "pass",
+        "detail": "Invoice total within the credit amount; no tolerance used."
+      },
+      {
+        "check_id": "PC-CURRENCY",
+        "result": "pass",
+        "detail": "Invoice and draft in the credit currency."
+      },
+      {
+        "check_id": "PC-PARTIAL-SHIPMENT",
+        "result": "pass",
+        "detail": "One shipment on one bill of lading; the credit allows partial shipments."
+      }
+    ]
+  },
+  "correction": null
+}

@@ -1,0 +1,8 @@
+{
+  "envelope_version": "tf-envelope/1.0",
+  "task": "release_presentation",
+  "presentation_ref": "PRS-2026-000123",
+  "step_id": "STEP-REL-01",
+  "agent_version_expected": "tf-release:1",
+  "settlement_ref": "SET-2026-000877"
+}

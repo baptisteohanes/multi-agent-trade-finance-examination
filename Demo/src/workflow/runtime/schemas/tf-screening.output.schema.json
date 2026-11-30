@@ -1,0 +1,692 @@
+{
+  "type": "json_schema",
+  "name": "screening_result",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "enum": [
+          "tf-screening-output/1.0"
+        ]
+      },
+      "agent": {
+        "type": "string",
+        "enum": [
+          "tf-screening"
+        ]
+      },
+      "presentation_ref": {
+        "type": "string"
+      },
+      "step_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "needs_human",
+          "blocked",
+          "pending"
+        ]
+      },
+      "screening_moment": {
+        "type": "string",
+        "enum": [
+          "presentation",
+          "list_change",
+          "pre_release"
+        ]
+      },
+      "screening_status": {
+        "type": "string",
+        "enum": [
+          "complete",
+          "pending",
+          "error"
+        ]
+      },
+      "run": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publisher": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "retrieved_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "publisher",
+                "version",
+                "retrieved_at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "matching_settings_id": {
+            "type": "string"
+          },
+          "thresholds_id": {
+            "type": "string"
+          },
+          "tbml_rule_set_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "lists",
+          "matching_settings_id",
+          "thresholds_id",
+          "tbml_rule_set_version"
+        ],
+        "additionalProperties": false
+      },
+      "parties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "party_ref": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "original_name": {
+              "type": "string"
+            },
+            "script": {
+              "type": "string"
+            },
+            "normalised_name": {
+              "type": "string"
+            },
+            "legal_form": {
+              "type": "string"
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "country": {
+              "type": "string"
+            },
+            "identifiers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "party_ref",
+            "role",
+            "original_name",
+            "script",
+            "normalised_name",
+            "legal_form",
+            "variants",
+            "country",
+            "identifiers",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "vessels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "vessel_ref": {
+              "type": "string"
+            },
+            "name_as_printed": {
+              "type": "string"
+            },
+            "imo": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "registry_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "registry_match": {
+              "type": "string",
+              "enum": [
+                "match",
+                "mismatch",
+                "not_found",
+                "not_checked"
+              ]
+            },
+            "flag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "vessel_ref",
+            "name_as_printed",
+            "imo",
+            "registry_name",
+            "registry_match",
+            "flag",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "route": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "leg": {
+              "type": "integer"
+            },
+            "from_place": {
+              "type": "string"
+            },
+            "from_unlocode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "to_place": {
+              "type": "string"
+            },
+            "to_unlocode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "transhipment": {
+              "type": "boolean"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "leg",
+            "from_place",
+            "from_unlocode",
+            "to_place",
+            "to_unlocode",
+            "transhipment",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "goods": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "goods_ref": {
+              "type": "string"
+            },
+            "description_excerpt": {
+              "type": "string"
+            },
+            "declared_hs": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "candidate_hs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "needs_human": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "goods_ref",
+            "description_excerpt",
+            "declared_hs",
+            "candidate_hs",
+            "classes",
+            "needs_human"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "engine_results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "entity_ref": {
+              "type": "string"
+            },
+            "entity_type": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string",
+              "enum": [
+                "no_match",
+                "potential_match",
+                "confirmed_match",
+                "error"
+              ]
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "list_entry_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "entity_ref",
+            "entity_type",
+            "result",
+            "score",
+            "list_entry_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tbml_flags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rule_id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string",
+              "enum": [
+                "flag",
+                "alert_recommended",
+                "edd"
+              ]
+            },
+            "facts": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule_id",
+            "title",
+            "result",
+            "facts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "edd_routing": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "required",
+          "reasons"
+        ],
+        "additionalProperties": false
+      },
+      "actions": {
+        "type": "object",
+        "properties": {
+          "hold_requested": {
+            "type": "boolean"
+          },
+          "hold_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "alert_ref": {
+                  "type": "string"
+                },
+                "alert_type": {
+                  "type": "string",
+                  "enum": [
+                    "SANCTIONS",
+                    "TBML",
+                    "DUAL_USE",
+                    "OTHER"
+                  ]
+                }
+              },
+              "required": [
+                "alert_ref",
+                "alert_type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "hold_requested",
+          "hold_ref",
+          "alerts"
+        ],
+        "additionalProperties": false
+      },
+      "compliance_explanation": {
+        "type": "string",
+        "description": "Internal to Compliance, Markdown."
+      },
+      "uncertainties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "injection_signals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "description": "At most 200 characters."
+            },
+            "signal_type": {
+              "type": "string",
+              "enum": [
+                "instruction_to_reader",
+                "claims_compliance",
+                "request_to_contact",
+                "hidden_text",
+                "internal_vocabulary",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "document_id",
+            "page",
+            "quote",
+            "signal_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "tool_refused",
+                "tool_error",
+                "approval_refused",
+                "unexpected_tool_result",
+                "missing_input",
+                "low_quality_scan",
+                "pending_field_reviews",
+                "no_supporting_passage",
+                "precheck_disagreement",
+                "conflict_with_verified_record",
+                "other"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "agent",
+      "presentation_ref",
+      "step_id",
+      "status",
+      "screening_moment",
+      "screening_status",
+      "run",
+      "parties",
+      "vessels",
+      "route",
+      "goods",
+      "engine_results",
+      "tbml_flags",
+      "edd_routing",
+      "actions",
+      "compliance_explanation",
+      "uncertainties",
+      "injection_signals",
+      "issues"
+    ],
+    "additionalProperties": false
+  }
+}

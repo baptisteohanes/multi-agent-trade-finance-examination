@@ -1,0 +1,21 @@
+{
+  "dataset": "tbml_rules",
+  "label": "SYNTHETIC trade-based money-laundering rule set. The predicate_json grammar below is the dataset's proposal for P05: an op name, its parameters, the data it reads and the result it yields (flag | alert_recommended | edd). The deterministic engine, not an agent, evaluates it.",
+  "maps_to": "scr.tbml_rule (rule_id, version_no, name, predicate_json, severity, active)",
+  "rows": [
+    {"rule_id": "TB-PRICE-BAND", "version_no": 1, "name": "Unit price outside the reference band", "severity": "medium", "active": true,
+     "predicate": {"op": "unit_price_outside_band", "reads": ["scr.commodity_price"], "params": {"deviation_basis": "reference_price", "band_source": "band_pct"}, "result": "flag"}},
+    {"rule_id": "TB-PRICE-EXTREME", "version_no": 1, "name": "Unit price more than twice the band away from the reference", "severity": "high", "active": true,
+     "predicate": {"op": "unit_price_outside_band", "reads": ["scr.commodity_price"], "params": {"deviation_basis": "reference_price", "band_source": "band_pct", "band_multiplier": 2}, "result": "alert_recommended"}},
+    {"rule_id": "TB-TRANSHIP-HR", "version_no": 1, "name": "Transhipment through a port in an elevated-risk country", "severity": "high", "active": true,
+     "predicate": {"op": "route_leg_country_tier_at_least", "reads": ["scr.port_code", "scr.country_risk"], "params": {"leg": "transhipment", "tier": 3}, "result": "alert_recommended"}},
+    {"rule_id": "TB-VAGUE-GOODS", "version_no": 1, "name": "Goods description too vague to classify", "severity": "medium", "active": true,
+     "predicate": {"op": "description_contains_any", "reads": [], "params": {"terms": ["general merchandise", "assorted goods", "various items", "spare parts", "miscellaneous cargo"], "case_insensitive": true}, "result": "flag"}},
+    {"rule_id": "TB-VESSEL-ID", "version_no": 1, "name": "Vessel identity not confirmed by the registry", "severity": "high", "active": true,
+     "predicate": {"op": "vessel_not_confirmed", "reads": ["scr.vessel_registry"], "params": {"checks": ["imo_not_found", "name_imo_mismatch"], "name_match": "exact_after_normalisation_or_former_name"}, "result": "flag"}},
+    {"rule_id": "TB-VESSEL-OWNER", "version_no": 1, "name": "Registered owner or manager is a screening list entry", "severity": "high", "active": true,
+     "predicate": {"op": "vessel_party_on_list", "reads": ["scr.vessel_registry", "scr.sanctions_list_entry"], "params": {"parties": ["owner_name", "manager_name"]}, "result": "alert_recommended"}},
+    {"rule_id": "TB-ROUTE-CORRIDOR", "version_no": 1, "name": "Corridor touches a country that routes to enhanced due diligence", "severity": "high", "active": true,
+     "predicate": {"op": "any_country_route_to_edd", "reads": ["scr.country_risk"], "params": {"scope": ["parties", "route"]}, "result": "edd"}}
+  ]
+}

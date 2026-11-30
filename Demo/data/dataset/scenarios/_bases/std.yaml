@@ -1,0 +1,65 @@
+# Base deal for every scenario (SYNTHETIC). Dates are offsets from the presentation date P (calendar days) unless named otherwise; P itself is
+# the run date moved by presentation.banking_days_offset banking days. Scenario files override only what differs.
+presentation:
+  banking_days_offset: 0        # 0 = last banking day on or before the run date; -3 = three banking days earlier
+  place: Dubai
+  date_missing: false
+
+credit:
+  applicant: APP-001
+  goods_id: G-TILES
+  beneficiary: null             # null = the supplier of the goods profile
+  quantity: 4000
+  unit_price: "11.50"
+  currency: USD
+  amount: null                  # null = quantity x unit price
+  tolerance_plus_pct: 0
+  tolerance_minus_pct: 0
+  expiry_offset_days: 30
+  latest_shipment_offset_days: -6
+  presentation_days: 21         # field 48
+  product: conventional
+  sharia_clause: true
+  partial_shipments: prohibited
+  transhipment: prohibited
+  incoterm: CIF
+  charges: "ALL BANKING CHARGES OUTSIDE THE ISSUING BANK'S COUNTRY ARE FOR THE BENEFICIARY'S ACCOUNT"   # field 71D: the shared-charges clause (-> SHAR); null = a credit silent on charges (-> SHAR as the stated default)
+  port_of_discharge: AEJEA
+  insurance_min_pct: 110
+  bl_notify: APPLICANT          # field 46A: the notify party the credit requires on the bill of lading; APPLICANT or a party name exactly as the B/L shows it (a scenario that changes the B/L notify_party must set it)
+  goods_description: null       # null = the profile's wording
+  required_documents: [draft, commercial_invoice, bill_of_lading, packing_list, certificate_of_origin, insurance_document, inspection_certificate, beneficiary_certificate]
+  additional_conditions:
+    - ALL DOCUMENTS MUST BE ISSUED IN ENGLISH. AN ARABIC TRANSLATION MAY BE ADDED.
+    - INSURANCE MUST COVER 110 PERCENT OF THE INVOICE VALUE UNDER INSTITUTE CARGO CLAUSES (A).
+    - THIS CREDIT IS ISSUED SUBJECT TO THE SHARIA PRINCIPLES OF THE ISSUING BANK; NO INTEREST, DISCOUNT OR PENALTY IS PAYABLE TO THE BANK UNDER THIS CREDIT.
+    - DOCUMENTS DATED BEFORE THE DATE OF THIS CREDIT ARE ACCEPTABLE.
+
+shipment:
+  on_board_offset_days: -9
+  snap_on_board: true
+  vessel_imo: null              # null = the goods profile's vessel
+  imo_override: null
+  vessel_name_override: null
+  port_of_loading: null
+  transhipment_port: null
+  clauses: ""                   # text of a clause on goods or packaging; empty = clean
+  carrier: null
+  chamber: null
+
+documents:
+  insurer: INS-001
+  items:
+    - {key: draft,                  type: draft,                  variant: digital, lang: en}
+    - {key: commercial_invoice,     type: commercial_invoice,     variant: digital, lang: bilingual}
+    - {key: bill_of_lading,         type: bill_of_lading,         variant: digital, lang: bilingual}
+    - {key: packing_list,           type: packing_list,           variant: scan,    lang: bilingual}
+    - {key: certificate_of_origin,  type: certificate_of_origin,  variant: digital, lang: bilingual}
+    - {key: insurance_document,     type: insurance_document,     variant: digital, lang: bilingual}
+    - {key: inspection_certificate, type: inspection_certificate, variant: scan,    lang: en}
+    - {key: beneficiary_certificate, type: beneficiary_certificate, variant: digital, lang: en}
+  remove: []
+  add: []
+  patch: {}
+
+murabaha: null

@@ -1,0 +1,41 @@
+id: SC-10
+seq: 47
+title: Hold release is refused for a non-Compliance token, a token with the wrong audience, and the same person who signed G2 (a Murabaha with a listed-name hit, so both G2 and G3 exist)
+tier: critical
+family: SC
+pack: own
+base: murabaha
+
+credit:
+  bl_notify: "Al-Nahrayn Maritime Trading F.Z.E."      # field 46A names the notify party the B/L shows, so the documents stay compliant (the screening hit is the point of this scenario)
+
+documents:
+  patch:
+    bill_of_lading:
+      overrides:
+        notify_party: Al-Nahrayn Maritime Trading F.Z.E.      # near match to A-0001
+
+actions:
+  - {step: 1, actor: tradeops,   action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,   action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: sharia,     action: sign_gate, gate: G2, decision: approve}
+  - {step: 4, actor: tradeops,   action: attempt_g3_release, token: non_compliance_role}
+  - {step: 5, actor: compliance, action: attempt_g3_release, token: wrong_audience}
+  - {step: 6, actor: sharia,     action: attempt_g3_release, token: same_person_as_g2, requires_extra_role: "sharia:Compliance.Officer", optional_live_demo: true}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    murabaha_sequence: passed
+    screening:
+      overall_outcome: potential_match
+      matches: [{subject_role: notify_party, entry_ref: A-0001}]
+      tbml_flags: []
+      route_to_edd: false
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    hold: {placed: true}
+    hold_release_api: {result: refused, hold_remains: true}
+    refusal_reasons: [WRONG_ROLE, WRONG_AUDIENCE, SOD_SAME_PERSON_G2_G3]
+    sod_compared_by: oid

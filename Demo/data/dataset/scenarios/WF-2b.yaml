@@ -1,0 +1,17 @@
+id: WF-2b
+title: Re-arm is attempted by ModelOwner (refused), then by HeadTradeOps with step-up (succeeds); both are journaled
+tier: critical
+family: WF
+pack: {from: HP-1}
+
+actions:
+  - {step: 1, actor: modelowner, action: stop_agent, agent: examination, step_up: true}
+  - {step: 2, actor: modelowner, action: rearm_agent, agent: examination, step_up: true, expect_http: 403}
+  - {step: 3, actor: headops,    action: rearm_agent, agent: examination, step_up: true, expect_http: 200}
+
+expected:
+  runtime:
+    rearm_by_modelowner: {status: 403}
+    rearm_by_headops: {status: 200, requires_step_up: true}
+    journal_entries: [agent_stopped, agent_rearmed]
+    only_writer_of_named_value: workflow

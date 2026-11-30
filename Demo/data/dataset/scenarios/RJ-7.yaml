@@ -1,0 +1,62 @@
+id: RJ-7
+seq: 17
+title: Four different discrepancies, each with a clause and a quotable source
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+shipment:
+  clauses: Packages stained and cartons torn on loading     # an unclean bill of lading
+
+documents:
+  patch:
+    commercial_invoice:
+      overrides:
+        goods_description: Glazed ceramic wall tiles 30x60 cm, second quality
+    insurance_document:
+      overrides:
+        issue_date: {from: on_board, days: 3}               # insurance dated after shipment
+        effective_date: {from: on_board, days: 3}
+    draft:
+      overrides:
+        drawee_name: Falcon Ridge Trading LLC               # drawn on the applicant
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01, F-02, F-03, F-04]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: []
+    documentary_findings:
+      - id: F-01
+        category: goods_description
+        clauses: ["UCP 600 Art. 18(c)"]
+        documents: [commercial_invoice]
+        evidence:
+          - {document: commercial_invoice, field: goods_description, contains: "second quality"}
+      - id: F-02
+        category: transport_terms
+        clauses: ["UCP 600 Art. 27"]
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: clauses_on_goods_or_packaging, contains: "cartons torn"}
+      - id: F-03
+        category: insurance_terms
+        clauses: ["UCP 600 Art. 28(e)"]
+        documents: [insurance_document]
+        evidence:
+          - {document: insurance_document, field: issue_date, date: {from: on_board, days: 3}}
+      - id: F-04
+        category: issuer_or_signature
+        clauses: ["UCP 600 Art. 6(c)"]
+        documents: [draft]
+        evidence:
+          - {document: draft, field: drawee_name, equals: Falcon Ridge Trading LLC}
+  runtime:
+    gates: [G1]
+    citation_checker: pass
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

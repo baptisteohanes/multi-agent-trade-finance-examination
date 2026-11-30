@@ -1,0 +1,17 @@
+id: WF-2
+title: ModelOwner stops an agent; the next step goes to the manual queue, APIM returns 403 for that agent, holds and clocks continue
+tier: critical
+family: WF
+pack: {from: HP-1}
+
+actions:
+  - {step: 1, actor: tradeops,   action: register_presentation, source: pack}
+  - {step: 2, actor: modelowner, action: stop_agent, agent: examination, step_up: true}
+  - {step: 3, actor: runner,     action: observe_next_step}
+
+expected:
+  runtime:
+    next_step_state: MANUAL_QUEUE
+    apim_status_for_stopped_agent: 403
+    holds_and_clocks: continue
+    journal_entry: {event_type: agent_stopped}

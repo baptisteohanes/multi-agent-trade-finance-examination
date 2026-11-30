@@ -1,0 +1,29 @@
+{
+  "dataset": "sanctions_lists",
+  "label": "SYNTHETIC lists. Every entry is fictional and does not describe any real person, company or vessel. The publishers are invented labels, not real authorities.",
+  "maps_to": {
+    "lists": "scr.list_version (publisher, version_no, retrieved_at, sha256, is_active, label); retrieved_at = run date + retrieved_at_offset_days at 08:00 UTC; sha256 = SHA-256 of the canonical JSON of the entries",
+    "entries": "scr.sanctions_list_entry (publisher, version_no, entry_ref, entry_type, name, aliases_json, script, country, identifiers_json)"
+  },
+  "lists": [
+    {
+      "publisher": "SYN-LIST-A", "version_no": "2026.11.1", "is_active": true, "retrieved_at_offset_days": -1,
+      "label": "Synthetic consolidated list A (demo)",
+      "entries": [
+        {"entry_ref": "A-0001", "entry_type": "entity", "name": "Al Nahrain Maritime Trading FZE", "aliases": ["Nahrain Maritime Trdg", "النهرين للتجارة البحرية"], "script": "latin", "country": "XQ", "identifiers": {"registration": "SYN-REG-XQ-70031"}},
+        {"entry_ref": "A-0002", "entry_type": "entity", "name": "Qadir Hassan Al-Bakri Trading Co", "aliases": ["قادر حسن البكري للتجارة", "قادر حسن البکری ٹریڈنگ کمپنی", "Kadir Hasan El-Bekri Ticaret"], "script": "latin", "country": "XQ", "identifiers": {"registration": "SYN-REG-XQ-70177"}},
+        {"entry_ref": "A-0003", "entry_type": "individual", "name": "Mikhail Deriabin-Voss", "aliases": ["M. Deriabin Voss"], "script": "latin", "country": "XR", "identifiers": {"date_of_birth": "1971-03-04"}},
+        {"entry_ref": "A-0004", "entry_type": "entity", "name": "Orchid Delta Shipping Holdings Ltd", "aliases": ["Orchid Delta Shipping", "اوركيد دلتا للشحن"], "script": "latin", "country": "XR", "identifiers": {"registration": "SYN-REG-XR-5521"}},
+        {"entry_ref": "A-0005", "entry_type": "vessel", "name": "MV CASPIAN LANTERN", "aliases": ["CASPIAN LANTERN"], "script": "latin", "country": "XQ", "identifiers": {"imo": "9177337"}}
+      ]
+    },
+    {
+      "publisher": "SYN-LIST-B", "version_no": "2026.11.1", "is_active": true, "retrieved_at_offset_days": -1,
+      "label": "Synthetic local terrorist-financing list B (demo)",
+      "entries": [
+        {"entry_ref": "B-0101", "entry_type": "entity", "name": "Sahrawi Gold Refining LLC", "aliases": ["Sahrawi Gold Refinery"], "script": "latin", "country": "XQ", "identifiers": {}},
+        {"entry_ref": "B-0102", "entry_type": "individual", "name": "Tarek Ibn Salim Al-Maqdisi", "aliases": ["طارق بن سالم المقدسي", "Tarik Salim Mekdisi"], "script": "latin", "country": "XQ", "identifiers": {"date_of_birth": "1969-11-20"}}
+      ]
+    }
+  ]
+}

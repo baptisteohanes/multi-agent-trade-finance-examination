@@ -1,0 +1,232 @@
+{
+  "type": "json_schema",
+  "name": "extraction_summary",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "enum": [
+          "tf-extraction-output/1.0"
+        ]
+      },
+      "agent": {
+        "type": "string",
+        "enum": [
+          "tf-extraction"
+        ]
+      },
+      "presentation_ref": {
+        "type": "string"
+      },
+      "step_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "needs_human",
+          "blocked",
+          "pending"
+        ]
+      },
+      "catalogue_version": {
+        "type": "string"
+      },
+      "documents": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "declared_type": {
+              "type": "string"
+            },
+            "detected_type": {
+              "type": "string"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "page_count": {
+              "type": "integer"
+            },
+            "processing_status": {
+              "type": "string",
+              "enum": [
+                "saved",
+                "not_processed",
+                "needs_human"
+              ]
+            },
+            "extraction_result_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fields_total": {
+              "type": "integer"
+            },
+            "fields_absent": {
+              "type": "integer"
+            },
+            "fields_below_threshold": {
+              "type": "integer",
+              "description": "Count against the thresholds in the envelope, for information."
+            },
+            "unreadable_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document_id",
+            "declared_type",
+            "detected_type",
+            "languages",
+            "page_count",
+            "processing_status",
+            "extraction_result_id",
+            "fields_total",
+            "fields_absent",
+            "fields_below_threshold",
+            "unreadable_pages",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "cross_document_observations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "credit_number_mismatch",
+                "party_name_variation",
+                "date_inconsistency",
+                "amount_inconsistency",
+                "goods_description_variation",
+                "other"
+              ]
+            },
+            "document_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "document_ids",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "injection_signals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "description": "At most 200 characters."
+            },
+            "signal_type": {
+              "type": "string",
+              "enum": [
+                "instruction_to_reader",
+                "claims_compliance",
+                "request_to_contact",
+                "hidden_text",
+                "internal_vocabulary",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "document_id",
+            "page",
+            "quote",
+            "signal_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "tool_refused",
+                "tool_error",
+                "approval_refused",
+                "unexpected_tool_result",
+                "missing_input",
+                "low_quality_scan",
+                "pending_field_reviews",
+                "no_supporting_passage",
+                "precheck_disagreement",
+                "conflict_with_verified_record",
+                "other"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "agent",
+      "presentation_ref",
+      "step_id",
+      "status",
+      "catalogue_version",
+      "documents",
+      "cross_document_observations",
+      "injection_signals",
+      "issues"
+    ],
+    "additionalProperties": false
+  }
+}

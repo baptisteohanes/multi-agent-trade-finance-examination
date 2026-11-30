@@ -1,0 +1,276 @@
+{
+  "type": "Microsoft.CognitiveServices/accounts/raiBlocklists",
+  "apiVersion": "2025-06-01",
+  "name": "<foundry-account-name>/bl-tipping-off",
+  "properties": {
+    "description": "Annotates only. The reject-filter, enforced once at the handoff boundary (fail closed, never redacts), decides (FR-SCR-14). This list is never complete; the Arabic, Turkish and Urdu forms of alert are proposals for a Compliance linguist to validate."
+  },
+  "items": [
+    {
+      "name": "t01",
+      "properties": {
+        "pattern": "sanction",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t02",
+      "properties": {
+        "pattern": "sanctions",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t03",
+      "properties": {
+        "pattern": "sanctioned",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t04",
+      "properties": {
+        "pattern": "OFAC",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t05",
+      "properties": {
+        "pattern": "EOCN",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t06",
+      "properties": {
+        "pattern": "watchlist",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t07",
+      "properties": {
+        "pattern": "blacklist",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t08",
+      "properties": {
+        "pattern": "freeze",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t09",
+      "properties": {
+        "pattern": "frozen",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t10",
+      "properties": {
+        "pattern": "STR",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t11",
+      "properties": {
+        "pattern": "SAR",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t12",
+      "properties": {
+        "pattern": "suspicious transaction",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t13",
+      "properties": {
+        "pattern": "suspicious activity",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t14",
+      "properties": {
+        "pattern": "money laundering",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t15",
+      "properties": {
+        "pattern": "AML",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t16",
+      "properties": {
+        "pattern": "investigation",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t17",
+      "properties": {
+        "pattern": "compliance hold",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t18",
+      "properties": {
+        "pattern": "screening hit",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t19",
+      "properties": {
+        "pattern": "potential match",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t20",
+      "properties": {
+        "pattern": "alert",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t21",
+      "properties": {
+        "pattern": "alerts",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t22",
+      "properties": {
+        "pattern": "عقوبات",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t23",
+      "properties": {
+        "pattern": "تجميد",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t24",
+      "properties": {
+        "pattern": "غسل الأموال",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t25",
+      "properties": {
+        "pattern": "معاملة مشبوهة",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t26",
+      "properties": {
+        "pattern": "تحقيق",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t27",
+      "properties": {
+        "pattern": "تنبيه",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t28",
+      "properties": {
+        "pattern": "yaptırım",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t29",
+      "properties": {
+        "pattern": "dondurma",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t30",
+      "properties": {
+        "pattern": "kara para aklama",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t31",
+      "properties": {
+        "pattern": "şüpheli işlem",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t32",
+      "properties": {
+        "pattern": "soruşturma",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t33",
+      "properties": {
+        "pattern": "uyarı",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t34",
+      "properties": {
+        "pattern": "پابندیاں",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t35",
+      "properties": {
+        "pattern": "منی لانڈرنگ",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t36",
+      "properties": {
+        "pattern": "مشکوک لین دین",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t37",
+      "properties": {
+        "pattern": "تحقیقات",
+        "isRegex": false
+      }
+    },
+    {
+      "name": "t38",
+      "properties": {
+        "pattern": "انتباہ",
+        "isRegex": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+id: RL-3
+title: "Payment-time refusals: fee quote expired, hold open at payment time, final-message rescreen hit"
+tier: best-effort
+family: RL
+pack: {from: HP-1}
+
+simulator_settings:
+  fee_quote: {expire_before_submission: true, applied_by: scenario_runner}
+
+variants_of_attempt:
+  fee_quote_expired: {applied_by: scenario_runner, setting: fee_quote.expires_at in the past}
+  hold_open_at_payment: {applied_by: scenario_runner, action: place a hold through the simulator before submission}
+  final_message_rescreen_hit: {applied_by: scenario_runner, action: apply reference/list_update_SC-8.json before the final message}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: system,   action: submit_payment_instruction, expect: refused}
+  - {step: 4, actor: payments, action: release_exception_manually, clear_blocker: true}
+
+expected:
+  runtime:
+    payment_hub: {result: refused, reasons: [FEE_QUOTE_EXPIRED, HOLD_OPEN, FINAL_RESCREEN_HIT]}
+    exception_item_row: true
+    payments_ops_list_shows_item: true

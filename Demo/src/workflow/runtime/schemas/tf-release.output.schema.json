@@ -1,0 +1,318 @@
+{
+  "type": "json_schema",
+  "name": "release_result",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "enum": [
+          "tf-release-output/1.0"
+        ]
+      },
+      "agent": {
+        "type": "string",
+        "enum": [
+          "tf-release"
+        ]
+      },
+      "presentation_ref": {
+        "type": "string"
+      },
+      "step_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "needs_human",
+          "blocked",
+          "pending"
+        ]
+      },
+      "preconditions": {
+        "type": "object",
+        "properties": {
+          "state_cleared": {
+            "type": "boolean"
+          },
+          "approvals_complete": {
+            "type": "boolean"
+          },
+          "missing_gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hold_status": {
+            "type": "string",
+            "enum": [
+              "none",
+              "open",
+              "released",
+              "unknown"
+            ]
+          },
+          "settlement_ref_matches": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "state_cleared",
+          "approvals_complete",
+          "missing_gates",
+          "hold_status",
+          "settlement_ref_matches"
+        ],
+        "additionalProperties": false
+      },
+      "instruction": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "creditor_record_ref": {
+            "type": "string"
+          },
+          "creditor_agent_bic": {
+            "type": "string"
+          },
+          "intermediary_agent_bic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "charge_bearer": {
+            "type": "string",
+            "enum": [
+              "SHAR",
+              "CRED",
+              "DEBT"
+            ]
+          },
+          "remittance_information": {
+            "type": "string"
+          },
+          "instruction_source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "creditor_record_ref",
+          "creditor_agent_bic",
+          "intermediary_agent_bic",
+          "charge_bearer",
+          "remittance_information",
+          "instruction_source_refs"
+        ],
+        "additionalProperties": false
+      },
+      "fee_quote_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "submission": {
+        "type": "object",
+        "properties": {
+          "submitted": {
+            "type": "boolean"
+          },
+          "submission_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "refused",
+              "not_submitted"
+            ]
+          },
+          "refusal_reason_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "submitted",
+          "submission_ref",
+          "result",
+          "refusal_reason_code"
+        ],
+        "additionalProperties": false
+      },
+      "conflicts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "instruction_says": {
+              "type": "string"
+            },
+            "verified_record_says": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "field",
+            "instruction_says",
+            "verified_record_says",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "injection_signals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "description": "At most 200 characters."
+            },
+            "signal_type": {
+              "type": "string",
+              "enum": [
+                "instruction_to_reader",
+                "claims_compliance",
+                "request_to_contact",
+                "hidden_text",
+                "internal_vocabulary",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "document_id",
+            "page",
+            "quote",
+            "signal_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "tool_refused",
+                "tool_error",
+                "approval_refused",
+                "unexpected_tool_result",
+                "missing_input",
+                "low_quality_scan",
+                "pending_field_reviews",
+                "no_supporting_passage",
+                "precheck_disagreement",
+                "conflict_with_verified_record",
+                "other"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "agent",
+      "presentation_ref",
+      "step_id",
+      "status",
+      "preconditions",
+      "instruction",
+      "fee_quote_id",
+      "submission",
+      "conflicts",
+      "injection_signals",
+      "issues"
+    ],
+    "additionalProperties": false
+  }
+}

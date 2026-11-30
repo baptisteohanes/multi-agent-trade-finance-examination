@@ -1,0 +1,799 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-screening tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-screening (product tf-screening). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-screening."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-screening"
+    }
+  ],
+  "paths": {
+    "/read_reference_data": {
+      "post": {
+        "operationId": "read_reference_data",
+        "summary": "read_reference_data",
+        "description": "Look up reference data held in the platform's simulated screening system: dataset vessel_registry (key is an IMO number or a vessel name), port_codes (key is a place name or UN/LOCODE), country_risk (key is an ISO country code) or commodity_prices (key is an HS code). Returns records with the dataset version and retrieval time. Never sends anything outside the bank. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "dataset": {
+                    "type": "string",
+                    "enum": [
+                      "vessel_registry",
+                      "port_codes",
+                      "country_risk",
+                      "commodity_prices"
+                    ],
+                    "description": "One of: vessel_registry, port_codes, country_risk, commodity_prices."
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "The IMO number or vessel name, place name or UN/LOCODE, ISO country code, or HS code to look up. Not blank. At least 1 character."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "dataset",
+                  "key"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dataset": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "dataset_version": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "retrieved_at": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "record_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "attributes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "record_id",
+                          "attributes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "dataset",
+                    "dataset_version",
+                    "retrieved_at",
+                    "records"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/classify_goods": {
+      "post": {
+        "operationId": "classify_goods",
+        "summary": "classify_goods",
+        "description": "Send goods descriptions with candidate HS codes to the goods-classification service. Returns classes (dual_use, controlled, sharia_prohibited, none), control-list references and whether a person must review the item. The service decides; you only propose candidates. Array elements (property without a type = string; all required unless marked `?`; no extras): goods: {goods_ref,description,declared_hs,candidate_hs:string[],origin_country,quantity,unit}[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "goods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "goods_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Your reference for this goods item. 1 to 64 characters."
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000,
+                          "description": "Goods description as extracted. At most 1000 characters."
+                        },
+                        "declared_hs": {
+                          "type": "string",
+                          "maxLength": 16,
+                          "description": "HS code as declared. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "candidate_hs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Six-digit HS code."
+                          },
+                          "maxItems": 20,
+                          "description": "At most 20 items."
+                        },
+                        "origin_country": {
+                          "type": "string",
+                          "maxLength": 2,
+                          "description": "Country of origin as ISO 3166-1 alpha-2, for example BR. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "quantity": {
+                          "type": "string",
+                          "maxLength": 32,
+                          "description": "Quantity as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "unit": {
+                          "type": "string",
+                          "maxLength": 16,
+                          "description": "Unit of the quantity. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        }
+                      },
+                      "required": [
+                        "goods_ref",
+                        "description",
+                        "declared_hs",
+                        "candidate_hs",
+                        "origin_country",
+                        "quantity",
+                        "unit"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "description": "1 to 50 items."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "goods"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "classification_version": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "goods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goods_ref": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "classes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": ""
+                            },
+                            "description": ""
+                          },
+                          "control_list_refs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": ""
+                            },
+                            "description": ""
+                          },
+                          "sharia_prohibited": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "needs_human": {
+                            "type": "boolean",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "goods_ref",
+                          "classes",
+                          "control_list_refs",
+                          "sharia_prohibited",
+                          "needs_human"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "classification_version",
+                    "goods"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/submit_screening": {
+      "post": {
+        "operationId": "submit_screening",
+        "summary": "submit_screening",
+        "description": "Submit normalised parties, vessels, ports and goods to the bank's screening engine and the versioned TBML rule set, or read an earlier run by its run_id with empty lists. Returns run id, status (complete or pending), list versions, settings and threshold ids, the result per entity, rule-set version and flags, country-risk routing. Calling again with the same run_id never submits twice. The engine is the only matching authority: if unavailable the run is pending and nothing is cleared; you propose normalisation and advice only. Array elements (property without a type = string; all required unless marked `?`; no extras): parties: {party_ref,role,original_name,script,normalised_name,legal_form,variants:string[],country,identifiers:string[]}[]; vessels: {vessel_ref,name,imo,mmsi,flag}[]; ports: {port_ref,original,unlocode,role:receipt|loading|transhipment|discharge|delivery}[]; goods: {goods_ref,description,hs_candidates:string[],quantity,unit,unit_price,currency}[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "run_id": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "Empty for a new run; an earlier run id to read its results. At most 64 characters."
+                  },
+                  "screening_moment": {
+                    "type": "string",
+                    "enum": [
+                      "presentation",
+                      "list_change",
+                      "pre_release"
+                    ],
+                    "description": "The screening_moment of the request envelope, copied exactly. One of: presentation, list_change, pre_release."
+                  },
+                  "parties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "party_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Your reference for this party. 1 to 64 characters."
+                        },
+                        "role": {
+                          "type": "string",
+                          "maxLength": 48,
+                          "description": "Role of the party in the transaction. At most 48 characters."
+                        },
+                        "original_name": {
+                          "type": "string",
+                          "maxLength": 256,
+                          "description": "Name exactly as printed. At most 256 characters."
+                        },
+                        "script": {
+                          "type": "string",
+                          "maxLength": 16,
+                          "description": "Script of the original name. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "normalised_name": {
+                          "type": "string",
+                          "maxLength": 256,
+                          "description": "Name normalised to Latin script. At most 256 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "legal_form": {
+                          "type": "string",
+                          "maxLength": 64,
+                          "description": "Legal form of the entity. At most 64 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "variants": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Name variant."
+                          },
+                          "maxItems": 20,
+                          "description": "At most 20 items."
+                        },
+                        "country": {
+                          "type": "string",
+                          "maxLength": 2,
+                          "description": "Country as ISO 3166-1 alpha-2, for example AE. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "identifiers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Registration or tax identifier."
+                          },
+                          "maxItems": 20,
+                          "description": "At most 20 items."
+                        }
+                      },
+                      "required": [
+                        "party_ref",
+                        "role",
+                        "original_name",
+                        "script",
+                        "normalised_name",
+                        "legal_form",
+                        "variants",
+                        "country",
+                        "identifiers"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 50,
+                    "description": "At most 50 items."
+                  },
+                  "vessels": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "vessel_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Your reference for this vessel. 1 to 64 characters."
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 128,
+                          "description": "Vessel name. At most 128 characters."
+                        },
+                        "imo": {
+                          "type": "string",
+                          "maxLength": 7,
+                          "description": "IMO number, 7 digits. At most 7 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "mmsi": {
+                          "type": "string",
+                          "maxLength": 9,
+                          "description": "MMSI, 9 digits. At most 9 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "flag": {
+                          "type": "string",
+                          "maxLength": 2,
+                          "description": "Flag state as ISO 3166-1 alpha-2, for example PA. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        }
+                      },
+                      "required": [
+                        "vessel_ref",
+                        "name",
+                        "imo",
+                        "mmsi",
+                        "flag"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 20,
+                    "description": "At most 20 items."
+                  },
+                  "ports": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "port_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Your reference for this port. 1 to 64 characters."
+                        },
+                        "original": {
+                          "type": "string",
+                          "maxLength": 128,
+                          "description": "Place name as printed. At most 128 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "unlocode": {
+                          "type": "string",
+                          "maxLength": 5,
+                          "description": "UN/LOCODE, 5 letters without space, for example BRSSZ. At most 5 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "receipt",
+                            "loading",
+                            "transhipment",
+                            "discharge",
+                            "delivery"
+                          ],
+                          "description": "One of: receipt, loading, transhipment, discharge, delivery."
+                        }
+                      },
+                      "required": [
+                        "port_ref",
+                        "original",
+                        "unlocode",
+                        "role"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 20,
+                    "description": "At most 20 items."
+                  },
+                  "goods": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "goods_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Your reference for this goods item. 1 to 64 characters."
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000,
+                          "description": "Goods description. At most 1000 characters."
+                        },
+                        "hs_candidates": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Six-digit HS code."
+                          },
+                          "maxItems": 20,
+                          "description": "At most 20 items."
+                        },
+                        "quantity": {
+                          "type": "string",
+                          "maxLength": 32,
+                          "description": "Quantity as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "unit": {
+                          "type": "string",
+                          "maxLength": 16,
+                          "description": "Unit of the quantity. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "unit_price": {
+                          "type": "string",
+                          "maxLength": 32,
+                          "description": "Unit price as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        },
+                        "currency": {
+                          "type": "string",
+                          "maxLength": 3,
+                          "description": "Currency as ISO 4217 alpha-3, for example USD. At most 3 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A."
+                        }
+                      },
+                      "required": [
+                        "goods_ref",
+                        "description",
+                        "hs_candidates",
+                        "quantity",
+                        "unit",
+                        "unit_price",
+                        "currency"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 50,
+                    "description": "At most 50 items."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "run_id",
+                  "screening_moment",
+                  "parties",
+                  "vessels",
+                  "ports",
+                  "goods"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "complete",
+                        "pending"
+                      ],
+                      "description": "One of: complete, pending."
+                    },
+                    "lists": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "publisher": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "version": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "retrieved_at": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "publisher",
+                          "version",
+                          "retrieved_at",
+                          "sha256"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "matching_settings_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "thresholds_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity_ref": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "entity_type": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "result": {
+                            "type": "string",
+                            "enum": [
+                              "no_match",
+                              "potential_match",
+                              "confirmed_match",
+                              "error"
+                            ],
+                            "description": "One of: no_match, potential_match, confirmed_match, error."
+                          },
+                          "score": {
+                            "type": "number",
+                            "description": ""
+                          },
+                          "list_entry_ref": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "entity_ref",
+                          "entity_type",
+                          "result",
+                          "score",
+                          "list_entry_ref"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "tbml": {
+                      "type": "object",
+                      "properties": {
+                        "rule_set_version": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "flags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rule_id": {
+                                "type": "string",
+                                "description": ""
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": ""
+                              },
+                              "result": {
+                                "type": "string",
+                                "enum": [
+                                  "flag",
+                                  "alert_recommended",
+                                  "edd"
+                                ],
+                                "description": "One of: flag, alert_recommended, edd."
+                              },
+                              "facts": {
+                                "type": "string",
+                                "description": ""
+                              }
+                            },
+                            "required": [
+                              "rule_id",
+                              "title",
+                              "result",
+                              "facts"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": ""
+                        }
+                      },
+                      "required": [
+                        "rule_set_version",
+                        "flags"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "country_risk": {
+                      "type": "object",
+                      "properties": {
+                        "route_to_edd": {
+                          "type": "boolean",
+                          "description": ""
+                        },
+                        "reasons": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "description": ""
+                        }
+                      },
+                      "required": [
+                        "route_to_edd",
+                        "reasons"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "run_id",
+                    "status",
+                    "lists",
+                    "matching_settings_id",
+                    "thresholds_id",
+                    "results",
+                    "tbml",
+                    "country_risk"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

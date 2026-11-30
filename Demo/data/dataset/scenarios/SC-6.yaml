@@ -1,0 +1,33 @@
+id: SC-6
+seq: 46
+title: Shipment from a high-risk corridor routes to enhanced due diligence
+tier: best-effort
+family: SC
+pack: own
+base: std
+
+credit:
+  applicant: APP-001
+  beneficiary: BEN-011
+  goods_id: G-COTTON
+  quantity: 40000
+  unit_price: "2.20"           # USD 88,000.00
+  port_of_discharge: AEJEA
+
+shipment:
+  port_of_loading: XQVRN
+  vessel_imo: "9440186"
+  chamber: CHM-XQ
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [TB-ROUTE-CORRIDOR], route_to_edd: true}
+    limit: {amount: "88000.00", currency: USD, amount_usd: "88000.00", g4_required: false}
+  runtime:
+    country_risk: {route_to_edd: true, reasons_include: XQ}

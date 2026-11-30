@@ -1,0 +1,73 @@
+/* Responsive rules. Breakpoints: 1200, 1100, 900, 799 and 720 px. The sidebar rail rules (1200 and 900 px edges) live in shell.css and are not repeated here. */
+
+/* the roles text is kept for assistive technology but visually hidden below 1100px to leave room for the long title */
+@media (max-width: 1099px) {
+  .who .roles { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* tablet: forced rail, tighter padding, two-column review board */
+@media (max-width: 1199px) {
+  .review-grid { grid-template-columns: minmax(12rem, 1fr) minmax(18rem, 1.6fr); }
+  .review-grid .page-pane { grid-column: 1 / -1; position: static; }
+  main, .breadcrumb { padding-left: var(--s6); padding-right: var(--s6); }
+}
+
+/* narrow: push sidebar navigation, stacked panes, the title may use two lines.
+ * The sidebar takes its own grid column and the content column shrinks beside it: nothing is covered, no overlay layer, no transform, no position: fixed.
+ * Closed = a 0px column with visibility: hidden (links are not focusable). Open = 264px from 600px (full labels) or the 48px rail below 600px (block C in shell.css). */
+@media (max-width: 899px) {
+  .menu-btn { display: inline-flex; }
+  .appbar > .brand { flex: 1 1 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; line-height: 1.15; overflow-wrap: anywhere; margin-right: 0; }
+  .shell { --nav-w: 0px; grid-template-columns: var(--nav-w) minmax(0, 1fr); }
+  .sidebar { min-width: 0; overflow: hidden auto; visibility: hidden; padding-left: 0; padding-right: 0; border-right-width: 0; }
+  .shell.nav-open .sidebar { visibility: visible; border-right-width: 1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shell { transition: grid-template-columns .2s ease; }
+    .sidebar { transition: visibility 0s linear .2s; }
+    .shell.nav-open .sidebar { transition-delay: 0s; }
+  }
+  .review-grid { grid-template-columns: 1fr; }
+  .field-pane, .page-pane, .field-list { position: static; }
+  .field-list ol { max-height: 16rem; }
+  main, .breadcrumb { padding-left: var(--s6); padding-right: var(--s6); }
+}
+
+/* 600-899px: the open push sidebar is the full 264px sidebar with labels (the rail rules of shell.css apply below 600px only) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .shell.nav-open { --nav-w: var(--sidebar-w); }
+  .shell.nav-open .sidebar { padding-left: var(--s4); padding-right: var(--s4); }
+}
+
+/* the Menu button keeps its text as the accessible name but shows only the icon from 799px down */
+@media (max-width: 799px) {
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-btn { padding-left: var(--s3); padding-right: var(--s3); }
+}
+
+/* phones: 13px title, no logo tile, tighter bar. The identity text (UPN) is visually hidden here, a user-approved exception (D38): it stays in the accessibility tree and shows from 720px. */
+@media (max-width: 719px) {
+  .appbar { gap: var(--s3); padding: 0 var(--s4); }
+  .appbar > .brand { font-size: .8125rem; }
+  .logo { display: none; }
+  .appbar button { padding-left: var(--s3); padding-right: var(--s3); }
+  .menu-btn { padding-left: var(--s3); padding-right: var(--s3); }
+  .appbar .theme-switch { gap: var(--s2); padding-left: var(--s2); padding-right: var(--s2); }
+  .theme-switch::after { width: 2rem; }
+  .theme-switch span, .who .roles, .who .upn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* every table becomes a card list (same table DOM, each cell carries a data-label) when the content column is narrower than 720px.
+ * The rule keys on the width of .content (container-type in shell.css), not the window: with the push sidebar open the content is narrower than the window. */
+@container (max-width: 719px) {
+  table, tbody, tr, td, th { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table { background: transparent; box-shadow: none; margin: var(--s4) 0; }
+  tbody tr, tbody tr:hover { background: var(--bg1); border: 1px solid var(--stroke2); border-radius: var(--r-xl); box-shadow: var(--shadow2); margin: 0 0 var(--s5); padding: var(--s3) 0; }
+  tbody tr.overdue, tbody tr.overdue:hover { background: var(--overdue-bg); }
+  td, th { border: 0 !important; border-radius: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); padding: var(--s3) var(--s5); }
+  td::before { content: attr(data-label); flex: 0 0 6.5rem; color: var(--fg3); font-weight: 600; }
+  td:empty { display: none; }
+  th[scope="row"] { display: block; font: var(--t-sub2); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts dd { margin-bottom: var(--s3); }
+}

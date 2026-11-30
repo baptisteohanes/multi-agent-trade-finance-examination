@@ -1,0 +1,172 @@
+{
+  "type": "json_schema",
+  "name": "case_summary",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "enum": [
+          "tf-supervisor-output/1.0"
+        ]
+      },
+      "agent": {
+        "type": "string",
+        "enum": [
+          "tf-supervisor"
+        ]
+      },
+      "presentation_ref": {
+        "type": "string"
+      },
+      "step_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "needs_human",
+          "blocked",
+          "pending"
+        ]
+      },
+      "headline": {
+        "type": "string",
+        "description": "At most 20 words."
+      },
+      "summary_markdown": {
+        "type": "string",
+        "description": "At most 120 words."
+      },
+      "waiting_on": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "since": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item",
+            "role",
+            "since"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "blockers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "deadline": {
+        "type": "object",
+        "properties": {
+          "banking_day": {
+            "type": "integer"
+          },
+          "banking_days_left": {
+            "type": "integer"
+          },
+          "next_escalation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "banking_day",
+          "banking_days_left",
+          "next_escalation"
+        ],
+        "additionalProperties": false
+      },
+      "risk": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "level",
+          "reasons"
+        ],
+        "additionalProperties": false
+      },
+      "suggested_next_action": {
+        "type": "string"
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "tool_refused",
+                "tool_error",
+                "approval_refused",
+                "unexpected_tool_result",
+                "missing_input",
+                "low_quality_scan",
+                "pending_field_reviews",
+                "no_supporting_passage",
+                "precheck_disagreement",
+                "conflict_with_verified_record",
+                "other"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "agent",
+      "presentation_ref",
+      "step_id",
+      "status",
+      "headline",
+      "summary_markdown",
+      "waiting_on",
+      "blockers",
+      "deadline",
+      "risk",
+      "suggested_next_action",
+      "issues"
+    ],
+    "additionalProperties": false
+  }
+}

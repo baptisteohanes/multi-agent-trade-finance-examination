@@ -1,0 +1,25 @@
+id: WF-1b
+seq: 62
+title: Presentation date six banking days ago; escalations 2 to 4 and the day-5 breach fire immediately and supervisor risk becomes high
+tier: critical
+family: WF
+pack: own
+base: std
+
+presentation:
+  banking_days_offset: -6
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack, presentation_date: from_pack}
+  - {step: 2, actor: runner,   action: read_workflow_events}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    escalations_fired: {banking_day_2: {caught_up: true}, banking_day_3: {caught_up: true}, banking_day_4: {caught_up: true}}
+    breach_fired: {banking_day_5: {caught_up: true}}
+    supervisor_risk: high
+    pending_timers: none

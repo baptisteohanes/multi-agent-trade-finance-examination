@@ -1,0 +1,32 @@
+/* Page-level layout: title rows, rhythm, the review board, replay timelines, notices. Tokens only. */
+.page-title { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s6); align-items: center; margin: var(--s4) 0 var(--s6); }
+.page-title h1 { margin: 0; font: var(--t-title3); margin-right: auto; }
+.page-title label.inline { margin: 0; }
+label.inline { align-items: center; }
+label.inline select, label.inline input:not([type=checkbox]):not([type=radio]) { margin-top: 0; width: auto; }
+main > h1 { font: var(--t-title3); margin: var(--s4) 0 var(--s6); }
+
+.manual-queue { margin-top: var(--s4); display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
+.manual-queue label { margin: 0; }
+.notices { list-style: none; padding: 0; margin: 0; }
+.notices li { margin: var(--s4) 0; }
+.timeline { margin: var(--s4) 0; padding-left: var(--s8); }
+.timeline li { margin: var(--s3) 0; }
+
+/* field review: three panes (field list, field pane, page image) that stay in view while scrolling */
+.review-grid { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(18rem, 1.4fr) minmax(18rem, 1.6fr); gap: var(--s6); align-items: start; }
+.review-grid > * { min-width: 0; }
+.field-list { position: sticky; top: calc(var(--appbar-h) + var(--s6)); }
+.field-list ol { list-style: none; margin: 0; padding: var(--s3); max-height: calc(100vh - var(--appbar-h) - 5rem); overflow: auto; background: var(--bg1); border: 1px solid var(--stroke2); border-radius: var(--r-xl); box-shadow: var(--shadow2); }
+.field-list button { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); width: 100%; text-align: left; margin: 1px 0; background: transparent; color: var(--fg1); border: 1px solid transparent; font-weight: 400; white-space: normal; }
+.field-list button:hover { background: var(--bg3); border-color: transparent; }
+.field-list button.selected, .field-list button[aria-current="true"] { background: var(--brand-tint); border-color: var(--brand-tint-border); font-weight: 600; }
+.field-pane, .page-pane { position: sticky; top: calc(var(--appbar-h) + var(--s6)); }
+.field-pane h2 { margin-top: 0; font: var(--t-sub1); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s6); }
+.page-pane { background: var(--bg2); padding: var(--s4); }
+.page-svg, .page-img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.box { fill: var(--overlay-box); stroke: var(--overlay-box-stroke); stroke-width: 0.02; }
+.box.confirmed { fill: var(--overlay-confirmed); stroke: var(--overlay-confirmed-stroke); }
+.box.edited { fill: var(--overlay-edited); stroke: var(--overlay-edited-stroke); }
+.box.rejected { fill: var(--overlay-rejected); stroke: var(--overlay-rejected-stroke); }

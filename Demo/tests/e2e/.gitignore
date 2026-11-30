@@ -1,0 +1,6 @@
+# Run outputs: per-scenario results, gate evidence, summaries, browser traces. Statuses, ids and counts only (no token, password or document text), but never committed.
+out/
+*.jsonl
+pack-catalog-*.json
+.pytest_cache/
+__pycache__/

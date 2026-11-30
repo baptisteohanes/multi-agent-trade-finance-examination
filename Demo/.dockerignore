@@ -1,0 +1,43 @@
+# Image build context hygiene. Container Apps images are built with the context `Demo/src/` (so `common/` is reachable) or, for the
+# ops-runner, from a staged copy; keep this file in step with the context root you use. BuildKit also honours a
+# `<Dockerfile name>.dockerignore` next to a Dockerfile if a service needs different rules.
+
+# version control, environments and tracking
+.git
+**/.git
+.azure
+**/.azure
+.copilot-tracking
+**/.copilot-tracking
+
+# secrets and local settings (never baked into an image)
+**/.env
+**/.env.*
+**/local.settings.json
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+
+# Python and Node build artefacts
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.egg-info
+**/.python_packages
+**/node_modules
+**/.vite
+
+# tests and test keys do not ship in an image (a service that needs a test folder at build time re-includes it with a `!` rule)
+**/tests
+
+# material that is not part of any image
+docs
+infra
+scripts/probes
+**/*.drawio
+**/*.mmd

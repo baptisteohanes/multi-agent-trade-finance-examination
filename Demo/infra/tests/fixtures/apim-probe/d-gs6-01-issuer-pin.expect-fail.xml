@@ -1,0 +1,41 @@
+<!-- Self-test fixture (Test-ApimPolicies.ps1 -SelfTest). MUST be refused by API Management: it carries the exact
+     DEV-003 construct of gate an earlier run (Demo/src/agents/build/out/policies/mcp-tf-extraction.policy.xml line 25,
+     refused with "The explicit expression block is missing a closing ")" character ... Line 25, position 31",
+     correlation ea065534-630d-425e-80cf-4fc291e384ec). If the probe saves this file, the probe does not reproduce the
+     defect class and its PASS results must not be trusted. The when element is kept on line 25 on purpose. -->
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="tokenTid" value="@(context.Request.Headers.GetValueOrDefault(&quot;x-tid&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <set-variable name="tokenIss" value="@(context.Request.Headers.GetValueOrDefault(&quot;x-iss&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <!-- padding to keep the construct on line 25, as in the earlier-run policy (this is line 11) -->
+        <!-- 12 -->
+        <!-- 13 -->
+        <!-- 14 -->
+        <!-- 15 -->
+        <!-- 16 -->
+        <!-- 17 -->
+        <!-- 18 -->
+        <!-- 19 -->
+        <!-- 20 -->
+        <!-- 21 -->
+        <!-- 22 -->
+        <!-- 23 -->
+        <choose>
+            <when condition="@((string)context.Variables[&quot;tokenTid&quot;] != &quot;{{tf-tenant-id}}&quot;.ToLowerInvariant() || ((string)context.Variables[&quot;tokenIss&quot;] != &quot;https://sts.windows.net/{{tf-tenant-id}}/&quot;.ToLowerInvariant() &amp;&amp; (string)context.Variables[&quot;tokenIss&quot;] != &quot;https://login.microsoftonline.com/{{tf-tenant-id}}/v2.0&quot;.ToLowerInvariant()))">
+                <return-response>
+                    <set-status code="401" reason="Unauthorized" />
+                </return-response>
+            </when>
+        </choose>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

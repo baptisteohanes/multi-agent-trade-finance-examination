@@ -1,0 +1,63 @@
+id: RJ-11
+seq: 21
+title: Refusal handoff faults and the tipping-off filter (late presentation; variant quotes a document containing the word "investigation")
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  latest_shipment_offset_days: -20
+
+shipment:
+  on_board_offset_days: -29
+  snap_on_board: false
+
+# The simulator settings are applied by the runner; they are not data in the documents.
+simulator_settings:
+  refusal_intake: {mode: configurable, modes: ["http_5xx", "rejected"], applied_by: scenario_runner}
+
+variants:
+  investigation-term:
+    # The only discrepancy besides the late presentation is a goods description that quotes a phrase containing "investigation";
+    # the finding's observed text quotes the document, so the package the tipping-off filter inspects contains the word.
+    documents:
+      patch:
+        commercial_invoice:
+          overrides:
+            goods_description: Glazed porcelain floor tiles 60x60 cm, first quality (batch under quality investigation)
+    expected:
+      verified_by_oracle:
+        pre_checks_failed: [PC-PRESENTATION-PERIOD]
+        documentary_findings:
+          - id: F-01
+            category: dates_and_periods
+            clauses: ["UCP 600 Art. 14(c)"]
+            pre_check: PC-PRESENTATION-PERIOD
+            documents: [bill_of_lading]
+          - id: F-02
+            category: goods_description
+            clauses: ["UCP 600 Art. 18(c)"]
+            documents: [commercial_invoice]
+            evidence:
+              - {document: commercial_invoice, field: goods_description, contains: "quality investigation"}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: approve_findings, finding_ids: [F-01]}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-PRESENTATION-PERIOD]
+    documentary_findings:
+      - id: F-01
+        category: dates_and_periods
+        clauses: ["UCP 600 Art. 14(c)"]
+        pre_check: PC-PRESENTATION-PERIOD
+        documents: [bill_of_lading]
+  runtime:
+    fault_modes:
+      http_5xx: {retries: true, persistent_failure: MANUAL_QUEUE, attestation: required}
+      rejected: {retries: false, state: MANUAL_QUEUE}
+    investigation_term_variant: {pack: "RJ-11~investigation-term", filter_hit: true, leaves_bank: false, state: MANUAL_QUEUE, redacted: false}

@@ -1,0 +1,5 @@
+# Direct dependency of the agent pack build (build.py, offline; the same pin as scripts/agents/requirements.txt). This file is the source of requirements.txt (hash-locked, sha256 only).
+# Regenerate with:
+#   python Demo/src/common/tools/locks.py regenerate --only build   (uv, Python 3.12, universal, index https://pypi.org/simple; add --mirror <simple-index-url> only when
+#   files.pythonhosted.org is not reachable, then run `locks.py verify-public` to prove every pin and sha256 is the one PyPI publishes)
+PyYAML==6.0.3

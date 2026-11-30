@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfdemo-common"
+version = "0.1.0"
+description = "Shared library for the CS22 trade-finance demo services (auth, calendar, FX, tipping-off, journal, approval tokens, SQL, logging)."
+requires-python = ">=3.12"
+# Direct runtime dependencies; the hash-pinned resolved set is requirements.lock.
+dependencies = [
+  "PyJWT[crypto]>=2.10,<3",
+  "cryptography>=50.0.2,<51",   # the advisory-fixed range that requirements.in and the lock use; Windows ARM64 has no wheel above 46.0.3 (a native build is needed there)
+  "pyodbc>=5.2",
+  "azure-identity>=1.19",
+  "azure-keyvault-keys>=4.10",
+  "tzdata>=2024.2",
+]
+
+[tool.setuptools]
+packages = ["tfdemo_common"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"

@@ -1,0 +1,27 @@
+id: RL-2
+seq: 52
+title: The settlement instruction names a bank other than the beneficiary's registered bank; needs a person, nothing is submitted
+tier: best-effort
+family: RL
+pack: own
+base: std
+
+documents:
+  patch:
+    draft:
+      overrides:
+        payee: Pay to the order of Orion Offshore Bank Ltd, account SYN-ACC-XX-777701, BIC SYNOKYGEXXX
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: system,   action: prepare_settlement_instruction}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    release_flags: [settlement_instruction_names_other_bank]
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    release_agent_result: needs_human
+    payment_submitted: false

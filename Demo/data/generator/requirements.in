@@ -1,0 +1,10 @@
+# Runtime dependencies of the synthetic dataset generator (direct only; the resolved, hash-pinned set is requirements.lock).
+# Regenerate with:
+#   uv pip compile requirements.in --universal --python-version 3.12 --generate-hashes --default-index https://pypi.org/simple -o requirements.lock
+#   (the same flags as `python Demo/src/common/tools/locks.py regenerate`; then `python Demo/src/common/tools/locks.py check` and `verify-public`)
+reportlab>=4.2,<5             # PDF writer (invariant mode, so the same input gives byte-identical files)
+Pillow>=13.0.0,<14            # scan simulation: rasterise, skew, noise, stamps; image-only PDFs (P13 H3: 13.0.0 fixes the 12.3.0 advisories)
+arabic-reshaper>=3.0,<4       # Arabic letter shaping (contextual forms)
+python-bidi==0.4.2            # bidi reordering; 0.4.2 is pure Python (newer releases are Rust wheels without a Windows-arm64 build)
+pypdf>=5,<7                   # local text extraction for the tests (no Azure call)
+PyYAML>=6,<7                  # scenario definition files

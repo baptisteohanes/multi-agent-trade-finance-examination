@@ -1,0 +1,30 @@
+id: RJ-6
+seq: 16
+title: The insurance document required by field 46A is not presented
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+documents:
+  remove: [insurance_document]          # 46A still requires it
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: []
+    documentary_findings:
+      - id: F-01
+        category: document_missing
+        clauses: ["UCP 600 Art. 14(a)"]
+        checklist_item: C-01
+        documents: [insurance_document]
+  runtime:
+    gates: [G1]
+    checklist_result: {C-01: discrepant}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

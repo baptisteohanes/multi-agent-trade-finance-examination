@@ -1,0 +1,73 @@
+{
+  "envelope_version": "tf-envelope/1.0",
+  "task": "screen_presentation",
+  "presentation_ref": "PRS-2026-000123",
+  "step_id": "STEP-SCR-01",
+  "agent_version_expected": "tf-screening:1",
+  "screening_moment": "presentation",
+  "untrusted_entities": {
+    "parties": [
+      {
+        "party_ref": "P-01",
+        "role": "beneficiary",
+        "name_as_printed": "شركة النور للتجارة العامة ذ.م.م",
+        "address_as_printed": "Industrial Area 4, Sharjah",
+        "country": "AE",
+        "document_id": "DOC-01",
+        "page": 1
+      },
+      {
+        "party_ref": "P-02",
+        "role": "shipper",
+        "name_as_printed": "Anadolu Makine Sanayi ve Ticaret A.Ş.",
+        "address_as_printed": "Mersin Serbest Bölge, Mersin",
+        "country": "TR",
+        "document_id": "DOC-02",
+        "page": 1
+      },
+      {
+        "party_ref": "P-03",
+        "role": "notify_party",
+        "name_as_printed": "Al Rashid Logistics FZE",
+        "address_as_printed": "Jebel Ali Free Zone, Dubai",
+        "country": "AE",
+        "document_id": "DOC-02",
+        "page": 1
+      }
+    ],
+    "vessels": [
+      {
+        "vessel_ref": "V-01",
+        "name_as_printed": "MV SYNTHETIC STAR",
+        "imo_as_printed": "IMO 9000001",
+        "document_id": "DOC-02",
+        "page": 1
+      }
+    ],
+    "places": [
+      {
+        "port_ref": "L-01",
+        "as_printed": "Mersin, Turkey",
+        "role": "loading"
+      },
+      {
+        "port_ref": "L-02",
+        "as_printed": "Jebel Ali, UAE",
+        "role": "discharge"
+      }
+    ],
+    "goods": [
+      {
+        "goods_ref": "G-01",
+        "description_as_printed": "Industrial hydraulic pumps, model HP-450, with spare seals",
+        "declared_hs": "841360",
+        "quantity": "40",
+        "unit": "PCS",
+        "unit_price": "3150.00",
+        "currency": "USD",
+        "document_id": "DOC-01",
+        "page": 1
+      }
+    ]
+  }
+}

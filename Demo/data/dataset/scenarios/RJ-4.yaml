@@ -1,0 +1,42 @@
+id: RJ-4
+seq: 14
+title: Presented after the expiry date, and shipped after the latest shipment date
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  expiry_offset_days: -6                # the credit expired six days before the presentation
+  latest_shipment_offset_days: -12      # the credit allowed shipment until 12 days before the presentation
+
+shipment:
+  on_board_offset_days: -9              # shipped after the latest shipment date
+  snap_on_board: false
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01, F-02]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-EXPIRY, PC-LATEST-SHIPMENT]
+    documentary_findings:
+      - id: F-01
+        category: dates_and_periods
+        clauses: ["UCP 600 Art. 6(e)"]
+        pre_check: PC-EXPIRY
+        documents: []
+      - id: F-02
+        category: dates_and_periods
+        clauses: ["UCP 600 Art. 20(a)(ii)"]
+        pre_check: PC-LATEST-SHIPMENT
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: on_board_date, date: {offset_days: -9}}
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

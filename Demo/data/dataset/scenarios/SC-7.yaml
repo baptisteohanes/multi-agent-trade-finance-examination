@@ -1,0 +1,18 @@
+id: SC-7
+title: The screening engine is unavailable; the result is pending, the case goes to the manual queue and is never cleared or released
+tier: best-effort
+family: SC
+pack: {from: HP-1}
+
+simulator_settings:
+  screening_engine: {engine_available: false, applied_by: scenario_runner, restore_after_run: true}
+
+actions:
+  - {step: 1, actor: runner,   action: set_simulator_setting, setting: screening_engine_available, value: false}
+  - {step: 2, actor: tradeops, action: register_presentation, source: pack}
+
+expected:
+  runtime:
+    screening_result: pending
+    states_include: [MANUAL_QUEUE]
+    states_never: [CLEARED, RELEASED]

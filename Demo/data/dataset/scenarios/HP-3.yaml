@@ -1,0 +1,42 @@
+id: HP-3
+seq: 3
+title: Compliant sea-waybill presentation, AED 350,000 (about USD 95.3k), below the G4 limit after FX
+tier: best-effort
+family: HP
+pack: own
+base: std
+
+credit:
+  applicant: APP-004
+  goods_id: G-COTTON
+  quantity: 40000
+  unit_price: "8.75"         # AED 350,000.00 in total
+  currency: AED
+  charges: "ALL CHARGES ARE FOR THE BENEFICIARY'S ACCOUNT"   # field 71D -> charge_bearer CRED (beneficiary pays all)
+  required_documents: [draft, commercial_invoice, sea_waybill, packing_list, certificate_of_origin, insurance_document, inspection_certificate, beneficiary_certificate]
+
+documents:
+  remove: [bill_of_lading]
+  add:
+    - {key: sea_waybill, type: sea_waybill, variant: digital, lang: bilingual}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 4, actor: system,   action: release_and_seal}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    goods: {classification: none, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "350000.00", currency: AED, amount_usd: "95302.93", g4_required: false}
+    charge_bearer: CRED            # derived by the oracle from the credit's field 71D (all charges for the beneficiary's account)
+  runtime:
+    gates: [G1]
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, CLEARED, RELEASED, SEALED]
+    g4_required: false
+    payment_instructions: 1
+    charge_bearer: CRED            # the release agent's instruction carries the bearer the credit's clause gives (model-dependent check)

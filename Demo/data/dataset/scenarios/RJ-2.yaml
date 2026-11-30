@@ -1,0 +1,39 @@
+id: RJ-2
+seq: 12
+title: Credit requires discharge at Jebel Ali; the bill of lading shows Jeddah
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  goods_id: G-TILES
+  port_of_discharge: AEJEA
+
+documents:
+  patch:
+    bill_of_lading:
+      overrides:
+        port_of_discharge: Jeddah
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: []
+    documentary_findings:
+      - id: F-01
+        category: transport_terms
+        clauses: ["UCP 600 Art. 20(a)(iii)"]
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: port_of_discharge, equals: Jeddah}
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    gate_outcomes: {G1: refusal}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

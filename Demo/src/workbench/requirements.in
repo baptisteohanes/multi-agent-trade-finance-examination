@@ -1,0 +1,9 @@
+# Direct runtime dependencies of the workbench API. tfdemo_common is COPYed into the image (build context Demo/src), so its own
+# direct dependencies are included here through the relative include; the hash-pinned resolution is requirements.lock.
+# Regenerate with (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple), through the shared tool with the workbench spec:
+#   python Demo/src/common/tools/locks.py regenerate --only workbench      (workbench is registered in the SPECS of the shared tool)
+-r ../common/requirements.in
+fastapi>=0.115,<1           # HTTP API (sync handlers run in the threadpool; raw-body upload passthrough)
+uvicorn>=0.32,<1            # ASGI server, port 8000
+requests>=2.32              # calls to approval-service, docs-service, workflow and the simulated bank systems (bearer token from the managed identity)
+azure-storage-blob>=12.23   # read-only read of the sealed decision records in the `evidence` container (auditor export), managed identity

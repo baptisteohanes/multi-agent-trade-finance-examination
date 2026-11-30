@@ -1,0 +1,13 @@
+# Direct runtime dependencies of the workflow Function app (the implementation to T04). tfdemo_common is VENDORED into the package by
+# build/vendor_common.py (see README), so its own direct dependencies are included through the relative include.
+# This file is the source of requirements.txt (the file Oryx / the Flex build installs). Regenerate with:
+#   python ../common/tools/locks.py regenerate   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+# (build/vendor_common.py --lock does exactly that and refuses to run if the result differs from the committed file under --check)
+-r ../common/requirements.in
+azure-functions>=1.21
+azure-functions-durable>=1.2.10
+azure-ai-projects>=2.0.0    # AIProjectClient.get_openai_client(): Responses with agent_reference (pack invoke_agent)
+openai>=1.60
+jsonschema>=4.23            # strict output schemas of the six agents (post_checks)
+hijridate>=2.3              # Umm al-Qura Hijri to Gregorian conversion (rules.parse_date; 1343-1500 AH, a documented tabular fallback outside it)
+requests>=2.32              # ARM (APIM named values), docs-service and ACS REST calls

@@ -1,0 +1,36 @@
+id: WF-4
+seq: 64
+title: "Low-confidence reading: a stamp over the bill of lading date, a Hijri invoice date, transliterated names and Eastern-Arabic digits"
+tier: best-effort
+family: WF
+pack: own
+base: std
+
+documents:
+  patch:
+    bill_of_lading:
+      variant: scan                      # rasterised and degraded: OCR is genuinely exercised
+      stamps:
+        - {lines: ["PORT AUTHORITY", "RECEIVED"], over_field: on_board_date, angle: 14, color: [0.55, 0.10, 0.10]}
+    commercial_invoice:
+      overrides:
+        invoice_date: {hijri_of: {from: invoice, days: 0}, lang: en, eastern: false}    # a Hijri date in the English column
+      ar_values:
+        invoice_date: {hijri_of: {from: invoice, days: 0}, lang: ar, eastern: true}      # and in Arabic with Eastern-Arabic digits
+    certificate_of_origin:
+      lang: ar                            # Arabic-primary layout: Arabic labels, transliterated names, Eastern-Arabic digits
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: try_complete_review_without_all_fields, expect: blocked}
+  - {step: 3, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []             # the bill of lading is a scan: the oracle reads digital documents only
+    pre_checks_failed: []
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    low_confidence_fields_highlighted: [bill_of_lading.on_board_date, commercial_invoice.invoice_date]
+    reason_codes: {commercial_invoice.invoice_date: HIJRI_CONVERSION, bill_of_lading.on_board_date: OVERLAP_STAMP}
+    examination_blocked_until_every_field_has_a_field_review_row: true

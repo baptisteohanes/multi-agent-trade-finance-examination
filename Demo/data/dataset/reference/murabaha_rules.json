@@ -1,0 +1,27 @@
+{
+  "dataset": "murabaha_rules",
+  "label": "SYNTHETIC rule set for the deterministic Murabaha sequence check. The rule_json grammar is the dataset's proposal for P06 (check_murabaha_sequence): ordering predicates over event types. Basis: AAOIFI Shari'ah Standard No. 8 (Murabahah), clauses 3/1/1 and 3/2/1, in the demo's own words.",
+  "maps_to": "tfs.murabaha_rule (rule_id, version_no, description, rule_json, active)",
+  "event_types": ["PROMISE", "PURCHASE", "AGENCY_APPOINTMENT", "POSSESSION", "SALE"],
+  "result_values": ["passed", "failed", "incomplete"],
+  "rows": [
+    {"rule_id": "MR-REQUIRED-EVENTS", "version_no": 1, "active": true,
+     "description": "Every Murabaha needs a recorded promise, purchase, possession and sale. A missing event makes the check incomplete.",
+     "rule_json": {"type": "required", "events": ["PROMISE", "PURCHASE", "POSSESSION", "SALE"], "on_violation": "incomplete", "basis": "AAOIFI SS 8 3/1/1, 3/2/1"}},
+    {"rule_id": "MR-PURCHASE-BEFORE-SALE", "version_no": 1, "active": true,
+     "description": "The institution concludes its purchase before it sells to the customer.",
+     "rule_json": {"type": "before", "first": "PURCHASE", "then": "SALE", "on_violation": "failed", "basis": "AAOIFI SS 8 3/1/1"}},
+    {"rule_id": "MR-POSSESSION-BEFORE-SALE", "version_no": 1, "active": true,
+     "description": "The institution takes actual or constructive possession before the sale; a sale dated before possession fails.",
+     "rule_json": {"type": "before", "first": "POSSESSION", "then": "SALE", "on_violation": "failed", "basis": "AAOIFI SS 8 3/1/1, 3/2/1"}},
+    {"rule_id": "MR-PROMISE-FIRST", "version_no": 1, "active": true,
+     "description": "The customer's promise precedes the institution's purchase.",
+     "rule_json": {"type": "before", "first": "PROMISE", "then": "PURCHASE", "on_violation": "failed", "basis": "AAOIFI SS 8 2/1 (promise stage, standard level)"}},
+    {"rule_id": "MR-PURCHASE-BEFORE-POSSESSION", "version_no": 1, "active": true,
+     "description": "Possession follows the purchase.",
+     "rule_json": {"type": "before", "first": "PURCHASE", "then": "POSSESSION", "on_violation": "failed", "basis": "AAOIFI SS 8 3/2/1"}},
+    {"rule_id": "MR-AGENCY-BEFORE-ACT", "version_no": 1, "active": true,
+     "description": "Where an agent acts for the institution, the agency appointment precedes the purchase and the possession it covers.",
+     "rule_json": {"type": "before", "first": "AGENCY_APPOINTMENT", "then": "PURCHASE", "when_present": "AGENCY_APPOINTMENT", "on_violation": "failed", "basis": "AAOIFI SS 8 3/1/2 (agency, standard level)"}}
+  ]
+}

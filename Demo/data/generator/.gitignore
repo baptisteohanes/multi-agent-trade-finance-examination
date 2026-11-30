@@ -1,0 +1,6 @@
+# Generated output and local environments are never committed (the default output folder is Demo/.build/dataset-out, which Demo/.gitignore already covers).
+out/
+*.pdf
+.venv/
+__pycache__/
+.pytest_cache/

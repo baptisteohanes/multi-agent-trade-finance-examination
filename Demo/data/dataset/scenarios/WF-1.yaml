@@ -1,0 +1,25 @@
+id: WF-1
+seq: 61
+title: Presentation date three banking days ago with G1 pending; escalations on day 2 and 3 fire with caught_up and a day-4 timer is chained
+tier: best-effort
+family: WF
+pack: own
+base: std
+
+presentation:
+  banking_days_offset: -3
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack, presentation_date: from_pack}
+  - {step: 2, actor: runner,   action: read_workflow_events}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    escalations_fired: {banking_day_2: {caught_up: true}, banking_day_3: {caught_up: true}}
+    chained_timer_to: banking_day_4_0900
+    notices: {in_app: true, email_send_status_recorded: true}
+    supervisor_risk: not_high

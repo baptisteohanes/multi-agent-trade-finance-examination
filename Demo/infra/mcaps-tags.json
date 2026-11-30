@@ -1,0 +1,6 @@
+{
+  "SecurityControl": "Ignore",
+  "TrustControl": "Ignore",
+  "Automation": "Ignore",
+  "CostControl": "Ignore"
+}

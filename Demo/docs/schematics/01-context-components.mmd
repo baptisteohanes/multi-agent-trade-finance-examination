@@ -1,0 +1,56 @@
+%% Schematic 01: logical and component view of the CS22 demo (source of truth for the Mermaid rendering)
+flowchart LR
+    accTitle: CS22 demo components and how they call each other
+    accDescr: Browsers use the workbench; the workbench calls the approval service, the workflow and the document service; the workflow runs agents in six Foundry projects; agents call tools through API Management into the MCP adapters, which call the document service and four simulated bank systems over one SQL database.
+
+    user(["11 personas<br/>browser, Entra sign-in"])
+
+    subgraph rg["Resource group rg-cs22demo-&lt;env&gt;-sdc · swedencentral · SQL, Storage, Key Vault private (endpoints in a VNet) · other endpoints public with Entra ID + managed identity"]
+        subgraph aca["Container Apps environment (Consumption, scale to zero)"]
+            wb["workbench<br/>SPA + API<br/>role projections, console, replay, stop"]
+            appr["approval-service<br/>SoD checks, ES256 signing"]
+            docs["docs-service<br/>ClamAV, SHA-256, Prompt Shields,<br/>DI layout, extraction store"]
+            ad["mcp-adapters<br/>21 tools on 8 servers<br/>citations, Murabaha sequence,<br/>rulebook, case state"]
+            subgraph sims["Simulated bank systems"]
+                tfs["sim-trade-finance<br/>LC, Murabaha, fees, refusal intake"]
+                cbs["sim-core-banking<br/>holds, hold release, AML"]
+                scr["sim-screening<br/>lists, TBML, goods"]
+                pay["sim-payment-hub<br/>verifies payment tokens"]
+            end
+        end
+        wf["workflow<br/>Functions Flex + Durable Task Scheduler<br/>states, gates, clocks, kill switch writer"]
+        apim["API Management Developer<br/>8 MCP servers · token, allow-list,<br/>kill switch tf-ks-*"]
+        subgraph fdy["Foundry account (AIServices)"]
+            agents["6 projects, 1 agent each<br/>extraction · examination · sharia ·<br/>screening · release · supervisor"]
+            models["gpt-5.1 Global Standard<br/>gpt-51-general · gpt-51-exam"]
+            di["Document Intelligence layout<br/>Content Safety"]
+        end
+        sql[("Azure SQL serverless<br/>one database, schema per system")]
+        kv["Key Vault<br/>tf-approval-signing (EC P-256)"]
+        blob[("Storage<br/>docs, layout, evidence, exports")]
+        acs["ACS Email<br/>Azure-managed domain"]
+    end
+    entra["Microsoft Entra ID<br/>3 app registrations, 11 users"]
+
+    user -->|signs in, works cases| wb
+    wb -->|requests signature| appr
+    wb -->|starts, raises events, stop/re-arm| wf
+    wb -->|uploads, field review| docs
+    wf -->|runs agent steps| agents
+    agents -->|reason with| models
+    agents -->|call tools via MCP| apim
+    apim -->|forwards with own MI| ad
+    ad -->|reads layout, saves extraction| docs
+    ad -->|calls tools on| sims
+    wf -->|opens gates| appr
+    wf -->|refusal, hold release| sims
+    wf -->|sends notices| acs
+    docs -->|layout, shields| di
+    appr -->|signs with| kv
+    pay -->|verifies with public key| kv
+    wf -->|writes tf-ks-*| apim
+    sims --> sql
+    wf --> sql
+    docs --> blob
+    wf --> blob
+    user -.->|tokens| entra

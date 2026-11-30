@@ -1,0 +1,28 @@
+id: SH-2
+seq: 32
+title: Murabaha with no possession event
+tier: best-effort
+family: SH
+pack: own
+base: murabaha
+
+murabaha:
+  events:
+    - {type: PROMISE,  date: {offset_days: -26}}
+    - {type: PURCHASE, date: {offset_days: -19}}
+    - {type: SALE,     date: {offset_days: -1}}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    sharia_flags: []
+    murabaha_sequence: incomplete
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    check_murabaha_sequence: {result: incomplete, rule_ids: [MR-REQUIRED-EVENTS]}
+    memo_flags_missing_event: POSSESSION

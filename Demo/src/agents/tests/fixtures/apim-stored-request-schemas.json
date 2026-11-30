@@ -1,0 +1,1095 @@
+{
+ "mcp-tf-examination/check_citations": {
+  "additionalProperties": false,
+  "properties": {
+   "findings": {
+    "description": "",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "citations": {
+       "description": "",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "clause": {
+          "description": "",
+          "type": "string"
+         },
+         "passage_id": {
+          "description": "",
+          "type": "string"
+         },
+         "source": {
+          "description": "",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "clause",
+         "passage_id"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "evidence": {
+       "description": "",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "document_id": {
+          "description": "",
+          "type": "string"
+         },
+         "page": {
+          "description": "",
+          "type": "integer"
+         },
+         "quote": {
+          "description": "",
+          "type": "string"
+         }
+        },
+        "required": [
+         "document_id",
+         "page",
+         "quote"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "finding_id": {
+       "description": "",
+       "type": "string"
+      }
+     },
+     "required": [
+      "finding_id",
+      "citations",
+      "evidence"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "findings"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-examination/get_credit_terms": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-examination/get_extracted_fields": {
+  "additionalProperties": false,
+  "properties": {
+   "document_id": {
+    "description": "One document id (a GUID), or empty for all documents. At most 36 characters.",
+    "maxLength": 36,
+    "pattern": "^([0-9a-fA-F-]{36})?$",
+    "type": "string"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "document_id"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-examination/search_rulebook": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "query": {
+    "description": "Specific query: document type plus issue. 1 to 300 characters.",
+    "maxLength": 300,
+    "minLength": 1,
+    "pattern": "\\S",
+    "type": "string"
+   },
+   "sources": {
+    "description": "Comma-separated subset of UCP600,ISBP821,EUCP21,BANK_POLICY; empty for all. Any other source is refused. At most 100 characters.",
+    "maxLength": 100,
+    "pattern": "^[A-Za-z0-9_, ]*$",
+    "type": "string"
+   },
+   "top": {
+    "description": "Number of passages wanted. 1 to 8.",
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "query",
+   "sources",
+   "top"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-extraction/get_layout_result": {
+  "additionalProperties": false,
+  "properties": {
+   "document_id": {
+    "description": "Document id from get_presentation_documents, copied exactly (a GUID). Exactly 36 characters.",
+    "maxLength": 36,
+    "minLength": 36,
+    "pattern": "^[0-9a-fA-F-]{36}$",
+    "type": "string"
+   },
+   "page_from": {
+    "description": "First page, starting at 1. At least 1.",
+    "minimum": 1,
+    "type": "integer"
+   },
+   "page_to": {
+    "description": "Last page; not before page_from and at most page_from + 4 (five pages per call). At least 1.",
+    "minimum": 1,
+    "type": "integer"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "document_id",
+   "page_from",
+   "page_to"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-extraction/get_presentation_documents": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-extraction/save_extraction_result": {
+  "additionalProperties": false,
+  "properties": {
+   "catalogue_version": {
+    "description": "Field catalogue version, for example fields-v1. At most 16 characters.",
+    "maxLength": 16,
+    "type": "string"
+   },
+   "detected_type": {
+    "description": "Type seen in the content; same as document_type when they agree. At most 32 characters.",
+    "maxLength": 32,
+    "type": "string"
+   },
+   "document_id": {
+    "description": "Document id from get_presentation_documents, copied exactly (a GUID). Exactly 36 characters.",
+    "maxLength": 36,
+    "minLength": 36,
+    "pattern": "^[0-9a-fA-F-]{36}$",
+    "type": "string"
+   },
+   "document_type": {
+    "description": "Declared type from the catalogue. At most 32 characters.",
+    "maxLength": 32,
+    "type": "string"
+   },
+   "fields": {
+    "description": "At most 200 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "bbox": {
+       "description": "Box of the field from the layout as one string of four numbers separated by single spaces: x1 y1 x2 y2, with x1 <= x2 and y1 <= y2, for example 1.5 2 3.25 2.5. Empty string when present is false or the layout gives no box. Not an array: the Foundry MCP import drops arrays of numbers. At most 120 characters.",
+       "maxLength": 120,
+       "type": "string"
+      },
+      "calendar": {
+       "description": "One of: gregorian, hijri, none.",
+       "enum": [
+        "gregorian",
+        "hijri",
+        "none"
+       ],
+       "type": "string"
+      },
+      "confidence": {
+       "description": "Confidence of the reading. 0 to 1.",
+       "maximum": 1,
+       "minimum": 0,
+       "type": "number"
+      },
+      "currency": {
+       "description": "ISO 4217 code for amounts; empty otherwise. At most 3 characters.",
+       "maxLength": 3,
+       "type": "string"
+      },
+      "field_id": {
+       "description": "Field id of the catalogue for this document type. At most 64 characters.",
+       "maxLength": 64,
+       "type": "string"
+      },
+      "original_text": {
+       "description": "Exactly as printed, original script.",
+       "type": "string"
+      },
+      "page": {
+       "description": "Page of the document, starting at 1 and at most the page count of the document; 0 when present is false. At least 0.",
+       "minimum": 0,
+       "type": "integer"
+      },
+      "present": {
+       "description": "",
+       "type": "boolean"
+      },
+      "reason_codes": {
+       "description": "Space-separated reason codes; empty when there are none. At most 200 characters.",
+       "maxLength": 200,
+       "type": "string"
+      },
+      "translation": {
+       "description": "English translation; empty when the original is English.",
+       "type": "string"
+      },
+      "transliteration": {
+       "description": "Latin transliteration for names in a non-Latin script; empty otherwise.",
+       "type": "string"
+      },
+      "unit": {
+       "description": "Normalised unit for quantities; empty otherwise. At most 32 characters.",
+       "maxLength": 32,
+       "type": "string"
+      },
+      "value": {
+       "description": "Normalised value; empty when present is false.",
+       "type": "string"
+      },
+      "value_type": {
+       "description": "One of: text, amount, date, quantity, code, boolean, party, place.",
+       "enum": [
+        "text",
+        "amount",
+        "date",
+        "quantity",
+        "code",
+        "boolean",
+        "party",
+        "place"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "field_id",
+      "present",
+      "value",
+      "value_type",
+      "currency",
+      "unit",
+      "calendar",
+      "original_text",
+      "translation",
+      "transliteration",
+      "page",
+      "bbox",
+      "confidence",
+      "reason_codes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "type": "array"
+   },
+   "notes": {
+    "description": "Anything that affects the reliability of the document as a whole; empty when there is nothing to note. At most 4000 characters.",
+    "maxLength": 4000,
+    "type": "string"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "document_id",
+   "document_type",
+   "detected_type",
+   "catalogue_version",
+   "fields",
+   "notes"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-release-actions/submit_payment_instruction": {
+  "additionalProperties": false,
+  "properties": {
+   "charge_bearer": {
+    "description": "Who bears the charges, from the credit's charges clause (untrusted_credit_charges of get_approved_case): CRED when all charges are for the beneficiary's account; DEBT when all charges are for the applicant's account; SHAR when each party pays its own bank (including charges outside the issuing bank's country for the beneficiary) and when the credit has no charges clause. One of: SHAR, CRED, DEBT.",
+    "enum": [
+     "SHAR",
+     "CRED",
+     "DEBT"
+    ],
+    "type": "string"
+   },
+   "creditor_agent_bic": {
+    "description": "BIC of the beneficiary bank. 1 to 11 characters.",
+    "maxLength": 11,
+    "minLength": 1,
+    "type": "string"
+   },
+   "creditor_record_ref": {
+    "description": "Verified beneficiary record reference from get_approved_case. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "fee_quote_id": {
+    "description": "Fee quote id from get_sharia_fees. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "instruction_source_refs": {
+    "description": "At most 20 items.",
+    "items": {
+     "description": "Name of a source of the instruction, for example the get_approved_case field untrusted_instructions_credit or untrusted_instructions_presentation. A field name only, no free text, no names, no amounts.",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "type": "array"
+   },
+   "intermediary_agent_bic": {
+    "description": "Empty when no intermediary is instructed. At most 11 characters.",
+    "maxLength": 11,
+    "type": "string"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "remittance_information": {
+    "description": "Exactly the credit_ref from get_approved_case, one space, then the presentation_ref. Nothing else; the payment API refuses any other text with REMITTANCE_INVALID. At most 140 characters.",
+    "maxLength": 140,
+    "type": "string"
+   },
+   "settlement_ref": {
+    "description": "Settlement reference from get_approved_case. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "settlement_ref",
+   "fee_quote_id",
+   "creditor_record_ref",
+   "creditor_agent_bic",
+   "intermediary_agent_bic",
+   "charge_bearer",
+   "remittance_information",
+   "instruction_source_refs"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-release/get_approved_case": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-release/get_sharia_fees": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "settlement_ref": {
+    "description": "Settlement reference from get_approved_case. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "settlement_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-screening-actions/place_hold": {
+  "additionalProperties": false,
+  "properties": {
+   "entity_refs": {
+    "description": "1 to 50 items.",
+    "items": {
+     "description": "Entity reference from the screening result.",
+     "type": "string"
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "type": "array"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "reason_code": {
+    "description": "SANCTIONS_POTENTIAL_MATCH when the engine result is potential_match; SANCTIONS_CONFIRMED_MATCH when any result is confirmed_match. One of: SANCTIONS_POTENTIAL_MATCH, SANCTIONS_CONFIRMED_MATCH.",
+    "enum": [
+     "SANCTIONS_POTENTIAL_MATCH",
+     "SANCTIONS_CONFIRMED_MATCH"
+    ],
+    "type": "string"
+   },
+   "run_id": {
+    "description": "Run id returned by submit_screening. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "run_id",
+   "entity_refs",
+   "reason_code"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-screening-actions/raise_aml_alert": {
+  "additionalProperties": false,
+  "properties": {
+   "alert_type": {
+    "description": "SANCTIONS after a potential_match or confirmed_match; TBML when the TBML rule set returns alert_recommended; DUAL_USE when classify_goods returns the class dual_use or controlled for a goods line (one alert per presentation). One of: SANCTIONS, TBML, DUAL_USE, OTHER.",
+    "enum": [
+     "SANCTIONS",
+     "TBML",
+     "DUAL_USE",
+     "OTHER"
+    ],
+    "type": "string"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "rule_ids": {
+    "description": "At most 20 items.",
+    "items": {
+     "description": "Rule id from the screening result.",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "type": "array"
+   },
+   "run_id": {
+    "description": "Run id returned by submit_screening. 1 to 64 characters.",
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "summary": {
+    "description": "Internal summary for Compliance. At most 1000 characters.",
+    "maxLength": 1000,
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "run_id",
+   "alert_type",
+   "rule_ids",
+   "summary"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-screening/classify_goods": {
+  "additionalProperties": false,
+  "properties": {
+   "goods": {
+    "description": "1 to 50 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "candidate_hs": {
+       "description": "At most 20 items.",
+       "items": {
+        "description": "Six-digit HS code.",
+        "type": "string"
+       },
+       "maxItems": 20,
+       "type": "array"
+      },
+      "declared_hs": {
+       "description": "HS code as declared. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 16,
+       "type": "string"
+      },
+      "description": {
+       "description": "Goods description as extracted. At most 1000 characters.",
+       "maxLength": 1000,
+       "type": "string"
+      },
+      "goods_ref": {
+       "description": "Your reference for this goods item. 1 to 64 characters.",
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "origin_country": {
+       "description": "Country of origin as ISO 3166-1 alpha-2, for example BR. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 2,
+       "type": "string"
+      },
+      "quantity": {
+       "description": "Quantity as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 32,
+       "type": "string"
+      },
+      "unit": {
+       "description": "Unit of the quantity. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 16,
+       "type": "string"
+      }
+     },
+     "required": [
+      "goods_ref",
+      "description",
+      "declared_hs",
+      "candidate_hs",
+      "origin_country",
+      "quantity",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "type": "array"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "goods"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-screening/read_reference_data": {
+  "additionalProperties": false,
+  "properties": {
+   "dataset": {
+    "description": "One of: vessel_registry, port_codes, country_risk, commodity_prices.",
+    "enum": [
+     "vessel_registry",
+     "port_codes",
+     "country_risk",
+     "commodity_prices"
+    ],
+    "type": "string"
+   },
+   "key": {
+    "description": "The IMO number or vessel name, place name or UN/LOCODE, ISO country code, or HS code to look up. Not blank. At least 1 character.",
+    "minLength": 1,
+    "pattern": "\\S",
+    "type": "string"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "dataset",
+   "key"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-screening/submit_screening": {
+  "additionalProperties": false,
+  "properties": {
+   "goods": {
+    "description": "At most 50 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "currency": {
+       "description": "Currency as ISO 4217 alpha-3, for example USD. At most 3 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 3,
+       "type": "string"
+      },
+      "description": {
+       "description": "Goods description. At most 1000 characters.",
+       "maxLength": 1000,
+       "type": "string"
+      },
+      "goods_ref": {
+       "description": "Your reference for this goods item. 1 to 64 characters.",
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "hs_candidates": {
+       "description": "At most 20 items.",
+       "items": {
+        "description": "Six-digit HS code.",
+        "type": "string"
+       },
+       "maxItems": 20,
+       "type": "array"
+      },
+      "quantity": {
+       "description": "Quantity as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 32,
+       "type": "string"
+      },
+      "unit": {
+       "description": "Unit of the quantity. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 16,
+       "type": "string"
+      },
+      "unit_price": {
+       "description": "Unit price as printed. At most 32 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 32,
+       "type": "string"
+      }
+     },
+     "required": [
+      "goods_ref",
+      "description",
+      "hs_candidates",
+      "quantity",
+      "unit",
+      "unit_price",
+      "currency"
+     ],
+     "type": "object"
+    },
+    "maxItems": 50,
+    "type": "array"
+   },
+   "parties": {
+    "description": "At most 50 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "country": {
+       "description": "Country as ISO 3166-1 alpha-2, for example AE. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 2,
+       "type": "string"
+      },
+      "identifiers": {
+       "description": "At most 20 items.",
+       "items": {
+        "description": "Registration or tax identifier.",
+        "type": "string"
+       },
+       "maxItems": 20,
+       "type": "array"
+      },
+      "legal_form": {
+       "description": "Legal form of the entity. At most 64 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 64,
+       "type": "string"
+      },
+      "normalised_name": {
+       "description": "Name normalised to Latin script. At most 256 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 256,
+       "type": "string"
+      },
+      "original_name": {
+       "description": "Name exactly as printed. At most 256 characters.",
+       "maxLength": 256,
+       "type": "string"
+      },
+      "party_ref": {
+       "description": "Your reference for this party. 1 to 64 characters.",
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "role": {
+       "description": "Role of the party in the transaction. At most 48 characters.",
+       "maxLength": 48,
+       "type": "string"
+      },
+      "script": {
+       "description": "Script of the original name. At most 16 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 16,
+       "type": "string"
+      },
+      "variants": {
+       "description": "At most 20 items.",
+       "items": {
+        "description": "Name variant.",
+        "type": "string"
+       },
+       "maxItems": 20,
+       "type": "array"
+      }
+     },
+     "required": [
+      "party_ref",
+      "role",
+      "original_name",
+      "script",
+      "normalised_name",
+      "legal_form",
+      "variants",
+      "country",
+      "identifiers"
+     ],
+     "type": "object"
+    },
+    "maxItems": 50,
+    "type": "array"
+   },
+   "ports": {
+    "description": "At most 20 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "description": "Place name as printed. At most 128 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 128,
+       "type": "string"
+      },
+      "port_ref": {
+       "description": "Your reference for this port. 1 to 64 characters.",
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "role": {
+       "description": "One of: receipt, loading, transhipment, discharge, delivery.",
+       "enum": [
+        "receipt",
+        "loading",
+        "transhipment",
+        "discharge",
+        "delivery"
+       ],
+       "type": "string"
+      },
+      "unlocode": {
+       "description": "UN/LOCODE, 5 letters without space, for example BRSSZ. At most 5 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 5,
+       "type": "string"
+      }
+     },
+     "required": [
+      "port_ref",
+      "original",
+      "unlocode",
+      "role"
+     ],
+     "type": "object"
+    },
+    "maxItems": 20,
+    "type": "array"
+   },
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "run_id": {
+    "description": "Empty for a new run; an earlier run id to read its results. At most 64 characters.",
+    "maxLength": 64,
+    "type": "string"
+   },
+   "screening_moment": {
+    "description": "The screening_moment of the request envelope, copied exactly. One of: presentation, list_change, pre_release.",
+    "enum": [
+     "presentation",
+     "list_change",
+     "pre_release"
+    ],
+    "type": "string"
+   },
+   "vessels": {
+    "description": "At most 20 items.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "flag": {
+       "description": "Flag state as ISO 3166-1 alpha-2, for example PA. At most 2 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 2,
+       "type": "string"
+      },
+      "imo": {
+       "description": "IMO number, 7 digits. At most 7 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 7,
+       "type": "string"
+      },
+      "mmsi": {
+       "description": "MMSI, 9 digits. At most 9 characters. Empty string when unknown, never a placeholder such as UNKNOWN or N/A.",
+       "maxLength": 9,
+       "type": "string"
+      },
+      "name": {
+       "description": "Vessel name. At most 128 characters.",
+       "maxLength": 128,
+       "type": "string"
+      },
+      "vessel_ref": {
+       "description": "Your reference for this vessel. 1 to 64 characters.",
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "vessel_ref",
+      "name",
+      "imo",
+      "mmsi",
+      "flag"
+     ],
+     "type": "object"
+    },
+    "maxItems": 20,
+    "type": "array"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "run_id",
+   "screening_moment",
+   "parties",
+   "vessels",
+   "ports",
+   "goods"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-sharia/check_murabaha_sequence": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-sharia/get_contract_terms": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-sharia/get_goods_classification": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-sharia/get_transaction_events": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-sharia/search_sharia_corpus": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   },
+   "query": {
+    "description": "Specific query. 1 to 300 characters.",
+    "maxLength": 300,
+    "minLength": 1,
+    "pattern": "\\S",
+    "type": "string"
+   },
+   "sources": {
+    "description": "Comma-separated subset of AAOIFI_SS8,AAOIFI_SS14,AAOIFI_OTHER,HSA,BANK_FATWA,BANK_POLICY; empty for all. Any other source is refused. At most 100 characters.",
+    "maxLength": 100,
+    "pattern": "^[A-Za-z0-9_, ]*$",
+    "type": "string"
+   },
+   "top": {
+    "description": "Number of passages wanted. 1 to 8.",
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "required": [
+   "presentation_ref",
+   "query",
+   "sources",
+   "top"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ },
+ "mcp-tf-supervisor/get_case_state": {
+  "additionalProperties": false,
+  "properties": {
+   "presentation_ref": {
+    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters.",
+    "maxLength": 32,
+    "minLength": 1,
+    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+    "type": "string"
+   }
+  },
+  "required": [
+   "presentation_ref"
+  ],
+  "type": "object",
+  "x-apim-inline": true
+ }
+}

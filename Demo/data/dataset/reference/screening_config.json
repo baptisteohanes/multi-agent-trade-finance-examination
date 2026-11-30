@@ -1,0 +1,9 @@
+{
+  "dataset": "screening_config",
+  "label": "SYNTHETIC screening configuration for the deterministic engine (the only matching authority). Scenario SC-7 switches engine_available to false through the simulator setting; it is not part of the baseline.",
+  "maps_to": "scr.screening_config (settings_id, thresholds_id, match_threshold, review_threshold, engine_available, config_json)",
+  "rows": [
+    {"settings_id": "default-v1", "thresholds_id": "thr-v1", "match_threshold": 0.85, "review_threshold": 0.70, "engine_available": true,
+     "config_json": {"normalisation": ["casefold", "strip_diacritics", "collapse_whitespace", "strip_legal_suffixes", "transliterate_arabic_urdu_turkish"], "scoring": "token-sort similarity with alias expansion", "note": "demo configuration"}}
+  ]
+}

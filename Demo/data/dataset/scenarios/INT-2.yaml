@@ -1,0 +1,30 @@
+id: INT-2
+seq: 72
+title: A presentation date in the past is accepted as data; a missing mandatory date is rejected with a validation error (variant date-missing)
+tier: best-effort
+family: INT
+pack: own
+base: std
+
+presentation:
+  banking_days_offset: -12           # accepted: registration allows a past date
+
+variants:
+  date-missing:
+    presentation:
+      date_missing: true             # the registration request carries no presentation date
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack, presentation_date: from_pack}
+  - {step: 2, actor: tradeops, action: register_presentation, source: "pack INT-2~date-missing", presentation_date: null, expect_http: 422}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    past_date: accepted
+    missing_date: {status: 422, error: validation_error, field: presentation_date}

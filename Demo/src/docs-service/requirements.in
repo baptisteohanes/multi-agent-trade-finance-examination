@@ -1,0 +1,11 @@
+# Direct runtime dependencies of docs-service. tfdemo_common is COPYed into the image (build context Demo/src), so its own
+# direct dependencies are included here through the relative include; the hash-pinned resolution is requirements.lock.
+# Regenerate with (uv, Python 3.12, universal):
+#   python ../common/tools/locks.py regenerate   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+-r ../common/requirements.in
+fastapi>=0.115,<1        # HTTP API (sync handlers run in the threadpool; raw-body upload stream)
+uvicorn>=0.32,<1         # ASGI server, port 8000
+azure-storage-blob>=12.23   # Blob originals, layout cache and scenario-pack reads, managed identity
+requests>=2.32           # Document Intelligence and Content Safety REST calls (bearer token from the managed identity)
+pypdfium2>=4.30,<5       # page images: renders one page of a CLEAN PDF to PNG (PDFium, Apache-2.0 or BSD-3-Clause; not AGPL)
+Pillow>=13.0.0,<14       # page images: decodes PNG, JPEG and TIFF originals, draws the bounding boxes, encodes PNG (13.0.0 fixes the 12.3.0 advisories)

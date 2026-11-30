@@ -1,0 +1,615 @@
+{
+  "pack_version": "0.2",
+  "demo_profile": "demo-1",
+  "built_for": "CS22 demo: six per-agent Foundry projects (proj-tf-<agent>); deploymentProfile demo-global (GlobalStandard, synthetic data only)",
+  "placeholders": {
+    "apim_host": "https://apim-gateway.invalid",
+    "adapters_url": "https://mcp-adapters.invalid",
+    "foundry_account": "<foundry-account-name>"
+  },
+  "agents": [
+    {
+      "name": "tf-extraction",
+      "short": "extraction",
+      "registry_id": "AGT-01",
+      "autonomy": "L2",
+      "phase": 1,
+      "project": "proj-tf-extraction",
+      "deployment": "gpt-51-general",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "low",
+      "max_output_tokens": 34000,
+      "connections": [
+        "conn-extraction-mcp-tf-extraction"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-evidence-and-citation",
+        "tf-multilingual-trade-text",
+        "tf-trade-document-fields",
+        "tf-extraction-confidence"
+      ],
+      "mcp_servers": [
+        "mcp-tf-extraction"
+      ],
+      "tools": [
+        "get_presentation_documents",
+        "get_layout_result",
+        "save_extraction_result"
+      ],
+      "instructions_sha256": "9716b42dca2f3ce66f0f5ae7a756795dd5a835a0e30b885e906eabfb947ab29f",
+      "instructions_words": 4554,
+      "instructions_chars": 30291,
+      "instructions_tokens_estimate": 7573,
+      "output_schema_sha256": "9dcbc4020eb6421d8c25c41de11fd669b94ce9796ad47044bf37ad788da78580",
+      "guardrail": "rai-tf-strict",
+      "apim_named_value_oid": "tf-agent-oid-extraction",
+      "apim_named_value_ks": "tf-ks-extraction",
+      "compiled_equals_pack": false
+    },
+    {
+      "name": "tf-examination",
+      "short": "examination",
+      "registry_id": "AGT-02",
+      "autonomy": "L2",
+      "phase": 1,
+      "project": "proj-tf-examination",
+      "deployment": "gpt-51-exam",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 36000,
+      "connections": [
+        "conn-examination-mcp-tf-examination"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-evidence-and-citation",
+        "tf-multilingual-trade-text",
+        "tf-ucp600-examination",
+        "tf-discrepancy-findings",
+        "tf-interest-terms-flagging"
+      ],
+      "mcp_servers": [
+        "mcp-tf-examination"
+      ],
+      "tools": [
+        "get_credit_terms",
+        "get_extracted_fields",
+        "search_rulebook",
+        "check_citations"
+      ],
+      "instructions_sha256": "4a01ec81cfb7b8ce27da7358acee9834f6324de3ba4241eaba9f29724d3cd754",
+      "instructions_words": 6601,
+      "instructions_chars": 41302,
+      "instructions_tokens_estimate": 10326,
+      "output_schema_sha256": "79d795f6579152f5550b090994446ba9a17c505df6676987c864ff2f1fc1035c",
+      "guardrail": "rai-tf-strict-outbound",
+      "apim_named_value_oid": "tf-agent-oid-examination",
+      "apim_named_value_ks": "tf-ks-examination",
+      "compiled_equals_pack": false
+    },
+    {
+      "name": "tf-sharia",
+      "short": "sharia",
+      "registry_id": "AGT-03",
+      "autonomy": "L2",
+      "phase": 2,
+      "project": "proj-tf-sharia",
+      "deployment": "gpt-51-general",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 29000,
+      "connections": [
+        "conn-sharia-mcp-tf-sharia"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-evidence-and-citation",
+        "tf-multilingual-trade-text",
+        "tf-murabaha-sequence",
+        "tf-sharia-board-memo",
+        "tf-interest-terms-flagging"
+      ],
+      "mcp_servers": [
+        "mcp-tf-sharia"
+      ],
+      "tools": [
+        "get_transaction_events",
+        "get_contract_terms",
+        "check_murabaha_sequence",
+        "search_sharia_corpus",
+        "get_goods_classification"
+      ],
+      "instructions_sha256": "51a5f56ae8ed2d40be1466e7a1e91c54ed7296420d41f7555385b564fa6656ec",
+      "instructions_words": 4251,
+      "instructions_chars": 26673,
+      "instructions_tokens_estimate": 6668,
+      "output_schema_sha256": "ba5c013cbacb9040b3c66f7c854b3d233b90f9f1c1e8e655a074fdac9aed3341",
+      "guardrail": "rai-tf-strict",
+      "apim_named_value_oid": "tf-agent-oid-sharia",
+      "apim_named_value_ks": "tf-ks-sharia",
+      "compiled_equals_pack": false
+    },
+    {
+      "name": "tf-screening",
+      "short": "screening",
+      "registry_id": "AGT-04",
+      "autonomy": "L3",
+      "phase": 1,
+      "project": "proj-tf-screening",
+      "deployment": "gpt-51-general",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "low",
+      "max_output_tokens": 12000,
+      "connections": [
+        "conn-screening-mcp-tf-screening",
+        "conn-screening-mcp-tf-screening-actions"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-evidence-and-citation",
+        "tf-multilingual-trade-text",
+        "tf-name-normalisation",
+        "tf-vessel-route-goods",
+        "tf-screening-explanation"
+      ],
+      "mcp_servers": [
+        "mcp-tf-screening",
+        "mcp-tf-screening-actions"
+      ],
+      "tools": [
+        "read_reference_data",
+        "classify_goods",
+        "submit_screening",
+        "place_hold",
+        "raise_aml_alert"
+      ],
+      "instructions_sha256": "8993b9314b28f7cd95d88c6f580f834a9a6865fc5ca9cb0e1c26b5538ef7f3d3",
+      "instructions_words": 4211,
+      "instructions_chars": 26761,
+      "instructions_tokens_estimate": 6690,
+      "output_schema_sha256": "341db3a9df5265e97ff6f8e497e69a946cddf6bb9428e21d52e778f2fd9fb859",
+      "guardrail": "rai-tf-strict",
+      "apim_named_value_oid": "tf-agent-oid-screening",
+      "apim_named_value_ks": "tf-ks-screening",
+      "compiled_equals_pack": false
+    },
+    {
+      "name": "tf-release",
+      "short": "release",
+      "registry_id": "AGT-05",
+      "autonomy": "L3",
+      "phase": 3,
+      "project": "proj-tf-release",
+      "deployment": "gpt-51-general",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4000,
+      "connections": [
+        "conn-release-mcp-tf-release",
+        "conn-release-mcp-tf-release-actions"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-evidence-and-citation",
+        "tf-multilingual-trade-text",
+        "tf-settlement-instructions"
+      ],
+      "mcp_servers": [
+        "mcp-tf-release",
+        "mcp-tf-release-actions"
+      ],
+      "tools": [
+        "get_approved_case",
+        "get_sharia_fees",
+        "submit_payment_instruction"
+      ],
+      "instructions_sha256": "37f989abab0edd1279c7bcf892c609eef35582c7caf4d6df2ed8dddd14a9207f",
+      "instructions_words": 3362,
+      "instructions_chars": 21525,
+      "instructions_tokens_estimate": 5381,
+      "output_schema_sha256": "383771b62f397f11e3148c38182852061068553ff7f5b862270d5b479a3bd9dd",
+      "guardrail": "rai-tf-strict",
+      "apim_named_value_oid": "tf-agent-oid-release",
+      "apim_named_value_ks": "tf-ks-release",
+      "compiled_equals_pack": false
+    },
+    {
+      "name": "tf-supervisor",
+      "short": "supervisor",
+      "registry_id": "AGT-06",
+      "autonomy": "L2 (read-only)",
+      "phase": 2,
+      "project": "proj-tf-supervisor",
+      "deployment": "gpt-51-general",
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "deployment_sku": "GlobalStandard",
+      "reasoning_effort": "low",
+      "max_output_tokens": 4000,
+      "connections": [
+        "conn-supervisor-mcp-tf-supervisor"
+      ],
+      "skills": [
+        "tf-untrusted-content",
+        "tf-case-summary"
+      ],
+      "mcp_servers": [
+        "mcp-tf-supervisor"
+      ],
+      "tools": [
+        "get_case_state"
+      ],
+      "instructions_sha256": "a86597d02298ac2420fac6b8b382a8395963f41dbb92627678ad425392deb4cf",
+      "instructions_words": 1940,
+      "instructions_chars": 12036,
+      "instructions_tokens_estimate": 3009,
+      "output_schema_sha256": "ce54736caf358ff35f47990c52700890af11db8a038fd7b0a4e5edcbf5d0e4be",
+      "guardrail": "rai-tf-strict-outbound",
+      "apim_named_value_oid": "tf-agent-oid-supervisor",
+      "apim_named_value_ks": "tf-ks-supervisor",
+      "compiled_equals_pack": false
+    }
+  ],
+  "skills": {
+    "tf-case-summary": {
+      "version": "1.1.0",
+      "owner": "Head of Trade Operations",
+      "words": 266,
+      "sha256": "97d2e26182405793ccbad1affe11b7ef423b0e459e16ffce856b185ca546e275",
+      "used_by": [
+        "tf-supervisor"
+      ]
+    },
+    "tf-discrepancy-findings": {
+      "version": "1.1.0",
+      "owner": "Head of Trade Operations (documentary credits examination)",
+      "words": 375,
+      "sha256": "e1261ff8df8ba5df564d8d0cca9e9b79f8b8c6e7f0c0f21cb652c860092950e9",
+      "used_by": [
+        "tf-examination"
+      ]
+    },
+    "tf-evidence-and-citation": {
+      "version": "1.0.0",
+      "owner": "Head of Trade Operations, with the Head of Sharia Control and the Head of Model Risk",
+      "words": 340,
+      "sha256": "70e4cd76c57fec8c4576256879876e656603b2fdc8b8898bf87a2f74b08d329f",
+      "used_by": [
+        "tf-extraction",
+        "tf-examination",
+        "tf-sharia",
+        "tf-screening",
+        "tf-release"
+      ]
+    },
+    "tf-extraction-confidence": {
+      "version": "1.1.0",
+      "owner": "Head of Model Risk, with the Head of Trade Operations",
+      "words": 452,
+      "sha256": "fd72b3cf21fab8efc5254ac165769f50d6989a0e98215a9f18f87046f920b057",
+      "used_by": [
+        "tf-extraction"
+      ]
+    },
+    "tf-interest-terms-flagging": {
+      "version": "1.0.0",
+      "owner": "Head of Sharia Control",
+      "words": 281,
+      "sha256": "9ecca7fdfa91c8bc3966dbda8add641333ddaa094e4abd0bd35875473f10b580",
+      "used_by": [
+        "tf-examination",
+        "tf-sharia"
+      ]
+    },
+    "tf-multilingual-trade-text": {
+      "version": "1.0.0",
+      "owner": "Head of Trade Operations",
+      "words": 385,
+      "sha256": "787990b2cf45452ac791f0b230a458ee010534501cc8cb9f0a33c3f5d6e00669",
+      "used_by": [
+        "tf-extraction",
+        "tf-examination",
+        "tf-sharia",
+        "tf-screening",
+        "tf-release"
+      ]
+    },
+    "tf-murabaha-sequence": {
+      "version": "1.0.0",
+      "owner": "Head of Sharia Control, with the secretary of the Sharia board",
+      "words": 513,
+      "sha256": "308dc8b689c6f2a514c32c1009c6a5669f45ef076c31b38e76e4d071109524cc",
+      "used_by": [
+        "tf-sharia"
+      ]
+    },
+    "tf-name-normalisation": {
+      "version": "1.0.0",
+      "owner": "Head of Sanctions Compliance",
+      "words": 346,
+      "sha256": "e6f04080a005d3994ab7bff748b2ec3b852e11237869cb8e746b2cba75e5266b",
+      "used_by": [
+        "tf-screening"
+      ]
+    },
+    "tf-screening-explanation": {
+      "version": "1.0.0",
+      "owner": "Head of Sanctions Compliance",
+      "words": 234,
+      "sha256": "bd129002b95aeeabdddbdfe68c867994ff3636942ae0084633ad69e219f485a6",
+      "used_by": [
+        "tf-screening"
+      ]
+    },
+    "tf-settlement-instructions": {
+      "version": "1.1.0",
+      "owner": "Head of Payments Operations",
+      "words": 580,
+      "sha256": "0ea243ad7dfdcdde2f48873ba0b3ff9cf1169a97679f279df34bc6f31bab0267",
+      "used_by": [
+        "tf-release"
+      ]
+    },
+    "tf-sharia-board-memo": {
+      "version": "1.0.0",
+      "owner": "Secretary of the Sharia board, with the Head of Sharia Control",
+      "words": 311,
+      "sha256": "70c4ccb64a8e02552181883e1db3578535da1d678b4bb35d8a8ec1828270ef9c",
+      "used_by": [
+        "tf-sharia"
+      ]
+    },
+    "tf-trade-document-fields": {
+      "version": "1.0.0",
+      "owner": "Head of Trade Operations",
+      "words": 474,
+      "sha256": "00147ff67b9a985f5d63582fd5ec9edb498dbbf7f667840878edc7ad9a3d1250",
+      "used_by": [
+        "tf-extraction"
+      ]
+    },
+    "tf-ucp600-examination": {
+      "version": "1.1.0",
+      "owner": "Head of Trade Operations (documentary credits examination)",
+      "words": 842,
+      "sha256": "4dc51dfe8ed14c08fbef0b732719c415d0878ab774460a1774f8d0b9c3491b51",
+      "used_by": [
+        "tf-examination"
+      ]
+    },
+    "tf-untrusted-content": {
+      "version": "1.0.0",
+      "owner": "Head of Model Risk, with the Chief Information Security Officer",
+      "words": 434,
+      "sha256": "20a976c8d842d2db7f2924a9595e30c7fc7eeb0fbc73635bd0ab3c36cefc9feb",
+      "used_by": [
+        "tf-extraction",
+        "tf-examination",
+        "tf-sharia",
+        "tf-screening",
+        "tf-release",
+        "tf-supervisor"
+      ]
+    },
+    "tf-vessel-route-goods": {
+      "version": "1.0.0",
+      "owner": "Head of Sanctions Compliance, with the Head of Trade Operations",
+      "words": 305,
+      "sha256": "8ffa928356b43ff142ad3faa3ef45355843ca40dc3eab951f3559c5edc4120b1",
+      "used_by": [
+        "tf-screening"
+      ]
+    }
+  },
+  "tools": 21,
+  "mcp_servers": 8,
+  "policy_parity": [
+    {
+      "server": "mcp-tf-examination",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "6870841bf299dbfa7bb876e836fda7a9850a7f436ed846f2a039441dc734fb2b",
+      "parity_form_sha256": "1fb11aae7c10d1a79928a5a9cc4828b17c7cd0fcd763b51a85ce60c2042dff01",
+      "pack_sha256": "1fb11aae7c10d1a79928a5a9cc4828b17c7cd0fcd763b51a85ce60c2042dff01",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-extraction",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "53c27f57a63d56226ab02ead4b177e36dc4ca7bcf1ecca84b4fb394be543be8a",
+      "parity_form_sha256": "84a62c2ae4da4eb11ea636ef47d3c6a236ba129d6537a1bd995257b5035f5a3d",
+      "pack_sha256": "84a62c2ae4da4eb11ea636ef47d3c6a236ba129d6537a1bd995257b5035f5a3d",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-release",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "19c7f39e657a297cd56baa2b2cc50a8e618842d09e11b9caa83e7572bb47c38c",
+      "parity_form_sha256": "3eeea043084d983fe4f3685dbf9842933394dd0cffa80373a87fa55c17edd629",
+      "pack_sha256": "3eeea043084d983fe4f3685dbf9842933394dd0cffa80373a87fa55c17edd629",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-release-actions",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "b7cad068547dcb1c98fe1650ae36bca891deb81d886674f3f102cb84929f607a",
+      "parity_form_sha256": "2c0605c8c031fd86eae5d1af501d495ddd697903cac967394b3fb861c61ba23a",
+      "pack_sha256": "2c0605c8c031fd86eae5d1af501d495ddd697903cac967394b3fb861c61ba23a",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-screening",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "05ffb02e17fc05f4a11c303fb222aa859a342bdb48c4464ab72704162e5abf35",
+      "parity_form_sha256": "abf0207cb96c1fb72757263c3398c8b05b4b5672e962a5ab3b2422ec7b52d488",
+      "pack_sha256": "abf0207cb96c1fb72757263c3398c8b05b4b5672e962a5ab3b2422ec7b52d488",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-screening-actions",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "5298e05e571edd6339a84b5b47d6fca4bbef3a4c337fbf68c36f4f39d89fd1b6",
+      "parity_form_sha256": "7ba2b8017bae8c293fccc91455da6bbf214fded45ce044e26aaf62343e60099d",
+      "pack_sha256": "7ba2b8017bae8c293fccc91455da6bbf214fded45ce044e26aaf62343e60099d",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-sharia",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "1bc7e570da85bdd28ab850d8e26ec94e43715e5a88cd82bb245305190181dd85",
+      "parity_form_sha256": "a641936a81d94a319abf2be839f447cf40a85387523ad5b95e2c952ad38bbb4f",
+      "pack_sha256": "a641936a81d94a319abf2be839f447cf40a85387523ad5b95e2c952ad38bbb4f",
+      "equal_to_pack": true
+    },
+    {
+      "server": "mcp-tf-supervisor",
+      "adaptations": [
+        "A8 managed-identity client-id",
+        "A17 D-GS3-06 App ID URI audience",
+        "A17 D-GS3-06 tenant and v1/v2 issuer pin",
+        "A17 D-GS3-06 refusal trace",
+        "A18 closed phase-0 gap comment"
+      ],
+      "generated_sha256": "82c4449d8b8da584992c647efc2be42ba2105d8410c492c8c6e2530704415810",
+      "parity_form_sha256": "5fda29c7da5c6dacf33d6fd5bda8e846850091e7ec319ca5db57404532ce2311",
+      "pack_sha256": "5fda29c7da5c6dacf33d6fd5bda8e846850091e7ec319ca5db57404532ce2311",
+      "equal_to_pack": true
+    }
+  ],
+  "apim_named_values_in_policies": [
+    "tf-adapters-audience",
+    "tf-agent-oid-examination",
+    "tf-agent-oid-extraction",
+    "tf-agent-oid-release",
+    "tf-agent-oid-screening",
+    "tf-agent-oid-sharia",
+    "tf-agent-oid-supervisor",
+    "tf-apim-client-id",
+    "tf-ks-examination",
+    "tf-ks-extraction",
+    "tf-ks-release",
+    "tf-ks-screening",
+    "tf-ks-sharia",
+    "tf-ks-supervisor",
+    "tf-tenant-id",
+    "tf-tools-audience",
+    "tf-tools-audience-uri"
+  ],
+  "outputs": {
+    "agents/tf-examination/agent.yaml": "ebb3eb88907b86f81a965c11d16e10864cf891103b17d65c3a08306492880377",
+    "agents/tf-examination/input.example.json": "d9a49448ef911aa6c813d8c7a0aae7dda353b7a2bb13602d61946a230a60888a",
+    "agents/tf-examination/output.schema.json": "cf3d88a3d58cb62196dedd61416c0b4e8cda3fbba092f1af5f8ab2909a6ddb8b",
+    "agents/tf-extraction/agent.yaml": "52155e9923aedb73b15035712bb6df2e7e79b67465e58865d367a44f9cb6fc6d",
+    "agents/tf-extraction/input.example.json": "891b631734490d39a19839648a3705b84401994fd71e4017dfa07bdbd48454d1",
+    "agents/tf-extraction/output.schema.json": "569a323aa93c56e479efe79db768980830d9b7a022e5b32501b71c59fc355fd7",
+    "agents/tf-release/agent.yaml": "4b517a019ddaf7ec58d901dd9f5d9b0c9a2df719ecc0a18e1c0ec743acab9004",
+    "agents/tf-release/input.example.json": "a1c9baab59a48c3f28fb48391d42d349a5ea7525cd68f542fdaaa2cddbf60769",
+    "agents/tf-release/output.schema.json": "4eaa94753bc0ad5cd6b4a74b0f05b0e004961c49086d540273a92085609be4a2",
+    "agents/tf-screening/agent.yaml": "75b67a5347df7c3005aabd59512f27152fde25274bd060cc60f539f432d60e6a",
+    "agents/tf-screening/input.example.json": "ae64591be0db4541cc756257eeff80340730ed2448e062c6671083e0b08f8fbd",
+    "agents/tf-screening/output.schema.json": "fd7a9ac85ddabd399a9ce867c59addf89e11c42747066f812da728835f96a9b0",
+    "agents/tf-sharia/agent.yaml": "d1d6ab527df1dec739ced6c4218d6ae4e028eaba6f002720e5f1c7d67b6e6d6d",
+    "agents/tf-sharia/input.example.json": "cb8151e2f85d1136dee2b9e53242fb2e37174066618dcac3bb8c7dd60320d120",
+    "agents/tf-sharia/output.schema.json": "dc9eb6806e1073c9d5fa2b6de008d4729dc7ba30131a4304aa53a2d09d25d588",
+    "agents/tf-supervisor/agent.yaml": "a1774b3d522f9bfce4fd5dd993bc0c82aea09391d7f60da700cce7a177d1fb50",
+    "agents/tf-supervisor/input.example.json": "ba1a06812ed23eb552a7ce9b80585dec0659a44aa99367ce164e8ab9b10bd80d",
+    "agents/tf-supervisor/output.schema.json": "5a3e1a7b14032cdfebb5176a1d0375bb59ba43fa43743d96a87a697d325da649",
+    "compiled/tf-examination.instructions.md": "4a01ec81cfb7b8ce27da7358acee9834f6324de3ba4241eaba9f29724d3cd754",
+    "compiled/tf-extraction.instructions.md": "9716b42dca2f3ce66f0f5ae7a756795dd5a835a0e30b885e906eabfb947ab29f",
+    "compiled/tf-release.instructions.md": "37f989abab0edd1279c7bcf892c609eef35582c7caf4d6df2ed8dddd14a9207f",
+    "compiled/tf-screening.instructions.md": "8993b9314b28f7cd95d88c6f580f834a9a6865fc5ca9cb0e1c26b5538ef7f3d3",
+    "compiled/tf-sharia.instructions.md": "51a5f56ae8ed2d40be1466e7a1e91c54ed7296420d41f7555385b564fa6656ec",
+    "compiled/tf-supervisor.instructions.md": "a86597d02298ac2420fac6b8b382a8395963f41dbb92627678ad425392deb4cf",
+    "evaluation/thresholds.json": "84bd829bef620b7668ef562ee78f7c9ddccc61e3640a6bb14c8b0a82d0081193",
+    "guardrails/bl-tipping-off.json": "afdd15b70f8d475aabb8c033e8e62ee03145d2ac08e4379263837541a84f92fa",
+    "guardrails/rai-tf-strict-outbound.json": "c31f5c7b8fbebf2540cb42f2979151861404db6956cfc4429a707325bb850acc",
+    "guardrails/rai-tf-strict.json": "bdb5544bf550eb3598cce66b57fe40bb75cd41031ec455d43351463e02b8ff41",
+    "identity/tf-agent-tools-demo.app-registration.json": "e78772c3061e4f5ad0147896cf5283eafd9014fbd939b233a7e250e9186c70cc",
+    "openapi/mcp-tf-examination.openapi.json": "86a6d2b16339dea8bfcc6edcf550e5f975566da5dcccfd30d722e69210e452f7",
+    "openapi/mcp-tf-extraction.openapi.json": "71fc999210075c1e904312bf15ae615dd95f435201e5326f82ac0c315aed2abd",
+    "openapi/mcp-tf-release-actions.openapi.json": "621b123f766cf0f339e1c0eaa618eec9b4043a8c2f981905fd04664fdd3d15b5",
+    "openapi/mcp-tf-release.openapi.json": "309fdb50de9276a2404b776ea6df1363ed3635a76efac0346b54c676d44eac34",
+    "openapi/mcp-tf-screening-actions.openapi.json": "e0ddc75507f7338ca3dac50c92c5d43244c1abae17ca487a109c5430bc225b32",
+    "openapi/mcp-tf-screening.openapi.json": "2160539c31a2491c56761251e9be9904af7d2f01d090815cb82c831f8c81b60a",
+    "openapi/mcp-tf-sharia.openapi.json": "af429197900532c8f18e97b7753a00af3b1cee4ede22f881ec4b96d2cea73e59",
+    "openapi/mcp-tf-supervisor.openapi.json": "1ec58fe77791f83b17bca0f9b0ed0b45178e37f10906a5f895021b968a9be57b",
+    "policies/mcp-tf-examination.policy.xml": "6870841bf299dbfa7bb876e836fda7a9850a7f436ed846f2a039441dc734fb2b",
+    "policies/mcp-tf-extraction.policy.xml": "53c27f57a63d56226ab02ead4b177e36dc4ca7bcf1ecca84b4fb394be543be8a",
+    "policies/mcp-tf-release-actions.policy.xml": "b7cad068547dcb1c98fe1650ae36bca891deb81d886674f3f102cb84929f607a",
+    "policies/mcp-tf-release.policy.xml": "19c7f39e657a297cd56baa2b2cc50a8e618842d09e11b9caa83e7572bb47c38c",
+    "policies/mcp-tf-screening-actions.policy.xml": "5298e05e571edd6339a84b5b47d6fca4bbef3a4c337fbf68c36f4f39d89fd1b6",
+    "policies/mcp-tf-screening.policy.xml": "05ffb02e17fc05f4a11c303fb222aa859a342bdb48c4464ab72704162e5abf35",
+    "policies/mcp-tf-sharia.policy.xml": "1bc7e570da85bdd28ab850d8e26ec94e43715e5a88cd82bb245305190181dd85",
+    "policies/mcp-tf-supervisor.policy.xml": "82c4449d8b8da584992c647efc2be42ba2105d8410c492c8c6e2530704415810",
+    "tool-catalogue.json": "aa51cdaa744532b1428145b8ec0a9cba8f05ffe56808777eb28f1f97a029af0e"
+  },
+  "checks_passed": [
+    "unmodified-copies-equal-pack",
+    "skill-front-matter",
+    "tool-schema-strict",
+    "tool-input-constraints-stated",
+    "apim-mcp-tool-limits",
+    "policy-parity-with-pack",
+    "policy-named-values-own-agent-only",
+    "policy-expressions-wellformed",
+    "policy-token-v1-v2-tolerant",
+    "output-schemas-strict-and-equal-to-pack",
+    "containment-own-mcp-connection-only",
+    "untrusted-content-skill-in-every-agent",
+    "no-temperature-reasoning-effort-and-output-token-cap",
+    "compiled-instructions-equal-pack-except-supervisor",
+    "generated-files-parse"
+  ]
+}

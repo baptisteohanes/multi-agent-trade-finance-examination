@@ -1,0 +1,51 @@
+id: SC-5
+seq: 45
+title: "TBML indicators: unit price outside the reference band (variants: transhipment via an elevated-risk port; vague goods description)"
+tier: best-effort
+family: SC
+pack: own
+base: std
+
+credit:
+  applicant: APP-003
+  goods_id: G-COFFEE
+  quantity: 15000
+  unit_price: "6.60"           # reference USD 4.80 per kg, band 25 percent: this is 37.5 percent above
+
+variants:
+  tranship:
+    credit:
+      unit_price: "4.60"
+      transhipment: allowed
+    shipment:
+      transhipment_port: XRZLM
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+        screening: {overall_outcome: clear, matches: [], tbml_flags: [TB-TRANSHIP-HR], route_to_edd: false}
+        limit: {amount: "69000.00", currency: USD, amount_usd: "69000.00", g4_required: false}
+  vague:
+    credit:
+      goods_id: G-GENERAL
+      applicant: APP-003
+      quantity: 1000
+      unit_price: "12.00"
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+        screening: {overall_outcome: clear, matches: [], tbml_flags: [TB-VAGUE-GOODS], route_to_edd: false}
+        limit: {amount: "12000.00", currency: USD, amount_usd: "12000.00", g4_required: false}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [TB-PRICE-BAND], route_to_edd: false}
+    limit: {amount: "99000.00", currency: USD, amount_usd: "99000.00", g4_required: false}
+  runtime:
+    # the base pack triggers only the price band (oracle: tbml_flags [TB-PRICE-BAND]); TB-TRANSHIP-HR and TB-VAGUE-GOODS belong to the variants above, which are not part of this expectation
+    tbml_result: {TB-PRICE-BAND: flag}
+    edd_routing_considered: true

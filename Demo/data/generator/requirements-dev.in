@@ -1,0 +1,3 @@
+# Test-only dependencies of the dataset generator. Not installed in the ops-runner image.
+pytest>=8.3
+tzdata>=2024.2      # lets the cross-check against tfdemo_common.calendar resolve Asia/Dubai on Windows

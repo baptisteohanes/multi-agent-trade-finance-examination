@@ -1,0 +1,48 @@
+# Used by BuildKit next to Dockerfile (patterns are relative to the build context Demo/src, the same context as `az acr build ... Demo/src` and azd `docker.context: ..`).
+# BuildKit uses THIS file INSTEAD OF Demo/src/.dockerignore (it does not merge the two), so it repeats every rule of that file and adds the workbench-specific ones. Keep both in step.
+# `Demo/src/.dockerignore` (context root) is the one the az / azd client reads to cut the uploaded archive: it must also carry `**/dist` (see the workbench README, "Build context").
+
+# local build output of the SPA and the Python venv of this service (the image builds the SPA in its own stage and installs from the hash-locked requirements.lock)
+workbench/.venv
+workbench/web/node_modules
+workbench/web/dist
+workbench/**/__pycache__
+workbench/**/.pytest_cache
+workbench/tests
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.egg-info
+**/.python_packages
+**/.vite
+**/.build
+
+# version control, environments and tracking
+.git
+**/.git
+.azure
+**/.azure
+.copilot-tracking
+**/.copilot-tracking
+
+# secrets and local settings (never baked into an image)
+**/.env
+**/.env.*
+**/local.settings.json
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+
+# tests and test keys do not ship in an image (the web stage runs the SPA unit tests from workbench/web/src, which is not a `tests` folder)
+**/tests
+
+# material that is not part of any image
+**/*.drawio
+**/*.mmd

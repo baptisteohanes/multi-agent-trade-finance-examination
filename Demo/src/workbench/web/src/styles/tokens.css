@@ -1,0 +1,87 @@
+/*
+ * Design tokens (Fluent 2 look, hand-written static CSS: the strict CSP forbids runtime style injection).
+ * Light tokens live in :root. Dark tokens apply when the OS prefers dark (unless data-theme="light" is set) and when data-theme="dark" is set.
+ * The two dark blocks are identical on purpose; styles.test.ts asserts it. No hard-coded colour exists outside this file.
+ */
+:root {
+  color-scheme: light;
+  /* logo tile: its own token per theme (white glyph and tile against the app bar both clear 3:1) */
+  --logo-bg: #0f6cbd;
+  /* brand */
+  --brand: #0f6cbd; --brand-hover: #115ea3; --brand-pressed: #0c3b5e; --on-brand: #ffffff; --brand-fg: #0f6cbd; --brand-tint: #ebf3fc; --brand-tint-border: #b4d6fa;
+  /* neutrals */
+  --fg1: #242424; --fg2: #424242; --fg3: #616161; --fg-disabled: #bdbdbd;
+  --bg1: #ffffff; --bg2: #fafafa; --bg3: #f5f5f5; --bg4: #f0f0f0; --bg-canvas: #f5f5f5; --bg-disabled: #f0f0f0;
+  --stroke1: #d1d1d1; --stroke2: #e0e0e0; --stroke3: #f0f0f0; --stroke-accessible: #616161;
+  /* status */
+  --ok-bg: #f1faf1; --ok-fg: #0e700e; --ok-border: #9fd89f;
+  --warn-bg: #fff9f5; --warn-fg: #bc4b09; --warn-border: #fdcfb4;
+  --bad-bg: #fdf3f4; --bad-fg: #b10e1c; --bad-border: #eeacb2;
+  --info-bg: #f5f5f5; --info-fg: #424242; --info-border: #d1d1d1;
+  --note-bg: #fffbe0; --note-fg: #4a3b00; --note-border: #e6c84c;
+  --overdue-bg: #fdf3f4;
+  --overlay-box: rgba(230, 126, 0, .25); --overlay-box-stroke: #bc4b09;
+  --overlay-confirmed: rgba(14, 112, 14, .2); --overlay-confirmed-stroke: #0e700e;
+  --overlay-edited: rgba(15, 108, 189, .2); --overlay-edited-stroke: #0f6cbd;
+  --overlay-rejected: rgba(177, 14, 28, .2); --overlay-rejected-stroke: #b10e1c;
+  /* type ramp (Fluent 2) */
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --t-caption: .75rem/1rem var(--font); --t-body: .875rem/1.25rem var(--font); --t-body-lg: 1rem/1.375rem var(--font);
+  --t-sub2: 600 1rem/1.375rem var(--font); --t-sub1: 600 1.25rem/1.75rem var(--font); --t-title3: 600 1.5rem/2rem var(--font);
+  /* spacing, radius, elevation */
+  --s1: .125rem; --s2: .25rem; --s3: .375rem; --s4: .5rem; --s5: .75rem; --s6: 1rem; --s7: 1.25rem; --s8: 1.5rem; --s9: 2rem;
+  --r-sm: 2px; --r-md: 4px; --r-lg: 6px; --r-xl: 8px; --r-pill: 999px;
+  --shadow2: 0 0 2px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .14);
+  --shadow4: 0 0 2px rgba(0, 0, 0, .12), 0 2px 4px rgba(0, 0, 0, .14);
+  --shadow8: 0 0 2px rgba(0, 0, 0, .12), 0 4px 8px rgba(0, 0, 0, .14);
+  --appbar-h: 3rem; --sidebar-w: 16.5rem; --rail-w: 3rem; --focus: #0f6cbd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --logo-bg: #2886de;
+    --brand: #115ea3; --brand-hover: #0f6cbd; --brand-pressed: #0c3b5e; --on-brand: #ffffff; --brand-fg: #479ef5; --brand-tint: #0c2a45; --brand-tint-border: #2886de;
+    --fg1: #ffffff; --fg2: #d6d6d6; --fg3: #adadad; --fg-disabled: #5c5c5c;
+    --bg1: #292929; --bg2: #1f1f1f; --bg3: #141414; --bg4: #0f0f0f; --bg-canvas: #141414; --bg-disabled: #1f1f1f;
+    --stroke1: #666666; --stroke2: #525252; --stroke3: #3d3d3d; --stroke-accessible: #d6d6d6;
+    --ok-bg: #052505; --ok-fg: #92c353; --ok-border: #107c10;
+    --warn-bg: #411200; --warn-fg: #f7b88a; --warn-border: #bc4b09;
+    --bad-bg: #3b0509; --bad-fg: #ef8e96; --bad-border: #b10e1c;
+    --info-bg: #1f1f1f; --info-fg: #d6d6d6; --info-border: #525252;
+    --note-bg: #3a3000; --note-fg: #fde300; --note-border: #7a6a00;
+    --overdue-bg: #3b0509;
+    --overlay-box: rgba(255, 170, 60, .28); --overlay-box-stroke: #f7b88a;
+    --overlay-confirmed: rgba(146, 195, 83, .25); --overlay-confirmed-stroke: #92c353;
+    --overlay-edited: rgba(71, 158, 245, .25); --overlay-edited-stroke: #479ef5;
+    --overlay-rejected: rgba(239, 142, 150, .25); --overlay-rejected-stroke: #ef8e96;
+    --shadow2: 0 0 2px rgba(0, 0, 0, .24), 0 1px 2px rgba(0, 0, 0, .28);
+    --shadow4: 0 0 2px rgba(0, 0, 0, .24), 0 2px 4px rgba(0, 0, 0, .28);
+    --shadow8: 0 0 2px rgba(0, 0, 0, .24), 0 4px 8px rgba(0, 0, 0, .28);
+    --focus: #479ef5;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --logo-bg: #2886de;
+  --brand: #115ea3; --brand-hover: #0f6cbd; --brand-pressed: #0c3b5e; --on-brand: #ffffff; --brand-fg: #479ef5; --brand-tint: #0c2a45; --brand-tint-border: #2886de;
+  --fg1: #ffffff; --fg2: #d6d6d6; --fg3: #adadad; --fg-disabled: #5c5c5c;
+  --bg1: #292929; --bg2: #1f1f1f; --bg3: #141414; --bg4: #0f0f0f; --bg-canvas: #141414; --bg-disabled: #1f1f1f;
+  --stroke1: #666666; --stroke2: #525252; --stroke3: #3d3d3d; --stroke-accessible: #d6d6d6;
+  --ok-bg: #052505; --ok-fg: #92c353; --ok-border: #107c10;
+  --warn-bg: #411200; --warn-fg: #f7b88a; --warn-border: #bc4b09;
+  --bad-bg: #3b0509; --bad-fg: #ef8e96; --bad-border: #b10e1c;
+  --info-bg: #1f1f1f; --info-fg: #d6d6d6; --info-border: #525252;
+  --note-bg: #3a3000; --note-fg: #fde300; --note-border: #7a6a00;
+  --overdue-bg: #3b0509;
+  --overlay-box: rgba(255, 170, 60, .28); --overlay-box-stroke: #f7b88a;
+  --overlay-confirmed: rgba(146, 195, 83, .25); --overlay-confirmed-stroke: #92c353;
+  --overlay-edited: rgba(71, 158, 245, .25); --overlay-edited-stroke: #479ef5;
+  --overlay-rejected: rgba(239, 142, 150, .25); --overlay-rejected-stroke: #ef8e96;
+  --shadow2: 0 0 2px rgba(0, 0, 0, .24), 0 1px 2px rgba(0, 0, 0, .28);
+  --shadow4: 0 0 2px rgba(0, 0, 0, .24), 0 2px 4px rgba(0, 0, 0, .28);
+  --shadow8: 0 0 2px rgba(0, 0, 0, .24), 0 4px 8px rgba(0, 0, 0, .28);
+  --focus: #479ef5;
+}

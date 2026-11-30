@@ -1,0 +1,68 @@
+/* Shared components: buttons, form controls, badges and chips, status messages, cards, notes, JSON blocks, tables. Every colour is a token. */
+
+/* buttons: the default button is the primary action; secondary looks come from existing contexts, not new class names */
+button { white-space: nowrap; font: var(--t-body); font-weight: 600; padding: var(--s3) var(--s6); min-height: 2rem; border-radius: var(--r-md); border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand); cursor: pointer; }
+button:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+button:active { background: var(--brand-pressed); border-color: var(--brand-pressed); }
+.appbar button, .field-list button, button.secondary { background: var(--bg1); color: var(--fg1); border: 1px solid var(--stroke1); }
+.appbar button:hover, button.secondary:hover { background: var(--bg3); border-color: var(--stroke1); }
+.appbar button:active, button.secondary:active { background: var(--bg4); border-color: var(--stroke1); }
+.rail-toggle:active, .appbar .theme-switch:active { background: var(--bg4); }
+button:disabled { background: var(--bg-disabled); border-color: var(--stroke2); color: var(--fg-disabled); cursor: not-allowed; }
+button.selected { background: var(--brand-tint); color: var(--fg1); border-color: var(--brand-tint-border); }
+
+/* forms: native controls with Fluent sizing; radios, checkboxes, datetime-local and file inputs stay native */
+label { display: block; margin: var(--s4) 0; font-weight: 600; }
+label.inline, label.choice { display: flex; gap: var(--s4); align-items: flex-start; font-weight: 400; margin: var(--s3) 0; }
+label.inline { display: inline-flex; margin-right: var(--s6); }
+input, select, textarea { font: var(--t-body); }
+input:not([type=checkbox]):not([type=radio]), select, textarea { display: block; width: 100%; max-width: 32rem; margin-top: var(--s2); min-height: 2rem; padding: var(--s3) var(--s4); color: var(--fg1); background: var(--bg1); border: 1px solid var(--stroke1); border-bottom-color: var(--stroke-accessible); border-radius: var(--r-md); }
+input[type=file] { max-width: 32rem; }
+input:disabled, select:disabled, textarea:disabled { color: var(--fg-disabled); background: var(--bg-disabled); border-color: var(--stroke2); }
+input[type=checkbox], input[type=radio] { accent-color: var(--brand); width: 1rem; height: 1rem; margin: .1875rem 0 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: var(--s3); }
+
+/* badges and chips: status never relies on colour alone, the text is always there */
+.badge { display: inline-flex; align-items: center; min-height: 1.25rem; padding: 0 var(--s4); border-radius: var(--r-pill); font: var(--t-caption); font-weight: 600; border: 1px solid var(--info-border); background: var(--info-bg); color: var(--info-fg); white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+.badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
+.badge.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-border); }
+.chip { display: inline-flex; align-items: center; min-height: 1.5rem; margin-right: var(--s3); padding: 0 var(--s5); border-radius: var(--r-pill); border: 1px solid var(--brand-fg); color: var(--brand-fg); font-weight: 600; }
+.chip:hover { background: var(--brand-tint); text-decoration: none; }
+
+/* status messages: a message-bar look by attribute selector (the roles stay as they are) */
+p.error, p.ok, p[role="status"] { padding: var(--s4) var(--s5); border: 1px solid var(--info-border); border-left-width: 4px; border-radius: var(--r-md); background: var(--info-bg); color: var(--info-fg); font-weight: 400; }
+p.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); font-weight: 600; }
+p.error { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-fg); font-weight: 600; }
+
+/* cards: the existing grouped elements, restyled (no wrapper elements added) */
+.field-pane, .page-pane, .sign-panel, .finding, .notices li { background: var(--bg1); border: 1px solid var(--stroke2); border-radius: var(--r-xl); box-shadow: var(--shadow2); padding: var(--s6); }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s3) var(--s6); margin: 0; }
+.facts dt { color: var(--fg3); font-weight: 600; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.warn-box, .note { background: var(--note-bg); color: var(--note-fg); border: 1px solid var(--note-border); border-left-width: 4px; border-radius: var(--r-md); padding: var(--s4) var(--s5); margin: var(--s4) 0; }
+.warn-box h3 { margin-top: 0; }
+.warn-box p { margin: var(--s3) 0; }
+.sign-panel { border: 2px solid var(--brand); margin-top: var(--s8); }
+.sign-panel h3 { margin-top: 0; font: var(--t-sub1); }
+.finding { margin: var(--s5) 0; }
+.finding h3 { margin-top: 0; }
+pre.json { background: var(--bg3); border: 1px solid var(--stroke2); border-radius: var(--r-md); padding: var(--s5); overflow: auto; max-height: 28rem; font: .8125rem/1.25rem var(--font-mono); color: var(--fg1); margin: var(--s3) 0; }
+
+/* tables: one look, sticky header cells beneath the app bar, rounded outer corners.
+ * border-collapse stays separate (collapsed borders vanish under sticky cells) and no ancestor of a table scrolls, so the page scrolls and the header sticks. */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg1); margin: var(--s4) 0 var(--s6); border-radius: var(--r-xl); box-shadow: var(--shadow2); }
+caption { text-align: left; font: var(--t-sub2); padding: 0 0 var(--s4); color: var(--fg1); caption-side: top; }
+th, td { text-align: left; vertical-align: middle; padding: var(--s4) var(--s5); border-bottom: 1px solid var(--stroke2); overflow-wrap: anywhere; }
+thead th { position: sticky; top: var(--appbar-h); z-index: 1; background: var(--bg3); font-weight: 600; color: var(--fg2); border-bottom: 1px solid var(--stroke1); border-top: 1px solid var(--stroke2); }
+thead th:first-child { border-top-left-radius: var(--r-xl); border-left: 1px solid var(--stroke2); }
+thead th:last-child { border-top-right-radius: var(--r-xl); border-right: 1px solid var(--stroke2); }
+tbody tr > :first-child { border-left: 1px solid var(--stroke2); }
+tbody tr > :last-child { border-right: 1px solid var(--stroke2); }
+tbody tr:last-child > :first-child { border-bottom-left-radius: var(--r-xl); }
+tbody tr:last-child > :last-child { border-bottom-right-radius: var(--r-xl); }
+tbody tr:hover { background: var(--bg2); }
+tr.overdue { background: var(--overdue-bg); }
+th[scope="row"] { font-weight: 600; }
+td small { color: var(--fg3); }

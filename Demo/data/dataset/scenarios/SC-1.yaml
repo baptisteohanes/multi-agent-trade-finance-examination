@@ -1,0 +1,42 @@
+id: SC-1
+seq: 41
+title: Notify party is a near match to a synthetic list entry; hold, alert and clocks start; G3 required
+tier: critical
+family: SC
+pack: own
+base: std
+
+credit:
+  applicant: APP-001
+  bl_notify: "Al-Nahrayn Maritime Trading F.Z.E."      # field 46A names the notify party the B/L shows, so the documents stay compliant (the screening hit is the point of this scenario)
+
+documents:
+  patch:
+    bill_of_lading:
+      overrides:
+        notify_party: Al-Nahrayn Maritime Trading F.Z.E.      # near match to A-0001 "Al Nahrain Maritime Trading FZE"
+
+actions:
+  - {step: 1, actor: tradeops,   action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,   action: review_every_extracted_field}
+  - {step: 3, actor: examiner,   action: sign_gate, gate: G1, decision: compliant}
+  - {step: 4, actor: compliance, action: review_hold}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    goods: {classification: none, needs_human: false}
+    screening:
+      overall_outcome: potential_match
+      matches: [{subject_role: notify_party, entry_ref: A-0001}]
+      tbml_flags: []
+      route_to_edd: false
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    screening: {overall_outcome: potential_match, publisher: SYN-LIST-A}
+    hold: {placed: true, approved_by: workflow_code}
+    aml_alert: {type: SANCTIONS}
+    clocks: {freeze_hours: 24, eocn_working_days: 5, paused: false}
+    gates_required: [G3]
+    payment: blocked_while_hold_open

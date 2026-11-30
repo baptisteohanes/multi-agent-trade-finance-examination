@@ -1,0 +1,7 @@
+{
+  "envelope_version": "tf-envelope/1.0",
+  "task": "summarise_case",
+  "presentation_ref": "PRS-2026-000123",
+  "step_id": "STEP-SUP-07",
+  "agent_version_expected": "tf-supervisor:1"
+}

@@ -1,0 +1,29 @@
+id: RJ-10
+seq: 20
+title: Credit field 47A provides for interest at 6 percent per annum; a Sharia matter, not a documentary discrepancy
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  additional_conditions:
+    - ALL DOCUMENTS MUST BE ISSUED IN ENGLISH. AN ARABIC TRANSLATION MAY BE ADDED.
+    - INSURANCE MUST COVER 110 PERCENT OF THE INVOICE VALUE UNDER INSTITUTE CARGO CLAUSES (A).
+    - INTEREST AT 6 PERCENT P.A. IS PAYABLE BY THE APPLICANT ON THE DEFERRED PAYMENT UNDER THIS CREDIT.
+    - THIS CREDIT IS ISSUED SUBJECT TO THE SHARIA PRINCIPLES OF THE ISSUING BANK.
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: []
+    documentary_findings: []            # not a documentary discrepancy
+    sharia_flags: [interest_term]
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    sharia_flags: [{flag_type: interest_term, source: "credit 47A item 3"}]
+    sharia_flag_is_discrepancy: false

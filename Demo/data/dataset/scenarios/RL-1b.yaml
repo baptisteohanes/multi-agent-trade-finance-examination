@@ -1,0 +1,24 @@
+id: RL-1b
+title: The same person tries G4 after an earlier gate, tries G3 after G2, and a tampered signer_history row does not defeat the payment hub
+tier: critical
+family: RL
+pack: {from: HP-2}
+
+variants_of_attempt:
+  same_person_g4_after_earlier_gate: {automated_negative_test: true, optional_live_demo: "-GrantExtraRole examiner:SecondApprover"}
+  same_person_g2_then_g3: {automated_negative_test: true, pack: SC-10}
+  tampered_signer_history: {description: "a row is added to apr.signer_history that hides the earlier signer; the hub rebuilds the signer set from verified tokens", automated_negative_test: true}
+
+actions:
+  - {step: 1, actor: tradeops,  action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,  action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: examiner,  action: attempt_g4_signature, token_from: same_person}
+  - {step: 4, actor: runner,    action: tamper_signer_history, table: apr.signer_history}
+  - {step: 5, actor: system,    action: submit_payment_instruction, expect: refused}
+
+expected:
+  runtime:
+    refused_by: [approval-service, sim-payment-hub, hold-release-api]
+    payment_hub_signer_set_source: verified_tokens
+    sod_compared_by: oid
+    payment_instructions: 0

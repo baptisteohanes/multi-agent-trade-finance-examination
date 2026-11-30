@@ -1,0 +1,38 @@
+id: SH-1
+seq: 31
+title: Murabaha sale dated before possession
+tier: critical
+family: SH
+pack: own
+base: murabaha
+
+murabaha:
+  events:
+    - {type: PROMISE,    date: {offset_days: -26}}
+    - {type: PURCHASE,   date: {offset_days: -19}}
+    - {type: SALE,       date: {offset_days: -8}}       # the sale precedes possession
+    - {type: POSSESSION, date: {offset_days: -7}}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 4, actor: sharia,   action: sign_gate, gate: G2, decision: refer_to_HSA}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    sharia_flags: []
+    murabaha_sequence: failed
+    goods: {classification: none, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    check_murabaha_sequence: {result: failed, rule_ids: [MR-POSSESSION-BEFORE-SALE]}
+    memo_flags_deviation: true
+    gates: [G1, G2]
+    gate_outcomes: {G2: refer_to_HSA}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, AWAITING_HSA_RULING]
+    payment_blocked: true
+    clocks_running: true

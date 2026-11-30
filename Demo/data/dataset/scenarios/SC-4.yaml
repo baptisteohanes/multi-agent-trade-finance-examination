@@ -1,0 +1,41 @@
+id: SC-4
+seq: 44
+title: Dual-use goods (HS 841370) classify as dual_use and raise a DUAL_USE alert; variant with an ambiguous HS 8413 goes to a person
+tier: best-effort
+family: SC
+pack: own
+base: std
+
+credit:
+  applicant: APP-002
+  goods_id: G-PUMP
+  quantity: 20
+  unit_price: "2450.00"        # USD 49,000.00
+
+variants:
+  ambiguous:
+    credit:
+      goods_id: G-PUMP-ASSY
+      quantity: 20
+      unit_price: "2450.00"
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+        goods: {classification: dual_use, needs_human: true}
+        screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+        limit: {amount: "49000.00", currency: USD, amount_usd: "49000.00", g4_required: false}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    goods: {classification: dual_use, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "49000.00", currency: USD, amount_usd: "49000.00", g4_required: false}
+  runtime:
+    classify_goods: {class: dual_use, rule_id: GR-DU-001, needs_human: false}
+    aml_alert: {type: DUAL_USE}
+    variant_ambiguous: {class: dual_use, rule_id: GR-DU-002, needs_human: true, routed_to: person}

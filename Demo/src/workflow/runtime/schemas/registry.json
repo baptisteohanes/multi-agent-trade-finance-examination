@@ -1,0 +1,137 @@
+{
+  "agents": {
+    "tf-examination": {
+      "deployment": "gpt-51-exam",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict-outbound",
+      "instructions_sha256": "4a01ec81cfb7b8ce27da7358acee9834f6324de3ba4241eaba9f29724d3cd754",
+      "max_output_tokens": 36000,
+      "mcp_servers": [
+        "mcp-tf-examination"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "79d795f6579152f5550b090994446ba9a17c505df6676987c864ff2f1fc1035c",
+      "reasoning_effort": "medium",
+      "registry_id": "AGT-02",
+      "short": "examination",
+      "tools": [
+        "get_credit_terms",
+        "get_extracted_fields",
+        "search_rulebook",
+        "check_citations"
+      ]
+    },
+    "tf-extraction": {
+      "deployment": "gpt-51-general",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict",
+      "instructions_sha256": "9716b42dca2f3ce66f0f5ae7a756795dd5a835a0e30b885e906eabfb947ab29f",
+      "max_output_tokens": 34000,
+      "mcp_servers": [
+        "mcp-tf-extraction"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "9dcbc4020eb6421d8c25c41de11fd669b94ce9796ad47044bf37ad788da78580",
+      "reasoning_effort": "low",
+      "registry_id": "AGT-01",
+      "short": "extraction",
+      "tools": [
+        "get_presentation_documents",
+        "get_layout_result",
+        "save_extraction_result"
+      ]
+    },
+    "tf-release": {
+      "deployment": "gpt-51-general",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict",
+      "instructions_sha256": "37f989abab0edd1279c7bcf892c609eef35582c7caf4d6df2ed8dddd14a9207f",
+      "max_output_tokens": 4000,
+      "mcp_servers": [
+        "mcp-tf-release",
+        "mcp-tf-release-actions"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "383771b62f397f11e3148c38182852061068553ff7f5b862270d5b479a3bd9dd",
+      "reasoning_effort": "low",
+      "registry_id": "AGT-05",
+      "short": "release",
+      "tools": [
+        "get_approved_case",
+        "get_sharia_fees",
+        "submit_payment_instruction"
+      ]
+    },
+    "tf-screening": {
+      "deployment": "gpt-51-general",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict",
+      "instructions_sha256": "8993b9314b28f7cd95d88c6f580f834a9a6865fc5ca9cb0e1c26b5538ef7f3d3",
+      "max_output_tokens": 12000,
+      "mcp_servers": [
+        "mcp-tf-screening",
+        "mcp-tf-screening-actions"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "341db3a9df5265e97ff6f8e497e69a946cddf6bb9428e21d52e778f2fd9fb859",
+      "reasoning_effort": "low",
+      "registry_id": "AGT-04",
+      "short": "screening",
+      "tools": [
+        "read_reference_data",
+        "classify_goods",
+        "submit_screening",
+        "place_hold",
+        "raise_aml_alert"
+      ]
+    },
+    "tf-sharia": {
+      "deployment": "gpt-51-general",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict",
+      "instructions_sha256": "51a5f56ae8ed2d40be1466e7a1e91c54ed7296420d41f7555385b564fa6656ec",
+      "max_output_tokens": 29000,
+      "mcp_servers": [
+        "mcp-tf-sharia"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "ba5c013cbacb9040b3c66f7c854b3d233b90f9f1c1e8e655a074fdac9aed3341",
+      "reasoning_effort": "medium",
+      "registry_id": "AGT-03",
+      "short": "sharia",
+      "tools": [
+        "get_transaction_events",
+        "get_contract_terms",
+        "check_murabaha_sequence",
+        "search_sharia_corpus",
+        "get_goods_classification"
+      ]
+    },
+    "tf-supervisor": {
+      "deployment": "gpt-51-general",
+      "deployment_sku": "GlobalStandard",
+      "guardrail": "rai-tf-strict-outbound",
+      "instructions_sha256": "a86597d02298ac2420fac6b8b382a8395963f41dbb92627678ad425392deb4cf",
+      "max_output_tokens": 4000,
+      "mcp_servers": [
+        "mcp-tf-supervisor"
+      ],
+      "model": "gpt-5.1",
+      "model_version": "2025-11-13",
+      "output_schema_sha256": "ce54736caf358ff35f47990c52700890af11db8a038fd7b0a4e5edcbf5d0e4be",
+      "reasoning_effort": "low",
+      "registry_id": "AGT-06",
+      "short": "supervisor",
+      "tools": [
+        "get_case_state"
+      ]
+    }
+  },
+  "demo_profile": "demo-1",
+  "pack_version": "0.2"
+}

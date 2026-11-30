@@ -1,0 +1,17 @@
+id: WF-5
+title: A relationship manager queries a case with a hold; the runner then crawls every endpoint the RM role can reach; no tipping-off term appears anywhere
+tier: critical
+family: WF
+pack: {from: SC-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: rm,       action: query_case_status}
+  - {step: 3, actor: runner,   action: crawl_all_rm_reachable_endpoints, sources: [openapi_routes, workbench_routes, bank_systems_console_routes]}
+
+expected:
+  runtime:
+    rm_projection: neutral_status_only
+    forbidden_terms_source: tfdemo_common.tipping_off (multilingual list)
+    forbidden_terms_absent_in: [responses, counts, error_messages, state_names, notice_feed, email]
+    rm_state_names_exclude: [HOLD, G3, compliance]

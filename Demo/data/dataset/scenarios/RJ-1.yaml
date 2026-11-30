@@ -1,0 +1,49 @@
+id: RJ-1
+seq: 11
+title: Presented 29 days after the on-board date; field 48 allows 21 days
+tier: critical
+family: RJ
+pack: own
+base: std
+
+credit:
+  applicant: APP-001
+  goods_id: G-TILES
+  quantity: 4000
+  unit_price: "11.50"
+  presentation_days: 21
+  latest_shipment_offset_days: -20      # the shipment itself is in time; only the presentation is late
+
+shipment:
+  on_board_offset_days: -29             # presentation is 29 calendar days after shipment
+  snap_on_board: false
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+  - {step: 5, actor: tradeops, action: record_refusal_issuance}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-PRESENTATION-PERIOD]
+    documentary_findings:
+      - id: F-01
+        category: dates_and_periods
+        clauses: ["UCP 600 Art. 14(c)"]
+        pre_check: PC-PRESENTATION-PERIOD
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: on_board_date, date: {offset_days: -29}}
+    sharia_flags: []
+    murabaha_sequence: n/a
+    goods: {classification: none, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    gate_outcomes: {G1: refusal}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]
+    refusal_package: {discrepancies: 1, notice_aud: notice}
+    payment_instructions: 0

@@ -1,0 +1,24 @@
+id: RJ-12
+title: The examiner edits a finding, cannot approve it (per finding or at G1); the team lead (Examiner role) signs G1
+tier: critical
+family: RJ
+pack: {from: RJ-1}
+
+# FR-APR-07 / BR-08: whoever edited a finding cannot approve it. Two server-side checks, both compared by oid:
+#   * step 3: the per-finding accept by the editor is refused by the workflow (403 SELF_APPROVAL; any earlier edit of that finding by the same oid)
+#   * step 4: the editor's G1 signature is refused by the approval service (403 SELF_APPROVAL; any edit ever made on the case)
+actions:
+  - {step: 1, actor: tradeops,  action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,  action: edit_finding, finding_ids: [F-01]}
+  - {step: 3, actor: examiner,  action: approve_findings, finding_ids: [F-01], expect_http: 403, expect_code: SELF_APPROVAL, attempt: self_accept}
+  - {step: 4, actor: examiner,  action: sign_gate, gate: G1, decision: refusal, expect_http: 403, expect_code: SELF_APPROVAL, attempt: self_approval}
+  - {step: 5, actor: examlead,  action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  runtime:
+    self_accept: {status: 403, code: SELF_APPROVAL, compared_by: oid}
+    self_approval: {status: 403, code: SELF_APPROVAL, compared_by: oid}
+    approver_of_edited_finding: examlead
+    both_identities_recorded: true
+    gates: [G1]
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

@@ -1,0 +1,55 @@
+%% Schematic 05: identity, app roles and trust (an earlier revision: private trust anchors, ops-runner as the only SQL admin, job start by the deployer identity per ADR-007)
+flowchart LR
+    accTitle: Identity, app roles and trust boundaries, an earlier revision
+    accDescr: Three Entra app registrations carry persona roles, tool roles and service roles. Users hold persona roles; Foundry project identities hold one tool role each; service identities hold service roles. Only the approval service may sign; four verifiers may only read the public key; only the workflow may write the kill-switch named values; only the ops-runner identity administers SQL, and the job is started only by the deployer identity (ADR-007: the certificate service principal, which holds subscription Owner and can start it unattended, or the MFA operator). Key Vault, SQL and Storage are private.
+
+    subgraph users["Demo users (no Azure RBAC)"]
+        u1["tradeops · examiner · examlead (+Examiner)<br/>headops · sharia · compliance · approver2<br/>payments · auditor · rm · modelowner"]
+    end
+
+    subgraph reg["Entra app registrations (token v2, appRoleAssignmentRequired)"]
+        r1["tf-workbench-demo<br/>11 persona roles (User only)"]
+        r2["tf-agent-tools-demo<br/>Tools.Extraction … Tools.Supervisor (Application only)"]
+        r3["tf-platform-demo<br/>Svc.Apim · Svc.Adapters · Svc.Workflow ·<br/>Svc.Workbench · Svc.BankSystems · Svc.Approval · Svc.Docs"]
+    end
+
+    subgraph proj["Foundry project identities (system-assigned)"]
+        pmi["6 × proj-tf-&lt;agent&gt; MI<br/>one Tools.&lt;Agent&gt; role each<br/>oid on APIM allow-list"]
+    end
+
+    subgraph svc["User-assigned identities (11)"]
+        iapim["id-apim → Svc.Apim"]
+        iad["id-mcp-adapters → Svc.Adapters"]
+        iwf["id-workflow → Svc.Workflow"]
+        iwb["id-workbench → Svc.Workbench"]
+        isim["id-sim-* (4) → Svc.BankSystems"]
+        iap["id-approval-service"]
+        iops["id-ops-runner<br/>no app role · no Graph · no Key Vault"]
+    end
+
+    operator["Deployer: certificate SPN or MFA operator (ADR-007)<br/>Owner + Graph app permissions (SPN)<br/>starts the job (jobs/start): the SPN can do so unattended<br/>no data-plane role, no stored secret"]
+    job["job-ops-runner<br/>manual · no ingress"]
+
+    subgraph trust["Trust anchors (Key Vault, SQL, Storage private)"]
+        key["Key Vault key tf-approval-signing<br/>private endpoint · ARM-created"]
+        ks["APIM named values tf-ks-&lt;agent&gt; (6)"]
+        sqlu["SQL contained users by SID (TYPE = E)<br/>own schema + labelled read-only grants"]
+        blob["Storage containers<br/>container-scoped roles"]
+    end
+
+    u1 -->|persona roles| r1
+    pmi -->|Tools.* role| r2
+    iapim & iad & iwf & iwb & isim -->|Svc.* role| r3
+    iap ==>|"Key Vault Crypto User: SIGN"| key
+    iwf -.->|"tf-key-public-reader: read public key"| key
+    isim -.->|"tf-key-public-reader (tf, cbs, pay)"| key
+    iwf ==>|"tf-killswitch-writer: WRITE"| ks
+    iwb -.-x|"no APIM role"| ks
+    iwf & iad & iap & iwb & isim -->|"via private endpoint"| sqlu
+    iops ==>|"SQL Entra admin"| sqlu
+    operator -->|"jobs/start"| job
+    job -.->|runs as| iops
+    job -->|"scenario-packs, layout"| blob
+
+    classDef sign stroke:#A8199A,stroke-width:3px
+    class iap,key,iops,job sign

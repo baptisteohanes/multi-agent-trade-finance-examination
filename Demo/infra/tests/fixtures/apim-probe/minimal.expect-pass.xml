@@ -1,0 +1,28 @@
+<!-- Self-test fixture (Test-ApimPolicies.ps1 -SelfTest). MUST be saved by API Management: a minimal policy with one
+     named value in a plain attribute, one single-line expression without string literals that contain "//", and the two
+     Consumption-unsupported elements the MCP policies use (the script replaces them before the PUT and reports them as
+     SKIPPED-TIER; their expression attribute is still compiled through a set-variable surrogate). If this file fails,
+     the probe itself (identity, named values, tier handling) is broken, not the policy. -->
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="expectedTid" value="{{tf-tenant-id}}" />
+        <set-header name="x-probe-method" exists-action="override">
+            <value>@(context.Request.Method)</value>
+        </set-header>
+        <rate-limit-by-key calls="300" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
+        <quota-by-key calls="100000" renewal-period="86400" counter-key="tf-probe" />
+        <return-response>
+            <set-status code="204" reason="Probe" />
+        </return-response>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

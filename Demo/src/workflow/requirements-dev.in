@@ -1,0 +1,4 @@
+# Test-only dependencies. Not part of the Function package (.funcignore excludes tests and this file).
+# Regenerate with:
+#   python ../common/tools/locks.py regenerate   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+pytest>=8.3

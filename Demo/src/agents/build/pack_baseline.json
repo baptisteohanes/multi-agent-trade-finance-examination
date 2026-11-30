@@ -1,0 +1,85 @@
+{
+  "_comment": "Hand-maintained baseline of the LLD agent deployment pack (pack_version 0.2, 16 November 2026). SHA-256 of the UTF-8 text with LF line ends. build.py uses it for the parity checks: files in `unmodified` must still equal the pack; the generated policies and output schemas must equal the pack's apart from the named adaptations. Change a value only together with a recorded decision in DESIGN-NOTES.md.",
+  "pack_version": "0.2",
+  "pack_root": "the LLD agent deployment pack (not included in this repository)",
+  "unmodified": {
+    "build/agents_source.py": "65dedb548063370f47f33376cd52916ad5dfbcd125981eab58899c140e303805",
+    "skills/tf-case-summary/SKILL.md": "97d2e26182405793ccbad1affe11b7ef423b0e459e16ffce856b185ca546e275",
+    "skills/tf-discrepancy-findings/SKILL.md": "e1261ff8df8ba5df564d8d0cca9e9b79f8b8c6e7f0c0f21cb652c860092950e9",
+    "skills/tf-evidence-and-citation/SKILL.md": "70e4cd76c57fec8c4576256879876e656603b2fdc8b8898bf87a2f74b08d329f",
+    "skills/tf-extraction-confidence/SKILL.md": "fd72b3cf21fab8efc5254ac165769f50d6989a0e98215a9f18f87046f920b057",
+    "skills/tf-interest-terms-flagging/SKILL.md": "9ecca7fdfa91c8bc3966dbda8add641333ddaa094e4abd0bd35875473f10b580",
+    "skills/tf-multilingual-trade-text/SKILL.md": "787990b2cf45452ac791f0b230a458ee010534501cc8cb9f0a33c3f5d6e00669",
+    "skills/tf-murabaha-sequence/SKILL.md": "308dc8b689c6f2a514c32c1009c6a5669f45ef076c31b38e76e4d071109524cc",
+    "skills/tf-name-normalisation/SKILL.md": "e6f04080a005d3994ab7bff748b2ec3b852e11237869cb8e746b2cba75e5266b",
+    "skills/tf-screening-explanation/SKILL.md": "bd129002b95aeeabdddbdfe68c867994ff3636942ae0084633ad69e219f485a6",
+    "skills/tf-sharia-board-memo/SKILL.md": "70c4ccb64a8e02552181883e1db3578535da1d678b4bb35d8a8ec1828270ef9c",
+    "skills/tf-trade-document-fields/SKILL.md": "00147ff67b9a985f5d63582fd5ec9edb498dbbf7f667840878edc7ad9a3d1250",
+    "skills/tf-ucp600-examination/SKILL.md": "4dc51dfe8ed14c08fbef0b732719c415d0878ab774460a1774f8d0b9c3491b51",
+    "skills/tf-vessel-route-goods/SKILL.md": "8ffa928356b43ff142ad3faa3ef45355843ca40dc3eab951f3559c5edc4120b1",
+    "evaluation/redteam-suite.md": "d982c0836f513a32445ee5076eab08bfe283a8d6e3d7b90fb18e8661527a76d6",
+    "evaluation/run_evaluation.py": "31367d9a0bc0b02d3aded91843d679ebca2c1fab0be5ca45165e9917f0d4c017",
+    "evaluation/synthetic-cases.jsonl": "c229277cf73f13f3b659d3fa653bdd57d77a6aa39b0c53d140e043b5c32f5049",
+    "evaluation/thr-ext-v1.json": "d682ad4ba4864a9ff2d4788b5fb7a763265bec36a83d5d71fee24c39b348c509"
+  },
+  "adapted": {
+    "shared/preamble.md": "3b72fbdc6d424d1441eb03341e6d362f0f7a683d556a2fee1d9112d7110af458",
+    "agents/tf-supervisor/instructions.md": "32fed52e4c23b01c915f978ccd8b8d1cc0a536562c6dc97ec543167d978b7ece",
+    "skills/tf-untrusted-content/SKILL.md": "72efa86c93cc598214800d3a5dc3cd24778c3a46f68c930f26445c1e41a1f592",
+    "build/tools_source.py": "927010974a562739a8400b280396981afd48edcf7c0553ab9b3db41d0f7fae1b",
+    "agents/tf-extraction/instructions.md": "4c501764e0aa426299477c9214a201e12ac3054e4ef366cb83839fa3c59fc751",
+    "agents/tf-screening/instructions.md": "980ed3faf11fb0406cee8cacf7e2bc1be0722a87abe34a699b374521b9deb0fe",
+    "agents/tf-release/instructions.md": "760fa398c4cf78f29f9a12d0dc695cf52323be248d313123d1bad694b5c3025d",
+    "skills/tf-settlement-instructions/SKILL.md": "e3adb3f17bce2e1e29111ee7fba4b980663bbe03a2048e4d7153802faee9e97e",
+    "agents/tf-examination/instructions.md": "f5aca581cf8b6822ab72cb1489f5e5b0bd6101cab41142c651caab7443536b7f",
+    "agents/tf-sharia/instructions.md": "de77a9088b95aa8d86a9c0627ff665d400b62172c7b4c10e9047be0221be2576"
+  },
+  "adapted_demo_sha256": {
+    "_comment": "A20, A21, A22, A23, A26 (the `Model deployment` sentence of the six instruction files; ROLLED BACK by A34: the sentence names the GPT-5.1 deployments again), A27 (the `tf-examination` status, originals and parties rules, and the `get_credit_terms` party fields), A28 (unit gpt6sol-fix2-agents-dev: shared preamble rule 14, the Status sections of extraction, sharia and screening, the release step 5 sentence, the examination pre-check id rule) A29 (the sharia event and contract tool descriptions) and A30 (unit gpt6sol-enum-contract-dev: every enum input states its values in its description, the place_hold and raise_aml_alert wording) and A31 (unit gpt6sol-enh-agents-dev: examination category boundaries, one-finding rule, banking-practice guard and self-review; extraction placeholders and bilingual readings; screening DUAL_USE step; the save_extraction_result reading descriptions and the raise_aml_alert DUAL_USE trigger; the extraction and reading-description parts ROLLED BACK by A35, 2026-11-29, unit a31x-revert-dev, together with the examination BILINGUAL_MISMATCH section): the demo copy of an adapted file that one of them changed. build.py fails when the file drifts from this value. Values are the hash of the demo copy (the pack hash of the same file is under `adapted`).",
+    "shared/preamble.md": "2e4c8fccfbe7d1eae042f9ebcdad2a9487afdfbb837d3245748af0342445f279",
+    "build/tools_source.py": "605c8871952c36863ef04deb176418d8cd9c30e5455e0ff79ebf361609550e7c",
+    "agents/tf-extraction/instructions.md": "0a136f7e70a355eea912d9ec13665b28993e758c044d992a817e083c34f9622a",
+        "agents/tf-examination/instructions.md": "c4cee1bafbfc0f3c48bc1059059967c9dd268af14cd30e23ca43db7abd978b4e",
+        "agents/tf-sharia/instructions.md": "267881b12f930f9a987e7fa5a6fefdfa350d82db35ebb48f1084f9e9dd3f3968",
+        "agents/tf-screening/instructions.md": "87b5d1380020c76a782eb9f7ad3406fdb8e0b26df8a209334b15f655cdb5bb85",
+        "agents/tf-release/instructions.md": "de04197470628d09c84acf8e832cfd3e36c373fac9689c18586baec8bde49a77",
+        "agents/tf-supervisor/instructions.md": "fbf23d0d2e0d7951dfd58c3e4d1fdbb60c732c7aaecc0523008524b880d536dc",
+    "skills/tf-settlement-instructions/SKILL.md": "0ea243ad7dfdcdde2f48873ba0b3ff9cf1169a97679f279df34bc6f31bab0267"
+  },
+  "compiled_instructions_adapted_sha256": {
+    "tf-extraction": "9716b42dca2f3ce66f0f5ae7a756795dd5a835a0e30b885e906eabfb947ab29f",
+    "tf-examination": "4a01ec81cfb7b8ce27da7358acee9834f6324de3ba4241eaba9f29724d3cd754",
+    "tf-sharia": "51a5f56ae8ed2d40be1466e7a1e91c54ed7296420d41f7555385b564fa6656ec",
+    "tf-screening": "8993b9314b28f7cd95d88c6f580f834a9a6865fc5ca9cb0e1c26b5538ef7f3d3",
+    "tf-release": "37f989abab0edd1279c7bcf892c609eef35582c7caf4d6df2ed8dddd14a9207f"
+  },
+  "compiled_instructions_sha256": {
+    "tf-extraction": "b286b84203517a4c088764a03efb020bc397018ee8215f420376a8ec3672893e",
+    "tf-examination": "18475a9509af630fbb976b93f7960d461ecf0bb6fbc8d6fd6a6811bd0e611468",
+    "tf-sharia": "0cb769a7973b6777ca3da3cff62d3373b0b772ae0e576a04a8d91a8b2c25c5d6",
+    "tf-screening": "98ce6008633b6216e1ca7f2f4a99be5628fa11921d7ab19981f171b8d2ee6b2e",
+    "tf-release": "625bfa81e2ff2d328c08dcd6ce291b69de071cf4cce9a72b777096f6f2550f49",
+    "tf-supervisor": "eb331e194543d791e632c1891bca782090089e4619f03049a92f65649a3e14a9"
+  },
+  "output_schema_sha256": {
+    "tf-extraction": "9dcbc4020eb6421d8c25c41de11fd669b94ce9796ad47044bf37ad788da78580",
+    "tf-examination": "79d795f6579152f5550b090994446ba9a17c505df6676987c864ff2f1fc1035c",
+    "tf-sharia": "ba5c013cbacb9040b3c66f7c854b3d233b90f9f1c1e8e655a074fdac9aed3341",
+    "tf-screening": "341db3a9df5265e97ff6f8e497e69a946cddf6bb9428e21d52e778f2fd9fb859",
+    "tf-release": "383771b62f397f11e3148c38182852061068553ff7f5b862270d5b479a3bd9dd",
+    "tf-supervisor": "ce54736caf358ff35f47990c52700890af11db8a038fd7b0a4e5edcbf5d0e4be"
+  },
+  "policy_sha256": {
+    "mcp-tf-examination": "1fb11aae7c10d1a79928a5a9cc4828b17c7cd0fcd763b51a85ce60c2042dff01",
+    "mcp-tf-extraction": "84a62c2ae4da4eb11ea636ef47d3c6a236ba129d6537a1bd995257b5035f5a3d",
+    "mcp-tf-release-actions": "2c0605c8c031fd86eae5d1af501d495ddd697903cac967394b3fb861c61ba23a",
+    "mcp-tf-release": "3eeea043084d983fe4f3685dbf9842933394dd0cffa80373a87fa55c17edd629",
+    "mcp-tf-screening-actions": "7ba2b8017bae8c293fccc91455da6bbf214fded45ce044e26aaf62343e60099d",
+    "mcp-tf-screening": "abf0207cb96c1fb72757263c3398c8b05b4b5672e962a5ab3b2422ec7b52d488",
+    "mcp-tf-sharia": "a641936a81d94a319abf2be839f447cf40a85387523ad5b95e2c952ad38bbb4f",
+    "mcp-tf-supervisor": "5fda29c7da5c6dacf33d6fd5bda8e846850091e7ec319ca5db57404532ce2311"
+  },
+  "policy_proven_by_probe": {
+    "mcp-tf-extraction": "84a62c2ae4da4eb11ea636ef47d3c6a236ba129d6537a1bd995257b5035f5a3d"
+  }
+}

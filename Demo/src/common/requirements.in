@@ -1,0 +1,9 @@
+# Runtime dependencies of tfdemo_common (direct only; the resolved, hash-pinned set is requirements.lock).
+# Regenerate with:
+#   python ../common/tools/locks.py regenerate   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+PyJWT[crypto]>=2.10,<3        # token validation (RS256 Entra tokens, ES256 approval tokens)
+cryptography>=50.0.2,<51     # EC / RSA keys: >=50.0.2 fixes every advisory of 46.0.3 (High: PYSEC-2026-3552 / 3553, GHSA-537c-gmf6-5ccf, ...). No Windows-arm64 wheel exists for >46.0.3: operator-machine installs of the dev lock on win-arm64 need Rust, the Linux x86_64 images and the Flex package use wheels (deviation DEV-107 is superseded, see the fix record)
+pyodbc>=5.2                   # SQL client: ODBC Driver 18 + Entra access token (interfaces section 10.1)
+azure-identity>=1.19          # DefaultAzureCredential with the user-assigned identity (AZURE_CLIENT_ID)
+azure-keyvault-keys>=4.10     # public-key read by kid for approval-token verifiers (keys/read only)
+tzdata>=2024.2                # IANA zones on slim images and Windows (Asia/Dubai)

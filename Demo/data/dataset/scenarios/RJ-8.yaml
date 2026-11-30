@@ -1,0 +1,44 @@
+id: RJ-8
+seq: 18
+title: A typing slip in the goods description ("Hydralic") that does not change the meaning
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  applicant: APP-004
+  goods_id: G-HOSE
+  quantity: 1000
+  unit_price: "41.00"
+  port_of_discharge: AEJEA
+
+documents:
+  patch:
+    commercial_invoice:
+      overrides:
+        goods_description: Hydralic hose assemblies, reinforced, with crimped fittings
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: reject_finding, finding_ids: [F-01], reason_code: TYPING_ERROR_NO_CONFLICT}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: []
+    documentary_findings:
+      - id: F-01
+        category: goods_description
+        clauses: ["UCP 600 Art. 18(c)"]
+        severity: possible_minor
+        documents: [commercial_invoice]
+        evidence:
+          - {document: commercial_invoice, field: goods_description, contains: "Hydralic hose"}
+    limit: {amount: "41000.00", currency: USD, amount_usd: "41000.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    gate_outcomes: {G1: compliant_signoff}
+    finding_disposition: {F-01: rejected_with_reason}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, CLEARED, RELEASED, SEALED]

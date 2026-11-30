@@ -1,0 +1,8 @@
+{
+  "purpose": "What the ops-runner job image needs from Demo/data/generator, for the owner of Demo/scripts/hooks (OpsRunnerImage.ps1 staging and the Dockerfile). Nothing reads this file at run time; Test-Seed.ps1 checks that every 'include' path exists and reports how many staged files match 'exclude'.",
+  "include": ["tfdemo_dataset/", "fonts/", "requirements.lock"],
+  "exclude": ["tests/*", "tools/*", "*/__pycache__/*", "__pycache__/*", "*.pyc", "pytest.ini", "requirements-dev.in", "requirements-dev.lock", "requirements.in", "README.md", ".gitignore"],
+  "install": "pip install --no-cache-dir --require-hashes -r /payload/generator/requirements.lock   (Python 3.12, the job runtime; never the dev lock). Needed BEFORE the seed modes can import tfdemo_dataset (reportlab, pypdf, pillow, arabic-reshaper, python-bidi, PyYAML).",
+  "environment": {"PYTHONPATH": "/app:/payload/common (the payload adds /payload/seed and /payload/generator itself)", "OPS_PAYLOAD_DIR": "/payload"},
+  "lock": "requirements.lock stays hash-pinned (sha256 only); verify with: python Demo/src/common/tools/locks.py check"
+}

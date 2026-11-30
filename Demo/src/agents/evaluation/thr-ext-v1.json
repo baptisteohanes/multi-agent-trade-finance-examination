@@ -1,0 +1,632 @@
+{
+  "config_id": "thr-ext-v1",
+  "default_level": "L2",
+  "rule": "L4 only for a cell whose status is PASS: point estimate >= 0.995 and Wilson 95% lower bound >= 0.995 (about 765 error-free fields), from model-mode runs on layout_source di-live. INDICATIVE or FAIL stays L2 with field review. L4 is off by default. Enabling a cell is not production authorisation (MRM-06; Model Oversight Committee; daily sampling).",
+  "written_by": "The status, layout_source, n and wilson95_lb fields are written by the evaluation harness only; l4_enabled is changed only by the workflow's change control.",
+  "cells": [
+    {
+      "agent": "tf-extraction",
+      "document_type": "commercial_invoice",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "commercial_invoice",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "commercial_invoice",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "commercial_invoice",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "bill_of_lading",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "bill_of_lading",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "bill_of_lading",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "bill_of_lading",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "sea_waybill",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "sea_waybill",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "sea_waybill",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "sea_waybill",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "multimodal_transport_document",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "multimodal_transport_document",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "multimodal_transport_document",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "multimodal_transport_document",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "air_waybill",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "air_waybill",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "air_waybill",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "air_waybill",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "packing_list",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "packing_list",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "packing_list",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "packing_list",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "weight_list",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "weight_list",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "weight_list",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "weight_list",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "certificate_of_origin",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "certificate_of_origin",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "certificate_of_origin",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "certificate_of_origin",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "insurance_document",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "insurance_document",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "insurance_document",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "insurance_document",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "inspection_certificate",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "inspection_certificate",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "inspection_certificate",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "inspection_certificate",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "beneficiary_certificate",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "beneficiary_certificate",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "beneficiary_certificate",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "beneficiary_certificate",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "draft",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "draft",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "draft",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "draft",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "other",
+      "language": "ar",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "other",
+      "language": "en",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "other",
+      "language": "ur",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    },
+    {
+      "agent": "tf-extraction",
+      "document_type": "other",
+      "language": "tr",
+      "l4_enabled": false,
+      "evidence": {
+        "status": "NOT_EVALUATED",
+        "layout_source": null,
+        "n": 0,
+        "wilson95_lb": null
+      }
+    }
+  ]
+}

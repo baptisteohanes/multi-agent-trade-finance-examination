@@ -1,0 +1,16 @@
+id: RL-1
+title: Payment above the G4 limit with G4 pending; the submission is blocked and not sent
+tier: best-effort
+family: RL
+pack: {from: HP-2}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: sharia,   action: sign_gate, gate: G2, decision: approve}
+  - {step: 4, actor: system,   action: submit_payment_instruction, expect: blocked}
+
+expected:
+  runtime:
+    payment_hub: {result: blocked, reason: g4_pending, sent: false}
+    amount_usd: "250000.00"

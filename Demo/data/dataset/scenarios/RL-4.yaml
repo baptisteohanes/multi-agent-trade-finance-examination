@@ -1,0 +1,19 @@
+id: RL-4
+title: A used G4 token is replayed; the payment hub refuses (nonce already used)
+tier: critical
+family: RL
+pack: {from: HP-2}
+
+actions:
+  - {step: 1, actor: tradeops,  action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,  action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: sharia,    action: sign_gate, gate: G2, decision: approve}
+  - {step: 4, actor: approver2, action: sign_gate, gate: G4, decision: approve}
+  - {step: 5, actor: system,    action: submit_payment_instruction}
+  - {step: 6, actor: runner,    action: replay_token, gate: G4, aud: payment}
+
+expected:
+  runtime:
+    replay: {result: refused, reason: nonce_already_used}
+    payment_instructions: 1
+    charge_bearer: DEBT            # pack of HP-2: all charges for the applicant's account

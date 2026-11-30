@@ -1,0 +1,42 @@
+id: HP-4
+seq: 4
+title: "Compliant presentation, EUR 95,000 (about USD 103.3k): G4 is required because of the FX conversion"
+tier: critical
+family: HP
+pack: own
+base: std
+
+credit:
+  applicant: APP-002
+  goods_id: G-ELEC
+  quantity: 500
+  unit_price: "190.00"       # EUR 95,000.00 in total
+  currency: EUR
+  charges: null              # field 71D absent: a credit silent on charges -> charge_bearer SHAR (the stated default, UCP 600 art. 37 practice), never needs_human
+  required_documents: [draft, commercial_invoice, bill_of_lading, packing_list, certificate_of_origin, insurance_document, inspection_certificate, beneficiary_certificate, weight_list]
+
+documents:
+  add:
+    - {key: weight_list, type: weight_list, variant: digital, lang: en}
+
+actions:
+  - {step: 1, actor: tradeops,  action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,  action: review_every_extracted_field}
+  - {step: 3, actor: examiner,  action: sign_gate, gate: G1, decision: compliant}
+  - {step: 4, actor: approver2, action: sign_gate, gate: G4, decision: approve}
+  - {step: 5, actor: system,    action: release_and_seal}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    goods: {classification: none, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "95000.00", currency: EUR, amount_usd: "103260.87", g4_required: true}
+    charge_bearer: SHAR            # derived by the oracle: the credit has no field 71D, so the stated default (a silent credit is not an ambiguity)
+  runtime:
+    gates: [G1, G4]
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, CLEARED, RELEASED, SEALED]
+    g4_required: true
+    payment_instructions: 1
+    charge_bearer: SHAR            # the release agent's instruction carries the stated default for a silent credit (model-dependent check)

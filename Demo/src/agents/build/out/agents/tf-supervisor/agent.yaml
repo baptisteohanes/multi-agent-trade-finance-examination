@@ -1,0 +1,73 @@
+apiVersion: tf.bank/agent-definition/v1
+kind: prompt
+name: tf-supervisor
+display_name: Supervisor Assistant
+description: Supervisor Assistant of the agentic trade-finance platform, Case Study 22 (demo).
+registry:
+  id: AGT-06
+  owner: Head of Trade Operations
+  risk_rating_proposed: Low
+  validator: 'Not applicable in the demo: no independent validation; never described as validated'
+  phase: 2
+autonomy: L2 (read-only)
+project:
+  name: proj-tf-supervisor
+  endpoint_source: azd env FOUNDRY_PROJECTS[supervisor].endpoint
+model:
+  deployment: gpt-51-general
+  model: gpt-5.1
+  version: '2025-11-13'
+  settings:
+    reasoning_effort: low
+    max_output_tokens: 4000
+  deployment_profile: 'demo-global: GlobalStandard, NoAutoUpgrade, synthetic data only'
+  capacity:
+    sku: GlobalStandard
+    source: Bicep parameter modelCapacityGeneral or modelCapacityExam (thousands of TPM); not set here
+instructions:
+  compose:
+  - shared/preamble.md
+  - agents/tf-supervisor/instructions.md
+  skills:
+  - name: tf-untrusted-content
+    version: 1.0.0
+  - name: tf-case-summary
+    version: 1.1.0
+  compiled_file: build/out/compiled/tf-supervisor.instructions.md
+tools:
+- type: mcp
+  server_label: mcp_tf_supervisor
+  server_url: https://apim-gateway.invalid/mcp-tf-supervisor/mcp
+  project_connection_id: conn-supervisor-mcp-tf-supervisor
+  allowed_tools:
+  - get_case_state
+  require_approval: never
+output:
+  text_format_file: build/out/agents/tf-supervisor/output.schema.json
+  name: case_summary
+  strict: true
+guardrail:
+  rai_policy: rai-tf-strict-outbound
+  rai_policy_id: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.CognitiveServices/accounts/${FOUNDRY_ACCOUNT_NAME}/raiPolicies/rai-tf-strict-outbound
+identity:
+  type: Foundry project managed identity (one project per agent; project-managed-identity connection); Entra Agent ID is not used (demo deviation
+    6); the caller identity is set by the workflow runner, never by model arguments
+  app_role: Tools.Supervisor
+  apim_product: tf-supervisor
+  apim_named_value_oid: tf-agent-oid-supervisor
+kill_switch:
+  layers: 2
+  workflow_flag: agents.tf-supervisor.enabled
+  apim_named_value: tf-ks-supervisor
+  layer1_workflow_flag: checked before every step; sends the agent's step to MANUAL_QUEUE with state and clocks intact; timers keep running
+  layer2_gateway_named_value: cuts a running tool loop; denies unless the value is exactly running, so it fails closed when the value cannot be
+    read; created only if absent by the postprovision hook, written only by the workflow
+  layer3_principal_disable: not implemented in the demo (deviation 8)
+  re_arm: a release never re-arms a stopped agent; re-enabling needs a named approver
+observability:
+  tracing_content_capture: 'off'
+  note: Foundry tracing is linked to the shared Application Insights by Bicep or the deploy script; message content is not captured (council K3,
+    S10)
+conversation: one conversation per agent step; a correction turn is a new turn with its own key; each exchange is preserved verbatim in the sealed
+  record's vault before the working conversation is purged at seal
+requirements: ICC-02, AML-06, DAT-01; FR-WFL-11; D4

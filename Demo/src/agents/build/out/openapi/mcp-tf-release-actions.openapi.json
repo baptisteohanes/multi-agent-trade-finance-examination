@@ -1,0 +1,158 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-release-actions tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-release-actions (product tf-release). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-release-actions."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-release-actions"
+    }
+  ],
+  "paths": {
+    "/submit_payment_instruction": {
+      "post": {
+        "operationId": "submit_payment_instruction",
+        "summary": "submit_payment_instruction",
+        "description": "Submit the payment instruction for this presentation once. Pass references and the routing fields you mapped; the service fills in amounts, currency and value date from the approved case and fees from the quote. The workflow checks the request before it runs; the payment API verifies its own audience token (aud payment, a distinct approver, and a G4 evidence hash that covers the instruction hash and the fee-quote id), confirms no hold is open, and the bank's screening engine rescreens the final message. Returns accepted or refused with a reason code. Array elements (property without a type = string; all required unless marked `?`; no extras): instruction_source_refs: string[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "settlement_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Settlement reference from get_approved_case. 1 to 64 characters."
+                  },
+                  "fee_quote_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Fee quote id from get_sharia_fees. 1 to 64 characters."
+                  },
+                  "creditor_record_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Verified beneficiary record reference from get_approved_case. 1 to 64 characters."
+                  },
+                  "creditor_agent_bic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 11,
+                    "description": "BIC of the beneficiary bank. 1 to 11 characters."
+                  },
+                  "intermediary_agent_bic": {
+                    "type": "string",
+                    "maxLength": 11,
+                    "description": "Empty when no intermediary is instructed. At most 11 characters."
+                  },
+                  "charge_bearer": {
+                    "type": "string",
+                    "enum": [
+                      "SHAR",
+                      "CRED",
+                      "DEBT"
+                    ],
+                    "description": "Who bears the charges, from the credit's charges clause (untrusted_credit_charges of get_approved_case): CRED when all charges are for the beneficiary's account; DEBT when all charges are for the applicant's account; SHAR when each party pays its own bank (including charges outside the issuing bank's country for the beneficiary) and when the credit has no charges clause. One of: SHAR, CRED, DEBT."
+                  },
+                  "remittance_information": {
+                    "type": "string",
+                    "maxLength": 140,
+                    "description": "Exactly the credit_ref from get_approved_case, one space, then the presentation_ref. Nothing else; the payment API refuses any other text with REMITTANCE_INVALID. At most 140 characters."
+                  },
+                  "instruction_source_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Name of a source of the instruction, for example the get_approved_case field untrusted_instructions_credit or untrusted_instructions_presentation. A field name only, no free text, no names, no amounts."
+                    },
+                    "maxItems": 20,
+                    "description": "At most 20 items."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "settlement_ref",
+                  "fee_quote_id",
+                  "creditor_record_ref",
+                  "creditor_agent_bic",
+                  "intermediary_agent_bic",
+                  "charge_bearer",
+                  "remittance_information",
+                  "instruction_source_refs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "submission_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "accepted",
+                        "refused"
+                      ],
+                      "description": "One of: accepted, refused."
+                    },
+                    "refusal_reason_code": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "refusal_detail": {
+                      "type": "string",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "submission_ref",
+                    "status",
+                    "refusal_reason_code",
+                    "refusal_detail"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

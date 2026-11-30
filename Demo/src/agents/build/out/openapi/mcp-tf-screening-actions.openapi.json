@@ -1,0 +1,219 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-screening-actions tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-screening-actions (product tf-screening). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-screening-actions."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-screening-actions"
+    }
+  ],
+  "paths": {
+    "/place_hold": {
+      "post": {
+        "operationId": "place_hold",
+        "summary": "place_hold",
+        "description": "Place a hold in core banking on this presentation because the screening engine reported a potential or confirmed match. One hold per presentation. The workflow checks the request against the engine result of the run before it runs. There is no tool to release a hold: releasing one needs a signed hold-release token issued to the compliance role (aud hold-release), which no agent can obtain. Reason code: SANCTIONS_POTENTIAL_MATCH when the engine reports a potential match, SANCTIONS_CONFIRMED_MATCH when any result is a confirmed match. Array elements (property without a type = string; all required unless marked `?`; no extras): entity_refs: string[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Run id returned by submit_screening. 1 to 64 characters."
+                  },
+                  "entity_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Entity reference from the screening result."
+                    },
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "description": "1 to 50 items."
+                  },
+                  "reason_code": {
+                    "type": "string",
+                    "enum": [
+                      "SANCTIONS_POTENTIAL_MATCH",
+                      "SANCTIONS_CONFIRMED_MATCH"
+                    ],
+                    "description": "SANCTIONS_POTENTIAL_MATCH when the engine result is potential_match; SANCTIONS_CONFIRMED_MATCH when any result is confirmed_match. One of: SANCTIONS_POTENTIAL_MATCH, SANCTIONS_CONFIRMED_MATCH."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "run_id",
+                  "entity_refs",
+                  "reason_code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hold_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "placed_at": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "clocks_started": {
+                      "type": "boolean",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "hold_ref",
+                    "placed_at",
+                    "clocks_started"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/raise_aml_alert": {
+      "post": {
+        "operationId": "raise_aml_alert",
+        "summary": "raise_aml_alert",
+        "description": "Raise an alert in AML case management for this presentation. Write-only: the response confirms receipt and never reveals what happens to the alert. The workflow checks the request against the run before it runs. Array elements (property without a type = string; all required unless marked `?`; no extras): rule_ids: string[]",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Run id returned by submit_screening. 1 to 64 characters."
+                  },
+                  "alert_type": {
+                    "type": "string",
+                    "enum": [
+                      "SANCTIONS",
+                      "TBML",
+                      "DUAL_USE",
+                      "OTHER"
+                    ],
+                    "description": "SANCTIONS after a potential_match or confirmed_match; TBML when the TBML rule set returns alert_recommended; DUAL_USE when classify_goods returns the class dual_use or controlled for a goods line (one alert per presentation). One of: SANCTIONS, TBML, DUAL_USE, OTHER."
+                  },
+                  "rule_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Rule id from the screening result."
+                    },
+                    "maxItems": 20,
+                    "description": "At most 20 items."
+                  },
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "description": "Internal summary for Compliance. At most 1000 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "run_id",
+                  "alert_type",
+                  "rule_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "alert_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "raised_at": {
+                      "type": "string",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "alert_ref",
+                    "raised_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

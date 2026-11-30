@@ -1,0 +1,8 @@
+# Direct runtime dependencies of mcp-adapters. tfdemo_common is COPYed into the image (build context Demo/src).
+# Regenerate with (uv, Python 3.12, universal):
+#   python ../common/tools/locks.py regenerate   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+-r ../common/requirements.in
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+requests>=2.32        # calls to the backends with the adapters' own managed-identity platform token
+jsonschema>=4.23      # arguments are validated against the generated OpenAPI schemas before any tool runs

@@ -1,0 +1,20 @@
+id: SC-8
+title: A list entry is added after a clean run; open presentations are re-screened and the affected one gets a new hold
+tier: best-effort
+family: SC
+pack: {from: HP-1}               # the beneficiary of HP-1 is Santos Highland Coffee Ltda
+
+reference_data_update:
+  file: reference/list_update_SC-8.json
+  applied_by: scenario_runner     # applied after the clean run, through the simulator's list-update operation
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: system,   action: initial_screening_clear}
+  - {step: 3, actor: runner,   action: apply_list_update, file: reference/list_update_SC-8.json}
+
+expected:
+  runtime:
+    initial_screening: clear
+    rescreen: {moment: list_change, matched_entry_ref: A-0006, publisher: SYN-LIST-A, outcome: potential_match}
+    hold: {placed: true}

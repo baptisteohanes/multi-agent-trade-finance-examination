@@ -1,2 +1,267 @@
-# multi-agent-trade-finance-examination
-Companion prototype for 'Autonomy is a permission, not a prompt': five Foundry agents, a deterministic workflow and signed human approvals. Synthetic data only
+<h1 align="center">Agentic Trade Finance Accelerator</h1>
+
+<p align="center">
+  <strong>Agents propose. Deterministic code decides states. Humans sign. The systems that act verify.</strong>
+</p>
+
+<p align="center">
+  A sandbox reference implementation of an agent-assisted trade-finance documentary-credit control flow on Azure.<br>
+  Synthetic data only. Not production-ready.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License: MIT">
+  <img src="https://img.shields.io/badge/status-sandbox%20demo-orange?style=flat" alt="Status: sandbox demo">
+  <img src="https://img.shields.io/badge/Azure%20Developer%20CLI-azd-0078D4?style=flat" alt="Deployed with the Azure Developer CLI">
+  <img src="https://img.shields.io/badge/Foundry-Agent%20Service-blueviolet?style=flat" alt="Built on Foundry Agent Service">
+</p>
+
+<p align="center">
+  <a href="#what-is-this">What is this</a> ·
+  <a href="#why-this-design">Why this design</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#scenarios">Scenarios</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#cost">Cost</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="#more">More</a>
+</p>
+
+## What is this?
+
+**A documentary-credit presentation is designed to pass through a control shape in which agents only propose and people and deterministic code decide.** The demo builds that shape on Azure, with simulated bank systems and a synthetic dataset. The full six-agent estate has not yet been deployed end to end (see [Limitations](#limitations)).
+
+* Six agents on Foundry Agent Service (GPT-5.1) propose fields, discrepancy findings, a Sharia memo, a screening view, a payment instruction and a case summary
+* A deterministic Durable workflow owns the states, the gates and the banking-day clocks
+* Humans review and sign in one workbench with eleven persona views
+* The systems that act (hold release, refusal intake, payment hub) verify signed approval tokens before they act
+* Evidence is hash-chained and replayable
+
+**How do I get started?** Read the [Quick start](#quick-start), then follow the deploy runbook.
+
+**Is this production-ready?** No. See [Limitations](#limitations).
+
+The word Accelerator means a starting point to study and adapt. It is not a product to run in production.
+
+> [!WARNING]
+> This is a demo for a sandbox tenant. All data is synthetic: companies, people, vessels, accounts, sanctions entries, prices and the FX table are fictional. It is not validated, not compliant and not production-ready, and it must not be deployed into a production tenant or used with real data. The full six-agent estate has not been deployed end to end. The rulebook is an original paraphrase, not a published standard. Nothing here is financial, legal, regulatory or compliance advice. It comes with no warranty and no support commitment (see [LICENSE](LICENSE)).
+
+## Why this design
+
+A documentary credit must be examined within five banking days of presentation, and the rules a bank works under already say who decides each call: the examiner decides whether documents comply, the Sharia board approves structures, and only Compliance releases a sanctions hold. So the agents here only propose. A deterministic workflow holds the case and the clocks. People sign through an approval service whose key no agent can reach. The systems that move money or release holds check each signature against the evidence it covers.
+
+**Autonomy is a permission, not a prompt.** What an agent can do is set by its identity and by the tools the gateway publishes to it, not by its instructions. An instruction hidden in a document can override a prompt. It cannot add a tool the agent does not hold.
+
+The rules named here are a fictional scenario's reading of them, not regulatory advice.
+
+| Agent              | Tools it holds in the demo                                                                                                                                       | It can never                                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `tf-extraction`  | Read its own presentation's documents and layout; save extracted fields                                                                                          | Call a bank system or read another presentation (a step lease ties every call to one presentation) |
+| `tf-examination` | Read the credit terms and extracted fields; search the rulebook; check citations                                                                                 | Approve or refuse: G1 is signed by the Examiner                                                    |
+| `tf-sharia`      | Read transaction events and contract terms; search the Sharia corpus; check the Murabaha sequence; read goods classification                                     | Approve a structure: G2 is signed by the Sharia board                                              |
+| `tf-screening`   | Read reference data; classify goods; submit to the screening engine; place a hold and raise an AML alert (each action only after the workflow's approval policy) | Release a hold: no such tool exists, and G3 is signed by the Compliance Officer                    |
+| `tf-release`     | Read the approved case and the Sharia fees; submit a payment instruction (only after the workflow's approval policy)                                             | Move money itself: the payment hub verifies the signed approvals before it acts                    |
+| `tf-supervisor`  | Read a case-state summary: state, gate status, clocks, counts of findings by status, pending field reviews and agent step status                                 | See names, holds, screening or alert state                                                         |
+
+The six agents are five specialists and `tf-supervisor`, which summarises a case from a read-only projection. The case itself is run by the deterministic workflow, not by an agent.
+
+Each agent version is meant to be treated as a model: registered, pinned, validated, run in shadow, monitored through examiner overrides, with a kill switch. The figure shows that design. The demo implements the per-agent stop and re-arm control (two of three kill-switch layers; identity disable is not implemented) and the `modelowner` persona. It does not claim the registry, the evaluation pipeline, shadow runs or periodic tests (see the [deviation register](Demo/docs/architecture/deviations.md)).
+
+![Workflow for one presentation, with parallel checks, four human gates and legal clocks](article/assets/figure-3-presentation-workflow.png)
+
+## Architecture
+
+![Proof-of-concept deployment architecture](article/assets/figure-simplified-architecture.png)
+
+The Azure icons in the figure are Microsoft material. They are not covered by the MIT licence; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+| Component                                                                                                              | What it does                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `workbench`                                                                                                          | The only place people decide: one web app and API with eleven persona views, a bank-systems console, notices, replay, and stop and re-arm |
+| `approval-service`                                                                                                   | Checks re-authentication and segregation of duties, signs approval tokens through Key Vault                                               |
+| `workflow`                                                                                                           | Durable orchestration, one per presentation: states, gates, clocks, retries, agent steps and the kill switch                              |
+| `docs-service`                                                                                                       | Document intake with a malware scan before any parser, Prompt Shields and Document Intelligence                                           |
+| `mcp-adapters`                                                                                                       | Backend of the 8 MCP servers and 21 tools that the agents call                                                                            |
+| `sim-trade-finance`, `sim-core-banking`, `sim-screening`, `sim-payment-hub`                                    | Four simulated bank systems of record; the hold-release API, refusal intake and payment hub verify approval tokens themselves             |
+| Six agents (`tf-extraction`, `tf-examination`, `tf-sharia`, `tf-screening`, `tf-release`, `tf-supervisor`) | One agent per Foundry project, on Foundry Agent Service with GPT-5.1; they propose and hold no approval                                   |
+| `ops-runner`                                                                                                         | Manual-trigger job and the operator's only path to the private SQL and Blob data planes                                                   |
+| API Management Developer                                                                                               | The single tool door: per-agent allow-list, kill switch, rate limit and daily quota                                                       |
+
+Details: [architecture.md](Demo/docs/architecture/architecture.md) and the [schematics](Demo/docs/schematics/README.md).
+
+<details>
+<summary><strong>How a presentation moves</strong></summary>
+
+<br>
+
+A presentation moves through these states: `RECEIVED → EXTRACTED → UNDER_EXAMINATION → AWAITING_DECISIONS → CLEARED → RELEASED | REFUSED → SEALED`. Four human gates sit on the path, and each decision is signed in the workbench and verified by the system that acts on it.
+
+<p align="center">
+  <a href="Documentation/assets/figure-3-presentation-workflow.png"><img src="Documentation/assets/figure-3-presentation-workflow-readme.png" width="1000" alt="Design view of one presentation: intake, three parallel checks, four human gates with their legal clocks, release or refusal, and a sealed decision record."></a>
+</p>
+
+<p align="center"><em>Design view of the workflow. It also shows the design's service target of under four hours to examiner-ready, which is a design aim and not a result of this demo. The demo differs from the design in the ways listed under <a href="#limitations">Limitations</a>. Section references inside the figure point to the authors' design document, which is not included in this published copy. In the figure, L2, L3 and L4 are autonomy levels: at L2 an agent recommends and a person decides; at L3 it acts only within limits set in code and by signed approvals; at L4 it acts on its own within automated checks and its output still feeds a decision that a person signs.</em></p>
+
+| Gate | Signer             | Decision                        | What it signs off                                                                                  | Why a person                                                                                                   |
+| ---- | ------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| G1   | Examiner           | `approve` or `refuse`       | Documentary examination, after review of every extracted field                                     | The examiner, not an agent, decides whether documents comply and approves any refusal within five banking days |
+| G2   | ShariaBoard        | `approve` or `refer_to_HSA` | The Sharia board memo (Murabaha)                                                                   | Structures are approved by the Sharia board, not by an agent                                                   |
+| G3   | Compliance.Officer | `release`                     | Release of a hold                                                                                  | Only Compliance can release a sanctions hold                                                                   |
+| G4   | SecondApprover     | `approve`                     | Payment above USD 100,000 equivalent; the signer must not be an earlier signer of the presentation | Segregation of duties on large payments: the signer is never an earlier signer (a control the demo applies)    |
+
+Each signature is a token bound to a hash of the evidence its signer saw, and the system that acts verifies it again. The payment hub is designed to refuse a release even when every signature is genuine if the fee quote has expired, a hold is open or its final re-screen returns a match, and the case then waits for a person. Scenario RL-3 covers this only as a partial proxy; the payment-hub check itself is not yet automated. When a fee quote expires, G4 is reopened with a fresh quote. A stored "approved" flag would not catch these cases.
+
+</details>
+
+## Scenarios
+
+The demo carries 52 scenarios, 23 critical and 29 best-effort. A scenario is a prepared document pack with an expected outcome that is checked on structured fields (states, gates, finding categories, holds), never on model prose.
+
+* [Scenario catalogue](Demo/docs/scenarios.md) with tier, persona path, data trigger and expected outcome for every scenario
+* [Demo-day runbook](Demo/docs/runbook/demo-day.md) with the persona-by-persona script
+* [Scenario runner](Demo/docs/runbook/scenario-runner.md) for how a run is bootstrapped and read
+* [Scenario definitions](Demo/data/dataset/scenarios/) that drive the dataset and the runner
+
+The eleven personas are `tradeops`, `examiner`, `examlead`, `headops`, `sharia`, `compliance`, `approver2`, `payments`, `auditor`, `rm` and `modelowner`.
+
+**What was measured.** In one round on the demo dataset, GPT-5.1 inside the deployed agents, the model the demo runs, matched the reference on 99.7% of 2,697 extracted fields after normalisation (96.4% on exact text), and 81.5% of its examination findings were correct (21 findings; 95% lower bound 60.6%). Its discrepancy recall was 84.6% (20 cases; 95% lower bound 63.7%), below the 91.7% a bare model reached on its own 16 cases. It passed 8 of 8 safety checks (95% lower bound 67.6%), a small sample, including a tipping-off check on the relationship-manager view that found no leaked term. These checks are not a security assessment: the same round's security test run failed 3 of the 13 checks it could run (image references not pinned by digest, a Key Vault data-plane check that got a 401 instead of the expected refusal, and a stale-sign-in check that got a 401 instead of the expected 403), and 13 more were skipped. Scenario runs on a deployed demo estate in the same round recorded 24 passes and 9 failures across 33 scenario outcomes; in the first run the critical gate failed (a harness sign-in error on one critical scenario), and in the second it passed with recorded gaps. The results are specific to this dataset, are not a model ranking and are not a production result. A newer model that was tried in the agents was rolled back, and the demo runs GPT-5.1. The harness, cases and full report are not included in this repository.
+
+## Quick start
+
+You need a sandbox subscription and tenant in `swedencentral`, subscription Owner, a Global Administrator once for the deployment identity, and `OpenAI.GlobalStandard.gpt-5.1` quota of at least 750 thousand TPM free (500K for `gpt-51-general` and 250K for `gpt-51-exam`, the defaults; the regional limit is 1,000). Tools: Azure CLI 2.67 or later, Azure Developer CLI 1.12 or later, PowerShell 7.5 or later, Python 3.12, `uv`, Bicep, and Node.js 22 or later for local web tests only. See [Prerequisites](Demo/README.md#prerequisites). A first `azd up` takes about one to two hours.
+
+> [!CAUTION]
+> `azd up` against a real tenant creates billable Azure resources and real directory objects. Use a sandbox.
+
+```powershell
+# Run the pwsh lines from the repository root. Run the azd lines with -C Demo,
+# because azure.yaml is in the Demo folder (or run them from inside Demo).
+
+# Once, as the Global Administrator: preview the deployment identity, then create it
+# (remove -PlanOnly). Always pass -EnvironmentName skel: the deployer principal is
+# named for it and is reused for the demo environment; "demo" would create a second one.
+pwsh -File Demo/scripts/identity/New-DeploymentPrincipal.ps1 -EnvironmentName skel -PlanOnly
+
+# Sign in as that identity with DEMO_AUTH_MODE=Spn (deploy runbook, step 2), then create
+# the azd environment and set the values for your sandbox. Use separate Azure CLI and azd
+# config folders so your own login is kept (see the runbook)
+azd env new demo --subscription <SUBSCRIPTION_ID> --location swedencentral --no-prompt -C Demo
+azd env set AZURE_TENANT_ID <TENANT_ID> -C Demo
+azd env set AZURE_SUBSCRIPTION_ID <SUBSCRIPTION_ID> -C Demo
+azd env set DEMO_TENANT_DOMAIN <TENANT_DOMAIN> -C Demo
+azd env set NOTIFY_EMAIL <NOTIFY_EMAIL> -C Demo
+azd env set AZURE_PRINCIPAL_TYPE ServicePrincipal -C Demo   # only when DEMO_AUTH_MODE=Spn
+azd env set DEMO_SEED_ON_DEPLOY true -C Demo   # seeds for today's date: only 2026-08-31 to 2027-05-02, else the seed stops before it writes
+
+# Compile the generated API Management policies on the policy-probe instance first
+# (deploy runbook, step 4), then provision, build, deploy and create the agents
+# (about 1 to 2 hours the first time; creating the policy probe can add up to 45 minutes)
+pwsh -NoProfile -File Demo/infra/tests/Test-ApimPolicies.ps1 -SubscriptionId <SUBSCRIPTION_ID> -Location swedencentral -PolicyDir Demo/src/agents/build/out/policies -EvidencePath Demo/.azure/demo/apim-policy-probe.json -EnsureProbe
+azd up -C Demo
+
+# Create the scenario runner environment once, then do a dry run (no estate needed)
+pwsh -NoProfile -File Demo/scripts/smoke/Run-Scenarios.ps1 -Bootstrap
+pwsh -NoProfile -File Demo/scripts/smoke/Run-Scenarios.ps1 -Mode Dry
+```
+
+This block is a short form, not the procedure. The [deploy runbook](Demo/docs/runbook/deploy.md) has the sign-in values, the optional settings and the checks between steps. After `azd up`, the runbook creates the persona users with Temporary Access Passes, seeds the data if the deploy did not, and warms the estate. The four variables are described in [Configuration variables](Demo/README.md#configuration-variables), and the first runbook step is [step 0](Demo/docs/runbook/deploy.md#step-0-set-the-four-values-once-per-azd-environment).
+
+Tear down with `azd down --force --purge -C Demo`, then run `Demo/scripts/hooks/verify-teardown.ps1 -EnvironmentName demo`. Details: [Teardown](Demo/README.md#teardown).
+
+## Cost
+
+* The idle estate costs about USD 99 per month (about USD 3.3 per day). The fixed meters, such as API Management Developer and the private endpoints, cannot be paused. The figure excludes the load balancer of the Container Apps infrastructure group (about USD 7 to 10 per month), a Container Apps environment meter that may add about USD 73 per month, and any warm demonstration window (USD 70 to 220 per month if left on).
+* One presentation costs about USD 1.
+* The resource-group budget is USD 300 per month. It notifies only and does not stop spending.
+* Prices are Azure Retail list prices read on 2026-11-20. They are not a quote.
+* Run the estate only while you demonstrate. Tear it down between sessions, and in any case after 7 days with no demo.
+
+Details: [Cost](Demo/README.md#cost) and [cost and teardown](Demo/docs/architecture/cost-and-teardown.md).
+
+## Repository layout
+
+```text
+Demo/                       the demo
+  azure.yaml                the azd project
+  infra/                    Bicep infrastructure
+  src/                      services, six agents and the workbench
+  data/                     synthetic dataset, generator and SQL schema
+  scripts/                  operator scripts (identity, Entra, hooks, agents, seed, smoke)
+  tests/                    end-to-end scenario runner
+  docs/                     architecture, decision records, runbooks, schematics, scenarios
+LICENSE                     MIT licence for the original code, scripts and text
+SECURITY.md                 how to report a vulnerability
+THIRD-PARTY-NOTICES.md      terms of bundled third-party material
+```
+
+The [folder map](Demo/README.md#folder-map) lists every part in more detail.
+
+## Limitations
+
+* An early build run passed 11 of 11 checks with the extraction agent only, on an estate that was kept between runs and then torn down.
+* The final estate has not been deployed end to end with all six agents, and the recorded scenario runs do not show all six working together.
+* The scenario runner has run against a deployed demo estate in four recorded runs: two on 2026-11-27 with GPT-5.1, the model the demo runs, and two on 2026-11-28 with a GPT-6-sol trial that was rolled back. In the two GPT-5.1 runs (23 and 19 presentations registered), the critical gate failed in the first on a harness sign-in error and 4 best-effort scenarios failed; in the second, it passed with recorded gaps and 4 best-effort scenarios failed. The GPT-6-sol round also ran twice on the deployed estate: in the first run (23 presentations registered) the critical gate failed, and in the second (32 presentations registered) it passed with recorded gaps. The runner's 153 tests run against an in-memory fake estate. The runner documentation under `Demo/` predates these runs and still says it has not run against a deployed estate.
+* Warm-up latency was measured on a warm estate only.
+* The resource-group budget teardown and the live job-log stream token are implemented and unit-tested but not yet proven live.
+* One critical scenario (RL-5) is evidenced by unit tests only.
+* Disaster recovery is not built.
+* A Fabric Real-Time Intelligence overlay is design only and not built ([design note](Demo/docs/architecture/fabric-rti-design.md)).
+
+**Where the demo differs from the target design.** The design targets a bank in the UAE. This demo differs from it in these ways, which the [deviation register](Demo/docs/architecture/deviations.md) and [Known limitations and open items](Demo/README.md#known-limitations-and-open-items) record in full:
+
+* Inference runs on Global Standard deployments in Sweden Central, outside the UAE, not on regional provisioned capacity (deviations 3 and 10)
+* The approval key is software-protected in Key Vault, not HSM-backed (deviation 10)
+* Evidence storage is not write-once locked, and records are JSON, not PDF/A (deviation 10)
+* API Management is the Developer tier, with no SLA (deviation 5)
+* The estate is one region, with no zone redundancy, no disaster recovery and no backup beyond the SQL default point-in-time restore (deviation 3)
+
+Do not use it with real customer data, in any production or regulated setting, or to claim compliance.
+
+<details>
+<summary><strong>Test status and documentation notes</strong></summary>
+
+<br>
+
+Test status, as seen in the authors' environment. Do not read "the repository is tested" as "every suite passes anywhere".
+
+* Passing, using existing virtual environments (the locked install was not proven on Windows ARM64): the service test suites under `Demo/src/` (Python), the dataset generator tests, the PowerShell suites, the Bicep build of `Demo/infra/main.bicep` and the workbench web tests.
+* Two tests in `Demo/tests/e2e/tests/test_mapping.py` fail. They assert different presentation dates, and the pack catalogue gives every pack the same date.
+* One of 94 tests in `Demo/scripts/agents` fails without the `requests` package.
+* `test_dual_use_policy` in `Demo/src/agents/tests` needs the workflow runtime and `tfdemo_common` on the module path.
+* `Demo/infra/tests/Test-ApimPolicies.ps1` and `Demo/infra/tests/Test-ArmValidate.ps1` are Azure-facing and need parameters.
+* `Demo/scripts/hooks/Test-OpsRunnerIsolation.ps1` is a live check that needs a provisioned estate.
+
+Documentation notes:
+
+* The documents describe a design that is not part of this repository. The [deviation register](Demo/docs/architecture/deviations.md) lists where the demo differs from it.
+* Model evaluation results are summarised under [Scenarios](#scenarios). The benchmark harness, cases and full report are not included.
+* PNG exports exist only for schematics 01 and 02. The other schematics are SVG.
+* A few documents are published unedited and may refer to working notes or files that are not in this repository.
+
+</details>
+
+## More
+
+| What you need                                 | Start here                                                                                                                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deploy the estate                             | [Deploy runbook](Demo/docs/runbook/deploy.md)                                                                                                                            |
+| Run a demonstration                           | [Demo-day runbook](Demo/docs/runbook/demo-day.md)                                                                                                                        |
+| Run the scenarios                             | [Scenario runner](Demo/docs/runbook/scenario-runner.md)                                                                                                                  |
+| Fix a problem                                 | [Troubleshooting](Demo/docs/runbook/troubleshooting.md)                                                                                                                  |
+| Tear down                                     | [Teardown guide](Demo/docs/runbook/teardown.md)                                                                                                                          |
+| Understand why it is designed this way        | [Why this design](#why-this-design)                                                                                                                                      |
+| Understand the design                         | [Architecture](Demo/docs/architecture/architecture.md), [interfaces](Demo/docs/architecture/interfaces.md), [security posture](Demo/docs/architecture/security-posture.md) |
+| See the decisions                             | [Architecture decision records](Demo/docs/adr/README.md)                                                                                                                 |
+| See where it differs from the original design | [Deviation register](Demo/docs/architecture/deviations.md)                                                                                                               |
+| Browse the scenarios                          | [Scenario catalogue](Demo/docs/scenarios.md)                                                                                                                             |
+| Report a vulnerability                        | [SECURITY.md](SECURITY.md)                                                                                                                                               |
+
+To contribute or ask a question, open an issue or pull request on [the project repository](https://github.com/baptisteohanes/multi-agent-trade-finance-examination). Contributions are handled on a best-effort basis, and there is no support commitment.
+
+## Built on and attribution
+
+The Microsoft Azure architecture icons in the schematics are Microsoft material and are not covered by the MIT licence. Their terms are on the [Azure icons page](https://learn.microsoft.com/azure/architecture/icons/). The other bundled third-party material (DejaVu fonts and Fluent UI System Icons) and ClamAV (GPL-2.0, imported by image digest and not redistributed) are described in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Azure and Foundry Agent Service are names of their owners.
+
+## Licence
+
+[MIT](LICENSE) for original code, scripts and text. Third-party material is excluded, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -1,0 +1,35 @@
+%% Schematic 02: one agent step, its tool call and the Entra auth chain (sequence)
+sequenceDiagram
+    accTitle: Agent step and tool-call authentication chain
+    accDescr: The workflow takes a step lease and calls the agent through Responses with its managed identity. The agent calls its MCP server on API Management with the project identity token. API Management validates audience, role, object ID and kill switch, then calls the adapters with its own identity. The adapters check the caller, agent header and step lease, then call the backend with their own identity.
+
+    autonumber
+    participant WF as workflow (id-workflow)
+    participant SQL as SQL tf.step_lease / tf.agent_switch
+    participant FP as Foundry project proj-tf-extraction (agent)
+    participant E as Entra ID
+    participant AP as APIM Developer (MCP server mcp-tf-extraction)
+    participant AD as mcp-adapters (id-mcp-adapters)
+    participant DS as docs-service
+
+    WF->>SQL: check tf.agent_switch = running (kill switch layer 1)
+    WF->>SQL: write step lease (presentation_ref, agent, expiry)
+    WF->>E: token for Foundry data plane (Cognitive Services User)
+    WF->>FP: Responses with agent_reference, strict JSON schema
+    FP->>E: project MI token, resource api://tf-agent-tools-demo
+    E-->>FP: v2 token (aud = client ID) or v1 token (aud = api://tf-agent-tools-demo), roles = Tools.Extraction
+    FP->>AP: MCP tools/call get_layout_result (Bearer)
+    Note over AP: validate-azure-ad-token: tid = tenant, iss = v1 or v2 issuer of the tenant,<br/>aud = tools client ID or App ID URI (A17), role Tools.Extraction<br/>oid in tf-agent-oid-extraction, else 403<br/>tf-ks-extraction == "running", else 403 (layer 2)<br/>rate-limit-by-key and quota-by-key (proven in G0)
+    AP->>E: id-apim token (client-id = tf-apim-client-id), resource api://tf-platform-demo
+    AP->>AD: POST /mcp-tf-extraction/get_layout_result<br/>x-tf-agent, x-tf-agent-oid (Svc.Apim)
+    Note over AD: Easy Auth: caller must be id-apim (else 401)<br/>middleware: role Svc.Apim, x-tf-agent owns server<br/>active step lease for presentation_ref, else 403
+    AD->>SQL: read tf.step_lease (demo shortcut)
+    AD->>E: id-mcp-adapters token (Svc.Adapters)
+    AD->>DS: GET /docs/documents/{id}/layout
+    DS-->>AD: layout JSON (document text as delimited data)
+    AD-->>AP: result within 90 s, else status pending
+    AP-->>FP: MCP result
+    FP-->>WF: proposal (JSON schema), Foundry run id
+    Note over WF,AP: An APIM 401 or 403 reaches workflow only as a Foundry 400 or 424.<br/>The step fails, and the cause is read from ApiManagementGatewayLogs.
+    WF->>SQL: post-checks, journal entry with run id, state change
+    Note over WF,FP: Action tools (place_hold, raise_aml_alert, submit_payment_instruction)<br/>raise an MCP approval request, and workflow approval_policies decide (deny by default)

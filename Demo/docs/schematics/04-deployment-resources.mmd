@@ -1,0 +1,71 @@
+%% Schematic 04: deployment and resource view (an earlier revision: private data stores in a VNet, public services behind Entra ID)
+flowchart TB
+    accTitle: Deployment view of the CS22 demo estate, an earlier revision
+    accDescr: One resource group in swedencentral. A VNet holds the Container Apps environment subnet with eight apps and the ops-runner job, the Flex Function subnet and a private-endpoint subnet with five endpoints. Storage, Key Vault and SQL have public network access disabled and are reached only through those endpoints and five private DNS zones. Foundry, API Management Developer (not injected), ACS, Durable Task Scheduler and ACR stay public with Entra ID. The operator works through ARM and the job; the data planes refuse the operator machine.
+
+    internet(("Internet<br/>browsers"))
+    operator["Deployer: certificate SPN (ADR-007)<br/>or interactive MFA operator<br/>azd up / down · hooks · Invoke-OpsRunner"]
+    entra["Microsoft Entra ID tenant<br/>tf-workbench-demo · tf-agent-tools-demo · tf-platform-demo<br/>11 demo users · created by scripts, removed by object ID"]
+
+    subgraph sub["Subscription (sandbox) · MG Modify policy forces public access off on Storage, KV, SQL · MFA on user write and delete"]
+        subgraph rg["rg-cs22demo-&lt;env&gt;-sdc · swedencentral · tags workload=cs22-demo, data=synthetic-only, teardown=azd-down"]
+            subgraph vnet["vnet-cs22demo-&lt;env&gt; 10.60.0.0/22 · 10.60.2.0/24 reserved (injected-APIM follow-up)"]
+                subgraph snetcae["snet-cae 10.60.0.0/24 · delegated Microsoft.App/environments · nsg-cae 443/80 in · external ingress"]
+                    ca1["ca-workbench"]
+                    ca2["ca-approval-service"]
+                    ca3["ca-docs-service<br/>+ ClamAV sidecar ≥ 2 GiB"]
+                    ca4["ca-mcp-adapters<br/>Easy Auth: id-apim only"]
+                    ca5["ca-sim-trade-finance"]
+                    ca6["ca-sim-core-banking"]
+                    ca7["ca-sim-screening"]
+                    ca8["ca-sim-payment-hub"]
+                    job["job-ops-runner<br/>manual · no ingress · id-ops-runner = SQL admin"]
+                end
+                subgraph snetfn["snet-func 10.60.1.0/26 · delegated · nsg-func"]
+                    func["func-cs22demo-wf · Flex FC1<br/>VNet-integrated · public inbound + Easy Auth<br/>always-ready 0, max 4"]
+                end
+                subgraph snetpe["snet-pe 10.60.1.64/27 · nsg-pe"]
+                    pe["pe-st-blob · pe-st-queue · pe-st-table<br/>pe-kv · pe-sql"]
+                end
+                egress["Egress: defaultOutboundAccess = true (PR-11 proven)<br/>no NAT gateway (natGateway=false)"]
+            end
+            subgraph priv["Private data · publicNetworkAccess Disabled"]
+                st[("st…demo · one account<br/>data + Functions host containers<br/>shared key off")]
+                sql[("SQL Entra-only, no firewall rule<br/>sqldb-tfdemo GP_S_Gen5<br/>0.5-2 vCore, auto-pause 60, 10 GB")]
+                kv["Key Vault Standard, RBAC<br/>key tf-approval-signing (ARM-created)<br/>no secrets"]
+                dns["5 private DNS zones<br/>blob · queue · table · vaultcore · database<br/>linked to the VNet, zone groups"]
+            end
+            subgraph pub["Public · Entra ID + managed identity · local auth off"]
+                apim["APIM Developer ×1, not injected<br/>8 MCP servers · quota-by-key<br/>tf-ks-* by hook only"]
+                subgraph aif["Foundry account aif-cs22demo (AIServices S0)"]
+                    p1["6 projects proj-tf-*<br/>system-assigned MI each"]
+                    dep["gpt-51-general · gpt-51-exam<br/>GlobalStandard 500K / 250K TPM"]
+                end
+                acs["ACS + Email service<br/>Azure-managed domain, Europe"]
+                dts["Durable Task Scheduler<br/>Consumption · th-presentations"]
+                acr["ACR Basic<br/>admin off, anonymous pull off"]
+                infra["rg-…-sdc-cae (platform)<br/>load balancer, public IP"]
+            end
+            subgraph mon["Monitoring and governance"]
+                law["Log Analytics 1 GB/day cap"]
+                appi["Application Insights"]
+                budget["Budget USD 300/month"]
+                ids["11 user-assigned identities"]
+            end
+        end
+    end
+
+    internet -->|HTTPS + Entra token| ca1
+    operator -.->|ARM, azd, job start| rg
+    operator -.-x|data plane refused| priv
+    p1 -->|MCP over HTTPS, project MI| apim
+    apim -->|external FQDN, id-apim| ca4
+    func -->|Responses, id-workflow| aif
+    func --- dts
+    snetcae -->|managed identity| pe
+    func -->|host storage, SQL, KV| pe
+    pe -->|privatelink| priv
+    snetcae --> egress
+    acr -->|AcrPull by MI| snetcae
+    entra -.->|tokens| ca1
+    snetcae --> law

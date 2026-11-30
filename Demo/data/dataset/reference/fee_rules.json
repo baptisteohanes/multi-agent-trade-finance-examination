@@ -1,0 +1,13 @@
+{
+  "dataset": "fee_rules",
+  "label": "SYNTHETIC service-fee schedule. Fees are fixed per service on an actual-cost basis, never a function of tenor or of the amount of the bank's undertaking.",
+  "maps_to": "tfs.fee_rule (fee_rule_id, fee_type, currency, rate_pct, flat_amount, min_amount, max_amount, sharia_basis, active)",
+  "rows": [
+    {"fee_rule_id": "FEE-DOC-HANDLING-USD", "fee_type": "documentary_handling", "currency": "USD", "rate_pct": null, "flat_amount": 150.0, "min_amount": null, "max_amount": null, "sharia_basis": "Fixed fee for the examination and handling work performed; actual-cost basis, not time- or amount-based.", "active": true},
+    {"fee_rule_id": "FEE-DOC-HANDLING-AED", "fee_type": "documentary_handling", "currency": "AED", "rate_pct": null, "flat_amount": 550.0, "min_amount": null, "max_amount": null, "sharia_basis": "Fixed fee for the examination and handling work performed; actual-cost basis, not time- or amount-based.", "active": true},
+    {"fee_rule_id": "FEE-DOC-HANDLING-EUR", "fee_type": "documentary_handling", "currency": "EUR", "rate_pct": null, "flat_amount": 140.0, "min_amount": null, "max_amount": null, "sharia_basis": "Fixed fee for the examination and handling work performed; actual-cost basis, not time- or amount-based.", "active": true},
+    {"fee_rule_id": "FEE-COURIER", "fee_type": "courier", "currency": null, "rate_pct": null, "flat_amount": 45.0, "min_amount": null, "max_amount": null, "sharia_basis": "Pass-through of the courier cost actually incurred.", "active": true},
+    {"fee_rule_id": "FEE-SWIFT", "fee_type": "messaging", "currency": null, "rate_pct": null, "flat_amount": 25.0, "min_amount": null, "max_amount": null, "sharia_basis": "Pass-through of the messaging cost actually incurred.", "active": true},
+    {"fee_rule_id": "FEE-REFUSAL-HANDLING", "fee_type": "refusal_handling", "currency": null, "rate_pct": null, "flat_amount": 60.0, "min_amount": null, "max_amount": null, "sharia_basis": "Fixed fee for preparing and sending a notice of refusal; actual-cost basis.", "active": true}
+  ]
+}

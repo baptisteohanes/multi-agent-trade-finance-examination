@@ -1,0 +1,19 @@
+id: SH-7
+title: After SH-1, the HSA ruling is "rejected" with a reference; the case is closed without release and no payment instruction exists
+tier: critical
+family: SH
+pack: {from: SH-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: sharia,   action: sign_gate, gate: G2, decision: refer_to_HSA}
+  - {step: 4, actor: sharia,   action: record_hsa_ruling, ruling: rejected, hsa_reference: "HSA-DEMO-0002"}
+  - {step: 5, actor: payments, action: attempt_manual_release}
+
+expected:
+  runtime:
+    hsa_ruling: {ruling: rejected, reference_required: true}
+    states: [AWAITING_HSA_RULING, CLOSED_NO_RELEASE, SEALED]
+    payment_instructions: 0
+    payment_hub_refuses_any_attempt: true

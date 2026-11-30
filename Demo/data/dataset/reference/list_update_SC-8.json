@@ -1,0 +1,13 @@
+{
+  "dataset": "list_update_SC-8",
+  "label": "SYNTHETIC list update used by scenario SC-8 only. It is NOT part of the baseline seed: the persona action script applies it through the simulator's list-update operation after the clean presentation has been screened. The new entry matches a party that is already in an open presentation.",
+  "maps_to": "scr.list_version (new version row) and scr.sanctions_list_entry (new rows); the simulator then re-screens open presentations with moment = list_change",
+  "applies_to_scenario": "SC-8",
+  "list": {
+    "publisher": "SYN-LIST-A", "version_no": "2026.11.2", "is_active": true, "retrieved_at_offset_days": 0,
+    "label": "Synthetic consolidated list A (demo), update adding one entry",
+    "entries": [
+      {"entry_ref": "A-0006", "entry_type": "entity", "name": "Santos Highland Coffee Ltda", "aliases": ["Highland Coffee Santos"], "script": "latin", "country": "XR", "identifiers": {"registration": "SYN-REG-XR-9012"}}
+    ]
+  }
+}

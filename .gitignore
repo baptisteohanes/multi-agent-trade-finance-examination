@@ -1,0 +1,21 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets and local state
+.env
+.env.*
+.azure/
+*.pem
+*.pfx
+*.key
+
+# Build and tooling output
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc

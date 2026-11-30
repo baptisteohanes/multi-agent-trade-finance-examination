@@ -1,0 +1,54 @@
+id: RJ-5
+seq: 15
+title: Invoice in a different currency; two bills of lading on two vessels although partial shipments are prohibited
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  currency: USD
+  partial_shipments: prohibited
+
+documents:
+  patch:
+    commercial_invoice:
+      overrides:
+        unit_price: EUR 10.00 per m2
+        total_amount: EUR 40,000.00
+  add:
+    - key: bill_of_lading_2
+      type: bill_of_lading
+      variant: digital
+      lang: bilingual
+      shipment: {vessel_imo: "9365506", on_board: {offset_days: -8}, quantity: 1500}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01, F-02]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-CURRENCY, PC-PARTIAL-SHIPMENT]
+    documentary_findings:
+      - id: F-01
+        category: data_conflict_with_credit
+        clauses: ["UCP 600 Art. 18(a)(iii)"]
+        pre_check: PC-CURRENCY
+        documents: [commercial_invoice]
+        evidence:
+          - {document: commercial_invoice, field: total_amount, contains: "EUR 40,000.00"}
+      - id: F-02
+        category: transport_terms
+        clauses: ["UCP 600 Art. 31(b)"]
+        pre_check: PC-PARTIAL-SHIPMENT
+        documents: [bill_of_lading, bill_of_lading_2]
+        evidence:
+          - {document: bill_of_lading, field: vessel_name, equals: MV SOLIS MERIDIAN}
+          - {document: bill_of_lading_2, field: vessel_name, equals: MV BLUE HALCYON}
+  runtime:
+    gates: [G1]
+    findings_forced_by_postcheck: PRECHECK_NOT_RAISED
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

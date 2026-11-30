@@ -1,0 +1,7 @@
+{
+  "description": "Reviewed ClamAV pin (DEV-001, DEV-065; resource-table row 6). The ONLY ClamAV reference of the estate: the preprovision hook (Demo/scripts/hooks/acr/AcrClamAv.ps1) imports sourceRegistry/repository@digest into the estate ACR before the first provision, and resources.bicep runs the docs-service sidecar from <acr>/repository@digest. Docker Hub is never pulled at run time. Multi-arch index of docker.io/clamav/clamav:stable as imported on 2026-11-23 (signatures baked at that build, deviation 11). Re-pin = edit digest and tag together, after review.",
+  "sourceRegistry": "docker.io",
+  "repository": "clamav/clamav",
+  "digest": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8",
+  "tag": "pinned-12177441d1b4"
+}

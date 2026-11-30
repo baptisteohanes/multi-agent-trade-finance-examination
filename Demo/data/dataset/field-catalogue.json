@@ -1,0 +1,613 @@
+{
+  "catalogue_version": "fields-v1",
+  "value_types": [
+    "text",
+    "amount",
+    "date",
+    "quantity",
+    "code",
+    "boolean",
+    "party",
+    "place"
+  ],
+  "document_types": {
+    "commercial_invoice": [
+      {
+        "field_id": "invoice_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "invoice_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issuer_address",
+        "value_type": "text"
+      },
+      {
+        "field_id": "addressee_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "addressee_address",
+        "value_type": "text"
+      },
+      {
+        "field_id": "credit_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      },
+      {
+        "field_id": "hs_codes_declared",
+        "value_type": "code"
+      },
+      {
+        "field_id": "quantity",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "unit_price",
+        "value_type": "amount"
+      },
+      {
+        "field_id": "total_amount",
+        "value_type": "amount"
+      },
+      {
+        "field_id": "trade_term",
+        "value_type": "code"
+      },
+      {
+        "field_id": "trade_term_place",
+        "value_type": "place"
+      },
+      {
+        "field_id": "country_of_origin",
+        "value_type": "text"
+      },
+      {
+        "field_id": "shipping_marks",
+        "value_type": "text"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      },
+      {
+        "field_id": "stamp_present",
+        "value_type": "boolean"
+      }
+    ],
+    "bill_of_lading": [
+      {
+        "field_id": "bl_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "carrier_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "signatory_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "signatory_capacity",
+        "value_type": "text"
+      },
+      {
+        "field_id": "shipper_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "shipper_address",
+        "value_type": "text"
+      },
+      {
+        "field_id": "consignee",
+        "value_type": "text"
+      },
+      {
+        "field_id": "notify_party",
+        "value_type": "text"
+      },
+      {
+        "field_id": "vessel_name",
+        "value_type": "text"
+      },
+      {
+        "field_id": "voyage_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "imo_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "port_of_loading",
+        "value_type": "place"
+      },
+      {
+        "field_id": "port_of_discharge",
+        "value_type": "place"
+      },
+      {
+        "field_id": "place_of_receipt",
+        "value_type": "place"
+      },
+      {
+        "field_id": "place_of_delivery",
+        "value_type": "place"
+      },
+      {
+        "field_id": "on_board_notation",
+        "value_type": "text"
+      },
+      {
+        "field_id": "on_board_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issue_place",
+        "value_type": "place"
+      },
+      {
+        "field_id": "number_of_originals",
+        "value_type": "text"
+      },
+      {
+        "field_id": "freight_terms",
+        "value_type": "text"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      },
+      {
+        "field_id": "packages",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "gross_weight",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "container_numbers",
+        "value_type": "code"
+      },
+      {
+        "field_id": "seal_numbers",
+        "value_type": "code"
+      },
+      {
+        "field_id": "transhipment_indication",
+        "value_type": "text"
+      },
+      {
+        "field_id": "clauses_on_goods_or_packaging",
+        "value_type": "text"
+      },
+      {
+        "field_id": "charter_party_reference",
+        "value_type": "text"
+      },
+      {
+        "field_id": "endorsement_present",
+        "value_type": "boolean"
+      }
+    ],
+    "sea_waybill": [
+      {
+        "field_id": "waybill_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "carrier_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "signatory_capacity",
+        "value_type": "text"
+      },
+      {
+        "field_id": "shipper_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "consignee",
+        "value_type": "text"
+      },
+      {
+        "field_id": "vessel_name",
+        "value_type": "text"
+      },
+      {
+        "field_id": "port_of_loading",
+        "value_type": "place"
+      },
+      {
+        "field_id": "port_of_discharge",
+        "value_type": "place"
+      },
+      {
+        "field_id": "on_board_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      }
+    ],
+    "multimodal_transport_document": [
+      {
+        "field_id": "document_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "carrier_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "signatory_capacity",
+        "value_type": "text"
+      },
+      {
+        "field_id": "shipper_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "consignee",
+        "value_type": "text"
+      },
+      {
+        "field_id": "place_of_receipt",
+        "value_type": "place"
+      },
+      {
+        "field_id": "port_of_loading",
+        "value_type": "place"
+      },
+      {
+        "field_id": "port_of_discharge",
+        "value_type": "place"
+      },
+      {
+        "field_id": "place_of_final_destination",
+        "value_type": "place"
+      },
+      {
+        "field_id": "dispatch_or_shipment_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "number_of_originals",
+        "value_type": "text"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      }
+    ],
+    "air_waybill": [
+      {
+        "field_id": "awb_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "carrier_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "shipper_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "consignee",
+        "value_type": "text"
+      },
+      {
+        "field_id": "airport_of_departure",
+        "value_type": "place"
+      },
+      {
+        "field_id": "airport_of_destination",
+        "value_type": "place"
+      },
+      {
+        "field_id": "flight_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "flight_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      }
+    ],
+    "packing_list": [
+      {
+        "field_id": "document_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "document_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "packages",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "net_weight",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "gross_weight",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "shipping_marks",
+        "value_type": "text"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      }
+    ],
+    "weight_list": [
+      {
+        "field_id": "document_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "document_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "net_weight",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "gross_weight",
+        "value_type": "quantity"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      }
+    ],
+    "certificate_of_origin": [
+      {
+        "field_id": "certificate_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "exporter_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "consignee_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "country_of_origin",
+        "value_type": "text"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      },
+      {
+        "field_id": "transport_details",
+        "value_type": "text"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      },
+      {
+        "field_id": "stamp_present",
+        "value_type": "boolean"
+      }
+    ],
+    "insurance_document": [
+      {
+        "field_id": "document_type",
+        "value_type": "text"
+      },
+      {
+        "field_id": "document_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "effective_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "insured_amount",
+        "value_type": "amount"
+      },
+      {
+        "field_id": "risks_covered",
+        "value_type": "text"
+      },
+      {
+        "field_id": "place_from",
+        "value_type": "place"
+      },
+      {
+        "field_id": "place_to",
+        "value_type": "place"
+      },
+      {
+        "field_id": "assured_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "endorsement_present",
+        "value_type": "boolean"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      }
+    ],
+    "inspection_certificate": [
+      {
+        "field_id": "certificate_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "inspection_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "goods_description",
+        "value_type": "text"
+      },
+      {
+        "field_id": "result_statement",
+        "value_type": "text"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      }
+    ],
+    "beneficiary_certificate": [
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "certified_statement",
+        "value_type": "text"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      }
+    ],
+    "draft": [
+      {
+        "field_id": "draft_number",
+        "value_type": "code"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "drawer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "drawee_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "tenor",
+        "value_type": "text"
+      },
+      {
+        "field_id": "amount_figures",
+        "value_type": "amount"
+      },
+      {
+        "field_id": "amount_words",
+        "value_type": "text"
+      },
+      {
+        "field_id": "payee",
+        "value_type": "text"
+      },
+      {
+        "field_id": "credit_reference",
+        "value_type": "code"
+      },
+      {
+        "field_id": "signature_present",
+        "value_type": "boolean"
+      }
+    ],
+    "other": [
+      {
+        "field_id": "document_title",
+        "value_type": "text"
+      },
+      {
+        "field_id": "issuer_name",
+        "value_type": "party"
+      },
+      {
+        "field_id": "issue_date",
+        "value_type": "date"
+      },
+      {
+        "field_id": "summary_of_content",
+        "value_type": "text"
+      }
+    ]
+  }
+}

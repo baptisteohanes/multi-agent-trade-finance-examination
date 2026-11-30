@@ -1,0 +1,58 @@
+# Demo/scripts/hooks: azd hooks, the `ops-runner` job and `Invoke-OpsRunner`
+
+Every script runs as the **interactive MFA operator** (plan D17, the default) or, with `DEMO_AUTH_MODE=Spn`, as the **certificate service principal** `tf-demo-deployer-<env>` (no MFA prompt; the
+`sys.mfa-write` / `sys.mfa-delete` policies cover users only; bootstrap and removal: `../identity/README.md`). Either way it uses a fresh `az` token per call, refuses the wrong tenant or
+subscription, prints what it will change before it
+changes it, and is idempotent. In Spn mode `preprovision` writes `AZURE_PRINCIPAL_ID` and `AZURE_PRINCIPAL_TYPE=ServicePrincipal` to the azd environment (the Bicep operator role assignments).
+Nothing here reaches SQL, Blob or Key Vault data planes from the operator machine: those steps run in the in-VNet `ops-runner` job.
+
+| File | azd hook / use | What it does |
+|---|---|---|
+| `preprovision.ps1` | `preprovision` | tenant check, `NOTIFY_EMAIL` check, soft-deleted APIM check, Entra apps (`ENTRA_*` values), optional users, computes `APIM_KILLSWITCH_READY`, reconciles `OPS_RUNNER_EXISTS`, generates `FOUNDRY_NAME_SALT` (DEV-062), then (DEV-065, ACR-first) creates the resource group and the estate ACR (`../../infra/bootstrap/acr-bootstrap.bicep`) and imports the pinned ClamAV image by digest (`acr/AcrClamAv.ps1`, pin `../../infra/clamav-image.json`; writes `CLAMAV_IMAGE_DIGEST`, informational) |
+| `postprovision.ps1` | `postprovision` | Foundry `bl-tipping-off` blocklist items (step 0, ARM PUT per item from `infra/modules/ai/guardrails/bl-tipping-off.json`, list read-back; DEV-012), read-only check that the pinned ClamAV digest is in ACR (`Assert-DemoClamAvPinned`; no import), ops-runner image build and job update, `Svc.*` and `Tools.*` roles, SQL (`schema,sql-users,sql-ping`) through the job, `tf-ks-*` create-if-absent, writer role, MCP policy arming, flags |
+| `predeploy.ps1` | `predeploy` | read-only gate: flags, `src/common/tools/locks.py check` (every lock is sha256 only and public-index only, DEV-019), `build.py --check`, workflow vendoring; the Python is the managed hook venv (below) |
+| `postdeploy.ps1` | `postdeploy` | Function health wait, `../agents/Deploy-Agents.ps1`, optional seed (`DEMO_SEED_ON_DEPLOY=true` runs `Invoke-SeedDemo` of `../seed`: the real `seed` mode, run date checked first, record under `.azure/<env>`) |
+| `Pin-ServiceImages.ps1` | SERVICE hook `postdeploy` of each of the 8 Container Apps (S10); one-off `-All` | after `azd deploy <service>` (run from `Demo/src/<service>`, so the service is the folder name): locks the azd tag in ACR (write and delete disabled, manifest delete-protected), reads the digest of the locked tag, `az containerapp update --container-name <service> --image <acr>/<repo>@sha256:<digest> --revision-suffix pin-<epoch>` (one revision), waits for Provisioned + Healthy + latest-ready, writes `SERVICE_<SVC>_IMAGE_NAME` = the digest reference. No-op for an app already on a digest; never deferred by `DEMO_DEFER_POSTDEPLOY`; non-zero exit on failure (`lib/ServiceImagePin.ps1`) |
+| `predown.ps1` | `predown` | guard and name snapshot for `postdown` (deviation DEV-120), then **deletes every demo Foundry agent (all versions) in every project BEFORE the account is purged** (`../agents/Deploy-Agents.ps1 -DeleteAll`, record `.azure/<env>/agents-deleted.json`; a failure is a warning, never a stop; `-SkipAgentDelete` skips it). DEV-032: a Foundry account re-created under the same name returns the OLD agents, whose Entra Agent Identity is gone (403 `AgentIdentityDisabled`) |
+| `postdown.ps1` | `postdown` | group delete retry (45 min), purges, Entra removal by recorded IDs, flag reset, `verify-teardown` |
+| `warm-up.ps1` | demo windows | health routes of the apps cold and warm (docs-service excluded from this first pass), then `sql-ping` through the job (SQL resume), then docs-service **last** (health twice, then the ClamAV warm call `GET /docs/scan/status`, authenticated), timings. Used with `DEMO_WARM=true` (`azd env set DEMO_WARM true; azd provision`); `postdown` resets `DEMO_WARM` to false. The ClamAV call answers 401 from the operator machine (the route needs a platform role): reported as an expected info, not a defect. Only `/healthz` is anonymous; there is no anonymous `/readyz` |
+| `verify-teardown.ps1` | after `azd down`; read-only mode | the twelve-item checklist, plus item 6b: **Foundry-created Entra Agent ID objects** (blueprints, blueprint principals, agent identities; discovered by the `aif-cs22demo-<env>-` display-name prefix or the `accountName:` tag, Graph v1.0 and beta, read-only) are REPORTED as `warn` with exact IDs and the Graph/portal steps for the tenant administrator. They are not in the Entra manifest and the deployer has no Agent ID Graph permission by design (project decision): the Global Administrator deletes them. An unreadable listing is a `warn` "not proven clean", never a pass. `verify-teardown.json` carries `agentIdentityResidue` and `adminSteps` |
+| `Test-OpsRunnerIsolation.ps1` | P13/P14 | proves no workload identity can start or alter the job |
+| `Publish-WorkflowPackage.ps1` | runbook fallback | `-PackagePath <zip>` or `-Build` (builds the zip with `build_package.py`), then `az functionapp deployment source config-zip ... --build-remote false` (never `az functionapp deploy`, G0 D24; DEV-020) |
+| `lib/` | | `HookCommon`, `Invoke-OpsRunner`, `ApimKillSwitch`, `OpsRunnerImage`, `FoundryGuardrails`, `ServiceImagePin` (S10), `Teardown`, `TeardownChecks` |
+| `ops-runner/` | image source | Dockerfile and the `ops_runner` Python package (modes: `schema`, `sql-users`, `sql-ping`, `seed`, `reset`, `sync-user-directory`, `blob-put`, `net-check`). The image installs `payload/generator/requirements.lock` (hash-locked; the seed modes import `tfdemo_dataset`); the staged generator is exactly what `data/generator/image-context.json` includes, the seed payload comes without tests or caches, and the tag is the content hash of the staged tree |
+
+`Invoke-OpsRunner -Mode schema,sql-users,sql-ping -Arguments @{ env = 'dev'; identities = @{ 'id-workflow-dev' = '<clientId>' } }` is the only way to reach SQL or Blob. Arguments are
+non-secret JSON (at most 16 KB; secrets are refused). Contract: `Demo/docs/architecture/interfaces.md` section 20.
+
+The result line of a run is read first from the **live console stream** of the running execution (DEV-085: `getAuthToken`, the job's `eventStreamEndpoint`, the replica, `.../containers/<c>/logstream`; polled every `-LivePollSeconds` (4 s) while the execution runs and once more at the end; `OPS_RUNNER_LIVE_LOGS=false` switches it off; the run object carries `LogSource` and `LiveLogNote`). When the stream gives no result line the result is read from Log Analytics, which ingests the Container Apps console lines minutes after the job ends (4 to 8 minutes; 7 min 41 s measured in an earlier walking-skeleton run). `Invoke-OpsRunner` therefore waits up to **1200 s** for it (`-LogWaitSeconds`, or `OPS_RUNNER_LOG_WAIT_SECONDS` when the parameter is not passed; DEV-070). A read that worked and found no line yet keeps waiting; only a refused or failed read counts toward the limit of three (DEV-073, DEV-083). A Succeeded execution whose lines were not ingested within the wait is `blocked` (outcome unknown) in the skeleton checks, never `fail`.
+
+`postdeploy.ps1` returns early when `DEMO_DEFER_POSTDEPLOY=true` (DEV-088): azd runs this project-level hook after every `azd deploy <service>`, and a caller that deploys several services one after the other (the walking-skeleton harness) defers it for all but the last, so the health wait and the agent deployment run once. Unset, the hook always runs.
+
+## APIM readiness is never guessed (DEV-069)
+
+`preprovision` computes `APIM_KILLSWITCH_READY` with `Test-ApimKillSwitchReady`. `false` needs a definitive HTTP 404 (service or named value absent). A transient error (5xx, `ManagementApiRequestFailed` while a Developer-tier service is in scheduled maintenance, 409 `ServiceLocked`, 429, a network error) is retried with back-off (6 reads, 5 s doubling to 60 s) and, if it persists, the hook stops with a clear message: writing `false` over a healthy, armed estate would deploy the fail-closed bootstrap MCP policies (every tool call 503).
+
+## Transient network errors (DEV-042)
+
+The operator machine sees intermittent `SSL: UNEXPECTED_EOF_WHILE_READING` and connection resets towards `*.services.ai.azure.com` and Entra. Retried, bounded, never with TLS verification relaxed: `Invoke-BearerRest` (4 retries, 2/4/8/16 s; a POST that may already have been processed is retried only for errors before the request was sent), `Invoke-Az` (the same, on the `az` stderr), the Python `requests` calls of `deploy_agents.py` (and so of `skeleton_foundry.py`: 5 attempts, plus 429/502/503/504 honouring `retry-after`) and its `az account get-access-token`. A failure after the retries is still a failure. If the errors persist, check the machine's TLS inspection or proxy, or run from another network.
+
+## Known open item: intermittent APIM 401 "Audience is not valid" on the MCP route (DEV-039)
+
+Not caused by these scripts. The Entra apps are created with `requestedAccessTokenVersion = 2` (`entra/lib/EntraApps.ps1`), the APIM named value `tf-tools-audience` is the tools app **client ID** (v2 `aud`), and the Foundry connection asks the project managed identity for the **App ID URI** `api://tf-agent-tools-demo`. The token is minted by Foundry/Entra at call time: 2 of 5 Function attempts and two more runs received a token whose `aud` the policy refused, later calls of the same agent passed, i.e. Entra returned the token in the v1 form (`aud` = App ID URI) on those calls. The scripts cannot choose the token form. The fix belongs to the APIM `validate-azure-ad-token` of the MCP APIs (`infra/modules/apim`, iac-author): accept BOTH audiences (`<audience>` elements for the client ID and for `api://tf-agent-tools-demo`) and log the refused token's `aud` claim only. Recorded as a hand-off in the change record.
+
+## Managed Python and locks (DEV-019, DEV-021)
+
+The hooks run their Python scripts (`build.py`, `vendor_common.py`, `build_package.py`, `deploy_agents.py`) with `Initialize-HookPython` (`lib/HookCommon.ps1`): a gitignored venv `Demo/.build/agents-venv` created from the system Python and filled by `pip install --require-hashes` from `Demo/scripts/agents/requirements.lock` (PyYAML, requests; sha256 only). The skeleton preflight creates it (row `python:hook-packages`), so nothing is installed by hand. Hash-locked requirements are generated by `Demo/src/common/tools/locks.py` (`regenerate`, `verify-public`, `install-check`, `check`); md5 hashes from a package proxy break pip and Oryx, so `predeploy` and the common test suite reject anything but sha256 and the public PyPI index.
+
+## Tests (no Azure, no network)
+
+```text
+pwsh -NoProfile -File Demo/scripts/hooks/tests/Test-Hooks.ps1                 (also runs Test-HooksFreshEstate.ps1 and Test-ServiceImagePin.ps1)
+pwsh -NoProfile -File Demo/scripts/entra/tests/Test-EntraScripts.ps1
+python -B -m unittest discover -s Demo/scripts/hooks/ops-runner/tests          (stdlib only)
+python -B -m unittest discover -s Demo/scripts/hooks/tests -p "test_*.py"       (stdlib only: grants template and the token view)
+python -B -m unittest discover -s Demo/scripts/agents/tests                     (stdlib only; the deployer itself runs in the managed venv)
+```
+
+The hooks were NOT exercised against Azure (no deployment in this unit): the deployer runs them (skeleton) and the final deployment behind the Impactful-Action Gate.

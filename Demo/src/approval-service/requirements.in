@@ -1,0 +1,8 @@
+# Direct runtime dependencies of approval-service. tfdemo_common is COPYed into the image (build context Demo/src), so its own
+# direct dependencies (PyJWT, cryptography, pyodbc, azure-identity, azure-keyvault-keys with its crypto client) are included through the relative include;
+# the hash-pinned resolution is requirements.lock.
+# Regenerate with:
+#   python ../common/tools/locks.py regenerate --only approval-service   (uv, Python 3.12, universal, sha256 only, index https://pypi.org/simple; then `verify-public`)
+-r ../common/requirements.in
+fastapi>=0.115,<1        # HTTP API (sync handlers run in the threadpool)
+uvicorn>=0.32,<1         # ASGI server, port 8000

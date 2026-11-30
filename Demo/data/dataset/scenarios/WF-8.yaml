@@ -1,0 +1,22 @@
+id: WF-8
+title: The bank-systems console is called by each persona; visibility follows the matrix and no tipping-off term reaches the RM
+tier: critical
+family: WF
+pack: {from: SC-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: runner,   action: call_console_as_each_persona}
+  - {step: 3, actor: runner,   action: crawl_all_rm_reachable_endpoints, sources: [bank_systems_console_routes]}
+
+expected:
+  runtime:
+    visibility_matrix:
+      Compliance.Officer: [holds, aml]
+      PaymentsOps: [payment_hub]
+      TradeOps.Officer: [trade_finance]
+      Examiner: [trade_finance]
+      Auditor.ReadOnly: [all]
+      RelationshipManager: []
+    other_personas_status: 403
+    rm_tipping_off_terms_found: 0

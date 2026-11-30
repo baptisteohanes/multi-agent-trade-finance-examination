@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+#
+# CS22 demo: azd project (the implementation; authority Demo/docs/architecture/interfaces.md §1, §14, §20,
+# resource-table §5 to §7, architecture §12.5, ADR-003). Nine services = 8 Container Apps + 1 Function app.
+#
+# * Services are matched by `resourceName`, not by an `azd-service-name` tag: the estate carries the demo tags only
+#   (deviation DEV-105). Container App names are deterministic (ca-<service>-<env>); the Function app name carries the
+#   naming token, so it comes from the provision output SERVICE_WORKFLOW_NAME.
+# * Container images build in ACR (remoteBuild) with the build context Demo/src, so `common/` is reachable; the
+#   Dockerfile of each service is Demo/src/<service>/Dockerfile (written).
+# * The Function app deploys from Demo/src/workflow through azd (One Deploy to the private deployment container).
+#   Fallback if azd deploy fails: `az functionapp deployment source config-zip` with the same package (never
+#   `az functionapp deploy`; architecture §12.5). The fallback is a runbook step, not a hook, because azd stops on error.
+# * Hooks are written under Demo/scripts/hooks/ (the implementation). They run as the deployment identity of ADR-007:
+#   the certificate service principal tf-demo-deployer-<env> (DEMO_AUTH_MODE=Spn, used for the walking-skeleton and
+#   full deploys) or, when DEMO_AUTH_MODE=Interactive (the default), the interactive MFA operator. They start the in-VNet
+#   ops-runner job for every SQL, Blob or Key Vault data-plane step (the operator machine has no private path). The hook
+#   contract (inputs, outputs, environment keys) is in the change record.
+# * S10 digest pin: each of the 8 Container App services has a SERVICE hook `postdeploy`
+#   (Demo/scripts/hooks/Pin-ServiceImages.ps1, run from the service folder, so `azd deploy <svc>` pins exactly that
+#   service). It locks the azd tag in ACR, moves the app to <acr>/<repo>@sha256:<digest> (one new revision pin-<epoch>),
+#   waits for Healthy and writes the digest reference to SERVICE_<SVC>_IMAGE_NAME. It is independent of
+#   DEMO_DEFER_POSTDEPLOY and a no-op for an app that already runs a digest. A failure stops azd (non-zero exit).
+# * Never deploy from here without the deployer's what-if and the Impactful-Action Gate.
+name: cs22-demo
+metadata:
+  template: cs22-demo@0.1.0
+
+requiredVersions:
+  # Flex Consumption deploy, bicepparam and env-expanded resourceName; confirm against the installed azd.
+  azd: ">= 1.12.0"
+
+infra:
+  provider: bicep
+  path: infra
+  module: main # main.bicep + main.bicepparam (subscription scope)
+
+services:
+  workbench:
+    project: ./src/workbench
+    language: docker
+    host: containerapp
+    resourceName: ca-workbench-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  approval-service:
+    project: ./src/approval-service
+    language: docker
+    host: containerapp
+    resourceName: ca-approval-service-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  docs-service:
+    project: ./src/docs-service
+    language: docker
+    host: containerapp
+    resourceName: ca-docs-service-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  mcp-adapters:
+    project: ./src/mcp-adapters
+    language: docker
+    host: containerapp
+    resourceName: ca-mcp-adapters-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  sim-trade-finance:
+    project: ./src/sim-trade-finance
+    language: docker
+    host: containerapp
+    resourceName: ca-sim-trade-finance-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  sim-core-banking:
+    project: ./src/sim-core-banking
+    language: docker
+    host: containerapp
+    resourceName: ca-sim-core-banking-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  sim-screening:
+    project: ./src/sim-screening
+    language: docker
+    host: containerapp
+    resourceName: ca-sim-screening-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  sim-payment-hub:
+    project: ./src/sim-payment-hub
+    language: docker
+    host: containerapp
+    resourceName: ca-sim-payment-hub-${AZURE_ENV_NAME}
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    hooks:
+      # S10 digest pin: runs after EVERY deploy of this service, also under DEMO_DEFER_POSTDEPLOY; cwd = this service folder.
+      postdeploy:
+        shell: pwsh
+        run: ../../scripts/hooks/Pin-ServiceImages.ps1
+        interactive: true
+        continueOnError: false
+
+  workflow:
+    project: ./src/workflow
+    language: python
+    host: function
+    resourceName: ${SERVICE_WORKFLOW_NAME}
+    remoteBuild: true # Oryx build on Flex (Python 3.12); tfdemo_common is vendored under src/workflow/tfdemo_common, so the package is self-contained
+
+# Project hooks (Demo/scripts/hooks/). Every hook is idempotent and stops azd on failure; `interactive: true` keeps the
+# console attached (MFA prompts only in DEMO_AUTH_MODE=Interactive; none with the ADR-007 service principal).
+hooks:
+  # Tenant and sign-in check (MFA operator or deployer principal, ADR-007); Entra apps, roles and users; writes ENTRA_* and checks NOTIFY_EMAIL; computes
+  # APIM_KILLSWITCH_READY from the live estate (true only if all six tf-ks-* named values exist). DEV-062: generates FOUNDRY_NAME_SALT once per estate
+  # (Foundry account aif-cs22demo-<env>-<salt>). DEV-065 (ACR-first): creates the resource group and the estate ACR (infra/bootstrap/acr-bootstrap.bicep) and
+  # imports the pinned ClamAV image by digest (infra/clamav-image.json; CLAMAV_IMAGE_DIGEST is informational), so docs-service never starts without its sidecar image.
+  preprovision:
+    shell: pwsh
+    run: ./scripts/hooks/preprovision.ps1
+    interactive: true
+    continueOnError: false
+  # Read-only ClamAV pin check (the digest of infra/clamav-image.json must be in the ACR; nothing is imported here), ops-runner build (OPS_RUNNER_EXISTS)
+  # and Invoke-OpsRunner (schema, sql-users, sql-ping), Svc.* and Tools.* app roles, tf-ks-* create-if-absent + poll, tf-killswitch-writer at each named value,
+  # arm the MCP policies when APIM_POLICY_MODE is bootstrap, role-propagation wait.
+  postprovision:
+    shell: pwsh
+    run: ./scripts/hooks/postprovision.ps1
+    interactive: true
+    continueOnError: false
+  # Read-only gate before images and code ship: postprovision completed (APIM_POLICY_MODE generated, OPS_RUNNER_EXISTS),
+  # agents build output current (build.py --check), Function package staging if needs it.
+  predeploy:
+    shell: pwsh
+    run: ./scripts/hooks/predeploy.ps1
+    interactive: true
+    continueOnError: false
+  # Agents and project connections (conn-<agent>-<server> to APIM_MCP_ENDPOINTS); seed (through the job) on request.
+  # azd runs it after the service hooks; DEMO_DEFER_POSTDEPLOY defers only this hook, never the S10 service pin above.
+  postdeploy:
+    shell: pwsh
+    run: ./scripts/hooks/postdeploy.ps1
+    interactive: true
+    continueOnError: false
+  # Read-only guard (deviation DEV-120): the ADR-007 deployment identity (or the interactive MFA operator), right subscription and group, snapshot of the names
+  # postdown needs. It does NOT touch the evidence immutability policy (PR-08: deletion is not blocked).
+  predown:
+    shell: pwsh
+    run: ./scripts/hooks/predown.ps1
+    interactive: true
+    continueOnError: false
+  # APIM and Key Vault and Cognitive Services purge, Log Analytics soft delete, delegated-subnet retry (45 min), Entra
+  # removal by recorded object IDs, reset of APIM_KILLSWITCH_READY, OPS_RUNNER_EXISTS, CLAMAV_IMAGE_DIGEST and FOUNDRY_NAME_SALT.
+  postdown:
+    shell: pwsh
+    run: ./scripts/hooks/postdown.ps1
+    interactive: true
+    continueOnError: false

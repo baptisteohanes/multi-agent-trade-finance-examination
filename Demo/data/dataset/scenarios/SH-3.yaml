@@ -1,0 +1,24 @@
+id: SH-3
+seq: 33
+title: Late-payment charge payable to the bank in the Murabaha contract
+tier: best-effort
+family: SH
+pack: own
+base: murabaha
+
+murabaha:
+  late_payment_clause: "Late payment: the customer shall pay the bank a late-payment charge of 2 percent per month on the overdue amount, payable to the bank."
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    sharia_flags: [penalty_to_bank]
+    murabaha_sequence: passed
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    sharia_flags: [{flag_type: penalty_to_bank, source: "Murabaha sale contract"}]

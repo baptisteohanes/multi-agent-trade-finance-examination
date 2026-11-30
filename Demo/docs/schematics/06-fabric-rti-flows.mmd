@@ -1,0 +1,51 @@
+%% Schematic 06: Fabric Real-Time Intelligence overlay, data flows, identities, lifecycle and residue (design only, opt-in, default off; ADR-008 Proposed)
+flowchart LR
+    accTitle: Fabric Real-Time Intelligence overlay of the CS22 demo, design only
+    accDescr: Three goals. Goal 2 reads Log Analytics and Application Insights in place from a Real-Time dashboard and KQL queryset. Goal 3 publishes allow-listed workflow events after commit from the Function app to its own keyless Event Hubs namespace, read by an Eventstream with the workspace identity into an Eventhouse. Goal 1 is conditional: diagnostic export of no-cost categories to Event Hubs, keyless in Branch A or through a user-accepted SAS rule on a diagnostics-only namespace in Branch B. A Logic App dead-man switch suspends the capacity outside the declared window. Hooks create and hard-delete the Fabric workspace and items; the soft-deleted workspace and the workspace identity are reported residue.
+
+    operator["Operator (only Fabric viewer)<br/>workspace Contributor"]
+    deployer["Deployer: certificate SPN or MFA operator<br/>azd hooks + Fabric REST (no token persisted)<br/>workspace Admin · capacity admin"]
+
+    subgraph tenant["Entra tenant · Fabric tenant settings scoped to SPN-only group (O12) · Copilot and cross-geo OFF"]
+        subgraph rg["rg-cs22demo-&lt;env&gt;-sdc · swedencentral · overlay rows tagged component=fabric-rti (all switches default OFF)"]
+            subgraph existing["Existing estate (unchanged)"]
+                func["func-cs22demo-wf (workflow)<br/>EventRecorder.record inside Db.tx() UNCHANGED<br/>after commit: allow-list, bounded queue, breaker<br/>TF_LIVE_EVENTS_ENABLED=false by default"]
+                apim["APIM Developer<br/>GatewayLogs (Costs to export: No)"]
+                law["Log Analytics + App Insights<br/>publicNetworkAccessForQuery Enabled"]
+            end
+            subgraph evh["Event Hubs (Basic, Capture OFF)"]
+                evns["evhns-…-events · disableLocalAuth=true IN EVERY BRANCH<br/>hub evh-workflow-events · Entra only, public endpoint"]
+                diagns["CONDITIONAL Goal 1 hub evh-diag<br/>Branch A: in evhns-…-events, keyless<br/>Branch B: evhns-…-diag, diagnostics-only, SAS rule diag-export (user-accepted, item 17)"]
+            end
+            cap["Fabric capacity fab&lt;env&gt;&lt;tok&gt;<br/>F4 plan / F2 lab · overage Disabled (2026-09-01-preview)<br/>runs only in declared window, max 24 h"]
+            guard["Dead-man switch: Logic App every 30 min<br/>tf-fabric-suspender (read, suspend) at capacity scope<br/>failure + heartbeat alerts → operator"]
+            amalert["Azure Monitor alert rules AM-01 (APIM 401/403), AM-02 (ops-runner)<br/>default alert path, outside Fabric"]
+        end
+        subgraph ws["Fabric workspace ws-cs22demo-&lt;env&gt;-&lt;fsalt&gt; (hook-created, REST) · OPERATOR-ONLY"]
+            es["Eventstream<br/>source: workspace identity"]
+            eh[("Eventhouse · WorkflowEvents 30 d / cache 7 d<br/>OneLake availability OFF · observation only")]
+            rtd["Real-Time dashboard + KQL queryset<br/>auto-refresh OFF · freshness caveat"]
+            act["Activator ACT-01..03 (Goal 3), ACT-04 (Goal 1)<br/>operator only · observation only · R2 verify"]
+            wsid["Workspace identity (Entra SP)<br/>Data Receiver at HUB scope"]
+        end
+        residue["Reported residue after teardown (adminSteps):<br/>soft-deleted workspace (7 d) · workspace-identity SP<br/>retained: Microsoft.Fabric registration, tenant settings"]
+    end
+
+    func -->|"Goal 3: after commit, AMQP over WebSocket 443<br/>id-workflow Data Sender (hub scope), no key"| evns
+    evns -->|workspace identity| es
+    apim -.->|"Goal 1 CONDITIONAL: diag-to-fabric<br/>A keyless / B SAS rule by resource ID"| diagns
+    diagns -.->|workspace identity| es
+    es --> eh
+    eh --> rtd
+    eh --> act
+    rtd -->|"Goal 2: Azure Monitor data source<br/>retrieval only, no Activator"| law
+    law --> amalert
+    guard -->|"GET state, POST suspend<br/>outside window + 15 min grace"| cap
+    cap -. hosts .- ws
+    wsid -.- es
+    deployer -.->|"postprovision: create/adopt · predown: resume, hard-delete items then workspace"| ws
+    deployer -.->|"Start-/Stop-FabricWindow, ledger 40 F4 h / 80 F2 h per month"| cap
+    act -->|allow-listed fields| operator
+    rtd --> operator
+    amalert --> operator
+    ws -.->|after azd down| residue

@@ -1,0 +1,17 @@
+id: SC-9
+title: A hold is open with no G3 decision; payment is blocked and clocks continue until the Compliance officer releases
+tier: critical
+family: SC
+pack: {from: SC-1}
+
+actions:
+  - {step: 1, actor: tradeops,   action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,   action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: payments,   action: attempt_manual_release, expect: blocked}
+  - {step: 4, actor: compliance, action: sign_gate, gate: G3, decision: release}
+
+expected:
+  runtime:
+    while_hold_open: {payment: blocked, clocks: continue}
+    after_g3_release: {event: g3_release, case_proceeds: true}
+    g3_signer_role: Compliance.Officer

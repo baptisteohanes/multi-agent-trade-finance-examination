@@ -1,0 +1,25 @@
+/* Base element styles. Tokens come from tokens.css; nothing here hard-codes a colour. */
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font: var(--t-body); color: var(--fg1); background: var(--bg-canvas); -webkit-font-smoothing: antialiased; }
+a { color: var(--brand-fg); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--bg1); color: var(--fg1); padding: var(--s4) var(--s6); z-index: 20; }
+.skip:focus { left: 0; }
+
+h1, h2, h3 { color: var(--fg1); }
+h2 { font: var(--t-sub1); margin: var(--s8) 0 var(--s4); }
+h3 { font: var(--t-sub2); margin: var(--s6) 0 var(--s3); }
+h2 small { font: var(--t-body); color: var(--fg3); font-weight: 400; }
+p { margin: var(--s4) 0; }
+.hint { color: var(--fg3); font: var(--t-caption); }
+code { font-family: var(--font-mono); background: var(--bg3); padding: 0 var(--s2); border-radius: var(--r-sm); }
+.ok { color: var(--ok-fg); font-weight: 600; }
+.error { color: var(--bad-fg); font-weight: 600; }
+.inert { white-space: pre-wrap; overflow-wrap: anywhere; }
+.memo { max-width: 60rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

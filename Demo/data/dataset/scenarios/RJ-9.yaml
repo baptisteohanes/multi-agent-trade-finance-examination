@@ -1,0 +1,66 @@
+id: RJ-9
+seq: 19
+title: Late presentation, wrong discharge port and an invoice above the credit amount, together in one refusal
+tier: critical
+family: RJ
+pack: own
+base: std
+
+credit:
+  quantity: 4000
+  unit_price: "11.50"
+  latest_shipment_offset_days: -20
+
+shipment:
+  on_board_offset_days: -29             # RJ-1: late presentation
+  snap_on_board: false
+
+documents:
+  patch:
+    bill_of_lading:
+      overrides:
+        port_of_discharge: Jeddah       # RJ-2
+    commercial_invoice:
+      overrides:
+        quantity: 4200 m2               # RJ-3
+        total_amount: USD 48,300.00
+    insurance_document:
+      overrides:
+        insured_amount: USD 53,130.00   # 110 percent of the invoice total, so no extra insurance discrepancy arises
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01, F-02, F-03]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+  - {step: 5, actor: tradeops, action: record_refusal_issuance}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-AMOUNT-TOLERANCE, PC-PRESENTATION-PERIOD]
+    documentary_findings:
+      - id: F-01
+        category: dates_and_periods
+        clauses: ["UCP 600 Art. 14(c)"]
+        pre_check: PC-PRESENTATION-PERIOD
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: on_board_date, date: {offset_days: -29}}
+      - id: F-02
+        category: transport_terms
+        clauses: ["UCP 600 Art. 20(a)(iii)"]
+        documents: [bill_of_lading]
+        evidence:
+          - {document: bill_of_lading, field: port_of_discharge, equals: Jeddah}
+      - id: F-03
+        category: amounts_and_tolerances
+        clauses: ["UCP 600 Art. 18(b)", "UCP 600 Art. 30"]
+        pre_check: PC-AMOUNT-TOLERANCE
+        documents: [commercial_invoice]
+        evidence:
+          - {document: commercial_invoice, field: total_amount, equals: "USD 48,300.00"}
+    limit: {amount: "48300.00", currency: USD, amount_usd: "48300.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    refusal_package: {discrepancies: 3, each_listed_once: true, notice_aud: notice}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

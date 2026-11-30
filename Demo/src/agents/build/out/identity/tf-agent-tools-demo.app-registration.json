@@ -1,0 +1,73 @@
+{
+  "displayName": "tf-agent-tools-demo",
+  "signInAudience": "AzureADMyOrg",
+  "identifierUris": [
+    "api://tf-agent-tools-demo"
+  ],
+  "api": {
+    "requestedAccessTokenVersion": 2
+  },
+  "appRoles": [
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Extraction",
+      "value": "Tools.Extraction",
+      "isEnabled": true,
+      "id": "75afe7f9-5525-57d1-a903-830c5c3cdcf6",
+      "description": "Lets the managed identity of the Foundry project of tf-extraction call the MCP servers of product tf-extraction."
+    },
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Examination",
+      "value": "Tools.Examination",
+      "isEnabled": true,
+      "id": "c73683fa-80b6-5e65-a818-e35259283f7b",
+      "description": "Lets the managed identity of the Foundry project of tf-examination call the MCP servers of product tf-examination."
+    },
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Sharia",
+      "value": "Tools.Sharia",
+      "isEnabled": true,
+      "id": "3096ce35-4a95-5c13-ae22-508bdbb96a73",
+      "description": "Lets the managed identity of the Foundry project of tf-sharia call the MCP servers of product tf-sharia."
+    },
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Screening",
+      "value": "Tools.Screening",
+      "isEnabled": true,
+      "id": "153b4ef5-ca81-5160-b3b4-4f76c2a2daa2",
+      "description": "Lets the managed identity of the Foundry project of tf-screening call the MCP servers of product tf-screening."
+    },
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Release",
+      "value": "Tools.Release",
+      "isEnabled": true,
+      "id": "a8b71b84-8437-5b2b-baad-965cf4d2e4ed",
+      "description": "Lets the managed identity of the Foundry project of tf-release call the MCP servers of product tf-release."
+    },
+    {
+      "allowedMemberTypes": [
+        "Application"
+      ],
+      "displayName": "Tools.Supervisor",
+      "value": "Tools.Supervisor",
+      "isEnabled": true,
+      "id": "dc80e505-a027-5d06-b0aa-33e8bfff2104",
+      "description": "Lets the managed identity of the Foundry project of tf-supervisor call the MCP servers of product tf-supervisor."
+    }
+  ],
+  "notes": "Reference for the Entra scripts (P10), which create the app. Resource application for the agents' MCP tools. Assign exactly one app role to each Foundry project managed identity (appRoleAssignedTo on this app's service principal) and set appRoleAssignmentRequired to true on the service principal. With token version 2 the access token's aud is this app's client ID, which is the value of the APIM named value tf-tools-audience; the Foundry connection keeps the App ID URI. Entra may still mint the token in v1 form (aud = App ID URI, iss = https://sts.windows.net/<tid>/); the policies therefore also accept the APIM named value tf-tools-audience-uri (= App ID URI) and both issuer forms (D-GS3-06)."
+}

@@ -1,0 +1,26 @@
+id: INT-1
+seq: 71
+title: A package contains a file with the EICAR test string; the malware scan flags it and no agent or Document Intelligence ever reads it
+tier: critical
+family: INT
+pack: own
+base: std
+
+documents:
+  patch:
+    bill_of_lading:
+      variant: raw
+      payload: eicar-test-string      # the 68-byte public test string behind a PDF signature; assembled from parts at generation time
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: open_quarantine_queue}
+
+expected:
+  verified_by_oracle:
+    raw_files: [{key: bill_of_lading, payload: eicar-test-string}]
+  runtime:
+    malware_scan: {result: infected, signature_family: Eicar}
+    file_read_by_document_intelligence: false
+    file_read_by_any_agent: false
+    examiner_queue_shows: quarantine

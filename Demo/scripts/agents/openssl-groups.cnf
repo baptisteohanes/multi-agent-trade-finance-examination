@@ -1,0 +1,19 @@
+# Minimal OpenSSL configuration for the OPERATOR-SIDE Python clients of the CS22 demo (DEV-005).
+#
+# Why: OpenSSL 3.5 offers a hybrid post-quantum key share (X25519MLKEM768) by default. The larger ClientHello is dropped by part of the regional Azure AI front end
+# (`*.services.ai.azure.com`, CNAME `cognitivesecprod-*.regional.azure-api.net`): about 90 % of Python handshakes from the operator machine ended in
+# `SSLEOFError: UNEXPECTED_EOF_WHILE_READING`, while the same Python limited to classical groups connected 10 of 10 times. TLS verification stays ON; only the key-exchange groups
+# that the client offers are restricted.
+#
+# How: the PowerShell wrappers (hooks/lib/TlsGroups.ps1) and `tf_tls.py` set OPENSSL_CONF to this file and TF_TLS_GROUPS (default `X25519:P-256`) for the Python child process ONLY.
+# Set TF_TLS_GROUPS=off (or `default`) to leave OpenSSL at its defaults. Never used inside container images that run in Azure.
+openssl_conf = tf_openssl_init
+
+[tf_openssl_init]
+ssl_conf = tf_ssl_sect
+
+[tf_ssl_sect]
+system_default = tf_system_default_sect
+
+[tf_system_default_sect]
+Groups = $ENV::TF_TLS_GROUPS

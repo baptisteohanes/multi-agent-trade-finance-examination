@@ -1,0 +1,13 @@
+# Files that must NOT ship in the Function package (azd and `func` honour this file). tfdemo_common (vendored by build/vendor_common.py) and runtime/schemas DO ship.
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+tests/
+build/
+requirements-dev.in
+requirements-dev.lock
+pytest.ini
+README.md
+local.settings.json
+.build/

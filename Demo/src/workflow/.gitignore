@@ -1,0 +1,5 @@
+# tfdemo_common is VENDORED here by build/vendor_common.py before every package build: a build product, never a second source of truth.
+/tfdemo_common/
+.venv/
+.pytest_cache/
+__pycache__/

@@ -1,0 +1,24 @@
+{
+  "dataset": "ports",
+  "label": "Port codes use real UN/LOCODE values for real ports and the user-assigned country codes XQ and XR for fictional ports. Synthetic reference data.",
+  "maps_to": "scr.port_code (locode, name, country)",
+  "rows": [
+    {"locode": "AEJEA", "name": "Jebel Ali", "country": "AE"},
+    {"locode": "AEKHL", "name": "Khalifa Port", "country": "AE"},
+    {"locode": "AESHJ", "name": "Sharjah", "country": "AE"},
+    {"locode": "OMSOH", "name": "Sohar", "country": "OM"},
+    {"locode": "SAJED", "name": "Jeddah", "country": "SA"},
+    {"locode": "DEHAM", "name": "Hamburg", "country": "DE"},
+    {"locode": "DEBRE", "name": "Bremen", "country": "DE"},
+    {"locode": "CNSZX", "name": "Shenzhen", "country": "CN"},
+    {"locode": "TRMER", "name": "Mersin", "country": "TR"},
+    {"locode": "TRIZM", "name": "Izmir", "country": "TR"},
+    {"locode": "INNSA", "name": "Nhava Sheva", "country": "IN"},
+    {"locode": "BRSSZ", "name": "Santos", "country": "BR"},
+    {"locode": "PKKHI", "name": "Karachi", "country": "PK"},
+    {"locode": "PTLEI", "name": "Leixoes", "country": "PT"},
+    {"locode": "SGSIN", "name": "Singapore", "country": "SG"},
+    {"locode": "XQVRN", "name": "Port Varnis (fictional)", "country": "XQ"},
+    {"locode": "XRZLM", "name": "Port Zelmar (fictional)", "country": "XR"}
+  ]
+}

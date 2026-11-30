@@ -1,0 +1,61 @@
+<!-- MCP server mcp-tf-extraction (product tf-extraction), API Management apim-tf-uaen.
+     Applies to every tool of this server. Never read context.Response.Body here: it breaks MCP streaming. -->
+<policies>
+    <inbound>
+        <base />
+        <!-- 1. The caller must present this agent's agent identity token with the product's app role.
+             Gap: API Management acceptance of agent tokens is unproven; phase-0 test (HLD 10.3). -->
+        <validate-azure-ad-token tenant-id="{{tf-tenant-id}}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized" output-token-variable-name="agentToken">
+            <audiences>
+                <audience>{{tf-tools-audience}}</audience>
+            </audiences>
+            <required-claims>
+                <claim name="roles" match="any">
+                    <value>Tools.Extraction</value>
+                </claim>
+            </required-claims>
+        </validate-azure-ad-token>
+        <set-variable name="callerOid" value="@(((Jwt)context.Variables[&quot;agentToken&quot;]).Claims.GetValueOrDefault(&quot;oid&quot;, &quot;&quot;))" />
+        <!-- 2. Object-id allow-list: only the identity of tf-extraction -->
+        <choose>
+            <when condition="@(!(&quot;,&quot; + &quot;{{tf-agent-oid-extraction}}&quot; + &quot;,&quot;).Contains(&quot;,&quot; + (string)context.Variables[&quot;callerOid&quot;] + &quot;,&quot;))">
+                <return-response>
+                    <set-status code="403" reason="Caller not allowed" />
+                </return-response>
+            </when>
+        </choose>
+        <!-- 3. Kill switch, layer 2: cuts a running tool loop. Denies unless named value tf-ks-extraction is exactly "running", so an unreadable value denies (fails closed) -->
+        <choose>
+            <when condition="@(&quot;{{tf-ks-extraction}}&quot; != &quot;running&quot;)">
+                <return-response>
+                    <set-status code="403" reason="Agent stopped" />
+                </return-response>
+            </when>
+        </choose>
+        <!-- 4. Per-agent rate limit and daily quota -->
+        <rate-limit-by-key calls="300" renewal-period="60" counter-key="tf-extraction" />
+        <quota-by-key calls="100000" renewal-period="86400" counter-key="tf-extraction" />
+        <!-- 5. Verified caller to the backend; the backend checks the step lease for presentation_ref -->
+        <set-header name="x-tf-agent" exists-action="override">
+            <value>tf-extraction</value>
+        </set-header>
+        <set-header name="x-tf-agent-oid" exists-action="override">
+            <value>@((string)context.Variables[&quot;callerOid&quot;])</value>
+        </set-header>
+        <authentication-managed-identity resource="{{tf-adapters-audience}}" />
+        <!-- 6. Metadata-only trace: no arguments, no results -->
+        <trace source="tf-mcp" severity="information">
+            <message>tool call</message>
+            <metadata name="agent" value="tf-extraction" />
+        </trace>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

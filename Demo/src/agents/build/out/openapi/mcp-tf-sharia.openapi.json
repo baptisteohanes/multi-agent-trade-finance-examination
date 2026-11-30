@@ -1,0 +1,661 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-sharia tools",
+    "version": "1.0.0",
+    "description": "REST API imported into the demo's API Management service and exposed as the MCP server mcp-tf-sharia (product tf-sharia). Operation ids are the MCP tool names. Backend: the mcp-adapters Container App, route prefix /mcp-tf-sharia."
+  },
+  "servers": [
+    {
+      "url": "https://mcp-adapters.invalid/mcp-tf-sharia"
+    }
+  ],
+  "paths": {
+    "/get_transaction_events": {
+      "post": {
+        "operationId": "get_transaction_events",
+        "summary": "get_transaction_events",
+        "description": "Get the dated events of this presentation's Murabaha (PROMISE, PURCHASE, AGENCY_APPOINTMENT, POSSESSION, SALE, DELIVERY, OTHER) with who recorded each. The evidence of an event is its supporting document registered for this presentation, found by the reference printed on it: document_id (copy it exactly) and page, with the printed reference as untrusted_description. The evidence list is empty when no supporting document was registered for that event. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "murabaha_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "date": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "recorded_by_role": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "evidence": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "document_id": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "page": {
+                                  "type": "integer",
+                                  "description": ""
+                                },
+                                "untrusted_description": {
+                                  "type": "string",
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "document_id",
+                                "page",
+                                "untrusted_description"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "event_id",
+                          "type",
+                          "date",
+                          "recorded_by_role",
+                          "evidence"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "murabaha_ref",
+                    "events"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/get_contract_terms": {
+      "post": {
+        "operationId": "get_contract_terms",
+        "summary": "get_contract_terms",
+        "description": "Get the terms of the promise to purchase, the purchase contract, any agency agreement, the Murabaha sale contract (cost, profit, sale price, currency, payment and late-payment terms) and the credit's Sharia qualifying clause. Each contract entry carries document_id, the supporting document registered for it (empty when none was registered). Contract wording is returned in untrusted_* fields. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "contracts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "contract_type": {
+                            "type": "string",
+                            "enum": [
+                              "promise",
+                              "purchase",
+                              "agency",
+                              "murabaha_sale",
+                              "credit"
+                            ],
+                            "description": "One of: promise, purchase, agency, murabaha_sale, credit."
+                          },
+                          "date": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "document_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "untrusted_terms": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "clause": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "untrusted_text": {
+                                  "type": "string",
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "clause",
+                                "untrusted_text"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "contract_type",
+                          "date",
+                          "document_id",
+                          "untrusted_terms"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    },
+                    "sale_figures": {
+                      "type": "object",
+                      "properties": {
+                        "cost": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "profit": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "sale_price": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "currency": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      },
+                      "required": [
+                        "cost",
+                        "profit",
+                        "sale_price",
+                        "currency"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qualifying_clause_present": {
+                      "type": "boolean",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "contracts",
+                    "sale_figures",
+                    "qualifying_clause_present"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/check_murabaha_sequence": {
+      "post": {
+        "operationId": "check_murabaha_sequence",
+        "summary": "check_murabaha_sequence",
+        "description": "Run the deterministic Murabaha sequence check: order PROMISE, PURCHASE, POSSESSION, SALE and the presence of evidence for each. Returns passed, failed or incomplete, the rule-set version and the result of every rule. Authoritative; read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "passed",
+                        "failed",
+                        "incomplete"
+                      ],
+                      "description": "One of: passed, failed, incomplete."
+                    },
+                    "rule_set_version": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "checks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rule_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "result": {
+                            "type": "string",
+                            "enum": [
+                              "passed",
+                              "failed",
+                              "incomplete"
+                            ],
+                            "description": "One of: passed, failed, incomplete."
+                          },
+                          "events": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": ""
+                            },
+                            "description": ""
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "rule_id",
+                          "description",
+                          "result",
+                          "events",
+                          "detail"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "rule_set_version",
+                    "checks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/search_sharia_corpus": {
+      "post": {
+        "operationId": "search_sharia_corpus",
+        "summary": "search_sharia_corpus",
+        "description": "Search the Sharia corpus snapshot pinned for this step: AAOIFI_SS8, AAOIFI_SS14, AAOIFI_OTHER, HSA, BANK_FATWA and BANK_POLICY. Returns up to eight passages with passage_id, source, clause, title and licensed text. Cite only passage ids returned here. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300,
+                    "pattern": "\\S",
+                    "description": "Specific query. 1 to 300 characters."
+                  },
+                  "sources": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "pattern": "^[A-Za-z0-9_, ]*$",
+                    "description": "Comma-separated subset of AAOIFI_SS8,AAOIFI_SS14,AAOIFI_OTHER,HSA,BANK_FATWA,BANK_POLICY; empty for all. Any other source is refused. At most 100 characters."
+                  },
+                  "top": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8,
+                    "description": "Number of passages wanted. 1 to 8."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "query",
+                  "sources",
+                  "top"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "snapshot_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "passages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "passage_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "source": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "clause": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "version": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "licence_ref": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "passage_id",
+                          "source",
+                          "clause",
+                          "title",
+                          "text",
+                          "version",
+                          "licence_ref"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "snapshot_id",
+                    "passages"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/get_goods_classification": {
+      "post": {
+        "operationId": "get_goods_classification",
+        "summary": "get_goods_classification",
+        "description": "Get the shared goods-classification result for this presentation: classes per goods item, including Sharia-prohibited goods, and items sent to a person. Returns status pending if classification has not finished. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123, copied exactly. Letters, digits, dots, dashes and underscores only. Only the presentation of the current step is accepted. 1 to 32 characters."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "complete",
+                        "pending"
+                      ],
+                      "description": "One of: complete, pending."
+                    },
+                    "classification_version": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "goods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goods_ref": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "untrusted_description_excerpt": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "classes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": ""
+                            },
+                            "description": ""
+                          },
+                          "sharia_prohibited": {
+                            "type": "boolean",
+                            "description": ""
+                          },
+                          "needs_human": {
+                            "type": "boolean",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "goods_ref",
+                          "untrusted_description_excerpt",
+                          "classes",
+                          "sharia_prohibited",
+                          "needs_human"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "classification_version",
+                    "goods"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

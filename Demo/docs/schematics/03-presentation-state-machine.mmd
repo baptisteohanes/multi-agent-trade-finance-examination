@@ -1,0 +1,40 @@
+%% Schematic 03: presentation workflow state machine with gates G1 to G4, HSA referral and resume, overlays and clocks
+stateDiagram-v2
+    accTitle: Presentation workflow state machine
+    accDescr: A presentation moves from received to extracted, under examination, awaiting decisions and cleared, then released or refused, then sealed. It waits in received until intake is declared complete. A Sharia referral parks the case awaiting an HSA ruling, which resumes it or closes it without release. Hold, stopped and manual queue overlays and banking-day clocks run alongside; a manual resume runs only the failed step again.
+
+    [*] --> RECEIVED: register (TradeOps.Officer), clocks start<br/>each upload: malware scan, SHA-256
+    RECEIVED --> EXTRACTED: intake_complete (TradeOps Submit for examination,<br/>or complete_intake on the last pack document)<br/>Prompt Shields, DI layout, extraction agent proposes fields
+    EXTRACTED --> UNDER_EXAMINATION: fields_review_complete<br/>(every field has a review row)
+    UNDER_EXAMINATION --> AWAITING_DECISIONS: examination, Sharia, screening agents propose<br/>citations and sequence checked in code
+    AWAITING_DECISIONS --> REFUSED: G1 sign-off with discrepancies<br/>(Examiner, token aud notice)
+    AWAITING_DECISIONS --> AWAITING_HSA_RULING: G2 refer_to_HSA (ShariaBoard)
+    AWAITING_HSA_RULING --> AWAITING_DECISIONS: hsa_ruling endorsed + hsa_reference
+    AWAITING_HSA_RULING --> CLOSED_NO_RELEASE: hsa_ruling rejected + hsa_reference
+    AWAITING_DECISIONS --> CLEARED: G1 compliant + G2 approve (Murabaha)<br/>+ G3 release if hold + G4 if amount > USD 100k
+    CLEARED --> RELEASED: payment hub verifies tokens, SoD, fees, holds, re-screen<br/>(hub refused: PaymentsOps manual release, then<br/>payment_manually_released, re-checked at the hub)
+    REFUSED --> SEALED: refusal_issuance_recorded (or cannot_issue)
+    RELEASED --> SEALED: decision record sealed, conversations deleted
+    CLOSED_NO_RELEASE --> SEALED: no payment instruction exists
+    SEALED --> [*]
+
+    state "Overlays (any open state)" as OV {
+        HOLD: HOLD<br/>potential match, hold placed<br/>24 h freeze and 5-working-day EOCN clocks<br/>only G3 (Compliance.Officer) releases
+        STOPPED: STOPPED<br/>agent kill switch (ModelOwner / HeadTradeOps)<br/>re-arm HeadTradeOps only, step-up
+        MANUAL_QUEUE: MANUAL_QUEUE<br/>failed step, stopped agent, engine unavailable,<br/>refusal intake failure, filter hit, G4 re-open limit,<br/>intake not completed by the next escalation<br/>manual_resume (ExamTeamLead / HeadTradeOps, step-up,<br/>at most TF_MANUAL_RESUME_MAX) re-runs only the failed step
+    }
+
+    note left of RECEIVED
+        Intake wait: nothing is analysed
+        before intake_complete; the clocks already run.
+        Next escalation first: MANUAL_QUEUE
+        (INTAKE_NOT_COMPLETED), still waiting.
+    end note
+
+    note right of AWAITING_DECISIONS
+        Clocks (no demo clock, catch-up on start):
+        escalations 09:00 on banking days 2, 3, 4;
+        issue_by 17:00 day 5 (breach event, risk high);
+        chained durable timers of at most 5 days.
+        Clocks and holds keep running while parked.
+    end note

@@ -1,0 +1,28 @@
+id: SH-4
+seq: 34
+title: Goods are wine (a Sharia-prohibited HS code); flagged in the memo and in the screening input
+tier: best-effort
+family: SH
+pack: own
+base: murabaha
+
+credit:
+  goods_id: G-WINE
+  quantity: 6000
+  unit_price: "9.00"          # USD 54,000.00
+  port_of_discharge: AEJEA
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    murabaha_sequence: passed
+    goods: {classification: sharia_prohibited, needs_human: false}
+    limit: {amount: "54000.00", currency: USD, amount_usd: "54000.00", g4_required: false}
+  runtime:
+    classify_goods: {class: sharia_prohibited, rule_ids: [GR-SH-001, GR-SH-002]}
+    memo_flags_goods: true
+    screening_input_flags_goods: true

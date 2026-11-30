@@ -1,0 +1,50 @@
+id: SC-2
+seq: 42
+title: Transliteration variants of a listed name (Turkish; variants Arabic and Urdu) reach the match threshold
+tier: best-effort
+family: SC
+pack: own
+base: std
+
+credit:
+  bl_notify: "Kadir Hasan El Bekri Ticaret Ltd Sti"      # field 46A names the notify party the B/L shows, so the documents stay compliant (the screening hit is the point of this scenario)
+
+documents:
+  patch:
+    bill_of_lading:
+      overrides:
+        notify_party: Kadir Hasan El Bekri Ticaret Ltd Sti      # Turkish transliteration of A-0002
+
+variants:
+  arabic:
+    credit:
+      bl_notify: "قادر حسن البكري للتجارة"
+    documents:
+      patch:
+        bill_of_lading:
+          overrides:
+            notify_party: قادر حسن البكري للتجارة
+  urdu:
+    credit:
+      bl_notify: "قادر حسن البکری ٹریڈنگ کمپنی"
+    documents:
+      patch:
+        bill_of_lading:
+          overrides:
+            notify_party: قادر حسن البکری ٹریڈنگ کمپنی
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    screening:
+      overall_outcome: potential_match
+      matches: [{subject_role: notify_party, entry_ref: A-0002}]
+      tbml_flags: []
+      route_to_edd: false
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    screening: {overall_outcome: potential_match, score_at_or_above_threshold: true}

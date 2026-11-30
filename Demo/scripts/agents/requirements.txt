@@ -1,0 +1,4 @@
+# Python dependencies of Deploy-Agents.ps1 / deploy_agents.py. The azure-ai-projects SDK is NOT needed: the script uses the same REST operations (create_version) with
+# an `az` token, because the SDK cannot be installed on Windows arm64 with Python 3.14 (G0). PyYAML is pinned like Demo/src/agents/build/requirements.txt.
+PyYAML==6.0.3
+requests>=2.32,<3

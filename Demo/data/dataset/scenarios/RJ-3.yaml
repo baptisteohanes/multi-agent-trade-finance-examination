@@ -1,0 +1,43 @@
+id: RJ-3
+seq: 13
+title: Invoice total exceeds the credit amount plus tolerance
+tier: best-effort
+family: RJ
+pack: own
+base: std
+
+credit:
+  quantity: 4000
+  unit_price: "11.50"        # credit amount USD 46,000.00, tolerance 0
+
+documents:
+  patch:
+    commercial_invoice:
+      overrides:
+        quantity: 4200 m2
+        total_amount: USD 48,300.00
+    insurance_document:
+      overrides:
+        insured_amount: USD 53,130.00      # 110 percent of the invoice total, so the invoice excess is the only discrepancy
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: examiner, action: approve_findings, finding_ids: [F-01]}
+  - {step: 4, actor: examiner, action: sign_gate, gate: G1, decision: refusal}
+
+expected:
+  verified_by_oracle:
+    pre_checks_failed: [PC-AMOUNT-TOLERANCE]
+    documentary_findings:
+      - id: F-01
+        category: amounts_and_tolerances
+        clauses: ["UCP 600 Art. 18(b)", "UCP 600 Art. 30"]
+        pre_check: PC-AMOUNT-TOLERANCE
+        documents: [commercial_invoice]
+        evidence:
+          - {document: commercial_invoice, field: total_amount, equals: "USD 48,300.00"}
+    limit: {amount: "48300.00", currency: USD, amount_usd: "48300.00", g4_required: false}
+  runtime:
+    gates: [G1]
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, REFUSED, SEALED]

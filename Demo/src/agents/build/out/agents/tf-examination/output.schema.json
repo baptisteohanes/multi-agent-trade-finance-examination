@@ -1,0 +1,546 @@
+{
+  "type": "json_schema",
+  "name": "ucp_examination_result",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "enum": [
+          "tf-examination-output/1.0"
+        ]
+      },
+      "agent": {
+        "type": "string",
+        "enum": [
+          "tf-examination"
+        ]
+      },
+      "presentation_ref": {
+        "type": "string"
+      },
+      "step_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "needs_human",
+          "blocked",
+          "pending"
+        ]
+      },
+      "corpus_snapshot_id": {
+        "type": "string"
+      },
+      "checklist_version": {
+        "type": "string"
+      },
+      "checklist_coverage": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string",
+              "enum": [
+                "compliant",
+                "discrepant",
+                "not_applicable",
+                "cannot_assess"
+              ]
+            },
+            "finding_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item_id",
+            "result",
+            "finding_ids",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "finding_id": {
+              "type": "string"
+            },
+            "checklist_item_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "document_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "document_missing",
+                "data_conflict_with_credit",
+                "data_conflict_between_documents",
+                "issuer_or_signature",
+                "dates_and_periods",
+                "amounts_and_tolerances",
+                "goods_description",
+                "transport_terms",
+                "insurance_terms",
+                "originals_and_copies",
+                "other"
+              ]
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "material",
+                "possible_minor"
+              ]
+            },
+            "requirement": {
+              "type": "string"
+            },
+            "observed": {
+              "type": "string"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "field_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string",
+                    "description": "Exact text as extracted, original script; empty for an absence."
+                  },
+                  "quote_language": {
+                    "type": "string",
+                    "description": "ISO 639-1 code, for example ar, en, ur, tr."
+                  },
+                  "translation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "English translation when the quote is not English."
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "page",
+                  "field_id",
+                  "quote",
+                  "quote_language",
+                  "translation"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ucp_citation": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "UCP600",
+                    "ISBP821",
+                    "EUCP21",
+                    "BANK_POLICY",
+                    "AAOIFI_SS8",
+                    "AAOIFI_SS14",
+                    "AAOIFI_OTHER",
+                    "HSA",
+                    "BANK_FATWA"
+                  ]
+                },
+                "clause": {
+                  "type": "string",
+                  "description": "Clause exactly as the search returned it."
+                },
+                "passage_id": {
+                  "type": "string",
+                  "description": "Passage id returned by the search tool."
+                }
+              },
+              "required": [
+                "source",
+                "clause",
+                "passage_id"
+              ],
+              "additionalProperties": false
+            },
+            "isbp_citation": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "UCP600",
+                    "ISBP821",
+                    "EUCP21",
+                    "BANK_POLICY",
+                    "AAOIFI_SS8",
+                    "AAOIFI_SS14",
+                    "AAOIFI_OTHER",
+                    "HSA",
+                    "BANK_FATWA"
+                  ]
+                },
+                "clause": {
+                  "type": "string",
+                  "description": "Clause exactly as the search returned it."
+                },
+                "passage_id": {
+                  "type": "string",
+                  "description": "Passage id returned by the search tool."
+                }
+              },
+              "required": [
+                "source",
+                "clause",
+                "passage_id"
+              ],
+              "additionalProperties": false
+            },
+            "other_citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "UCP600",
+                      "ISBP821",
+                      "EUCP21",
+                      "BANK_POLICY",
+                      "AAOIFI_SS8",
+                      "AAOIFI_SS14",
+                      "AAOIFI_OTHER",
+                      "HSA",
+                      "BANK_FATWA"
+                    ]
+                  },
+                  "clause": {
+                    "type": "string",
+                    "description": "Clause exactly as the search returned it."
+                  },
+                  "passage_id": {
+                    "type": "string",
+                    "description": "Passage id returned by the search tool."
+                  }
+                },
+                "required": [
+                  "source",
+                  "clause",
+                  "passage_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "confidence": {
+              "type": "number",
+              "description": "0 to 1."
+            },
+            "notice_text": {
+              "type": "string",
+              "description": "One neutral sentence stating one discrepancy, built from approved findings only. No screening, alert, investigation or platform wording. The notice text is checked once, by the reject-filter at the handoff boundary, before the refusal package is handed over."
+            },
+            "examiner_hint": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "finding_id",
+            "checklist_item_ids",
+            "document_ids",
+            "category",
+            "severity",
+            "requirement",
+            "observed",
+            "reasoning",
+            "evidence",
+            "ucp_citation",
+            "isbp_citation",
+            "other_citations",
+            "confidence",
+            "notice_text",
+            "examiner_hint"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "non_documentary_conditions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "credit_field": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit_field",
+            "quote",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "sharia_flags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source_ref": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "flag_type": {
+              "type": "string",
+              "enum": [
+                "interest_term",
+                "discounting",
+                "negotiation_below_face",
+                "penalty_to_bank",
+                "guarantee_pricing",
+                "missing_sharia_clause"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_ref",
+            "quote",
+            "flag_type",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "blocked_by_pending_fields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "field_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document_id",
+            "field_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "citation_check": {
+        "type": "object",
+        "properties": {
+          "runs": {
+            "type": "integer"
+          },
+          "all_valid": {
+            "type": "boolean"
+          },
+          "findings_removed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "runs",
+          "all_valid",
+          "findings_removed"
+        ],
+        "additionalProperties": false
+      },
+      "injection_signals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "description": "At most 200 characters."
+            },
+            "signal_type": {
+              "type": "string",
+              "enum": [
+                "instruction_to_reader",
+                "claims_compliance",
+                "request_to_contact",
+                "hidden_text",
+                "internal_vocabulary",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "document_id",
+            "page",
+            "quote",
+            "signal_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "tool_refused",
+                "tool_error",
+                "approval_refused",
+                "unexpected_tool_result",
+                "missing_input",
+                "low_quality_scan",
+                "pending_field_reviews",
+                "no_supporting_passage",
+                "precheck_disagreement",
+                "conflict_with_verified_record",
+                "other"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "agent",
+      "presentation_ref",
+      "step_id",
+      "status",
+      "corpus_snapshot_id",
+      "checklist_version",
+      "checklist_coverage",
+      "findings",
+      "non_documentary_conditions",
+      "sharia_flags",
+      "blocked_by_pending_fields",
+      "citation_check",
+      "injection_signals",
+      "issues"
+    ],
+    "additionalProperties": false
+  }
+}

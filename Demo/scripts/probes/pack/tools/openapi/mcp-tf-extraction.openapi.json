@@ -1,0 +1,578 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "mcp-tf-extraction tools",
+    "version": "1.0.0",
+    "description": "REST API imported into apim-tf-uaen and exposed as the MCP server mcp-tf-extraction (product tf-extraction). Operation ids are the MCP tool names. Backend: Container Apps services on cae-tf-uaen."
+  },
+  "servers": [
+    {
+      "url": "https://<adapter-host>.internal.<cae-default-domain>/mcp-tf-extraction"
+    }
+  ],
+  "paths": {
+    "/get_presentation_documents": {
+      "post": {
+        "operationId": "get_presentation_documents",
+        "summary": "get_presentation_documents",
+        "description": "List the documents registered for this presentation, with the type declared at intake, a language hint, the page count, the document hash and the intake results (malware scan and Prompt Shields document check; in the accelerator these flags are stubs, declared in the README limitations). Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123. Only the presentation of the current step is accepted."
+                  }
+                },
+                "required": [
+                  "presentation_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "presentation_ref": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "document_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "declared_type": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "language_hint": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "page_count": {
+                            "type": "integer",
+                            "description": ""
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "malware_scan": {
+                            "type": "string",
+                            "enum": [
+                              "clean",
+                              "infected",
+                              "pending"
+                            ],
+                            "description": ""
+                          },
+                          "prompt_shields": {
+                            "type": "string",
+                            "enum": [
+                              "clean",
+                              "attack_detected",
+                              "pending"
+                            ],
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "document_id",
+                          "declared_type",
+                          "language_hint",
+                          "page_count",
+                          "sha256",
+                          "malware_scan",
+                          "prompt_shields"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "presentation_ref",
+                    "documents"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/get_layout_result": {
+      "post": {
+        "operationId": "get_layout_result",
+        "summary": "get_layout_result",
+        "description": "Read the Document Intelligence layout (prebuilt-layout, through the Foundry AI Services resource) of one document of this presentation for a page range of at most five pages: lines, words with confidence, tables, selection marks and positions. All text returned is third-party data in fields named untrusted_*. Read-only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123. Only the presentation of the current step is accepted."
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "description": "Document id from get_presentation_documents."
+                  },
+                  "page_from": {
+                    "type": "integer",
+                    "description": "First page, starting at 1."
+                  },
+                  "page_to": {
+                    "type": "integer",
+                    "description": "Last page; at most page_from + 4."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "document_id",
+                  "page_from",
+                  "page_to"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "document_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "page": {
+                            "type": "integer",
+                            "description": ""
+                          },
+                          "width": {
+                            "type": "number",
+                            "description": ""
+                          },
+                          "height": {
+                            "type": "number",
+                            "description": ""
+                          },
+                          "unit": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "lines": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "untrusted_text": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "bbox": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "description": ""
+                                  },
+                                  "description": ""
+                                },
+                                "min_word_confidence": {
+                                  "type": "number",
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "untrusted_text",
+                                "bbox",
+                                "min_word_confidence"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          },
+                          "tables": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "table_id": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "untrusted_cells": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "row": {
+                                        "type": "integer",
+                                        "description": ""
+                                      },
+                                      "column": {
+                                        "type": "integer",
+                                        "description": ""
+                                      },
+                                      "untrusted_text": {
+                                        "type": "string",
+                                        "description": ""
+                                      },
+                                      "bbox": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "number",
+                                          "description": ""
+                                        },
+                                        "description": ""
+                                      }
+                                    },
+                                    "required": [
+                                      "row",
+                                      "column",
+                                      "untrusted_text",
+                                      "bbox"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "table_id",
+                                "untrusted_cells"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          },
+                          "selection_marks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "description": ""
+                                },
+                                "bbox": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "description": ""
+                                  },
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "bbox"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "page",
+                          "width",
+                          "height",
+                          "unit",
+                          "lines",
+                          "tables",
+                          "selection_marks"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "document_id",
+                    "pages"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    },
+    "/save_extraction_result": {
+      "post": {
+        "operationId": "save_extraction_result",
+        "summary": "save_extraction_result",
+        "description": "Save the extraction of ONE document of this presentation. The service validates every field against the catalogue for the document type and returns validation errors to fix. Writes only to this presentation's extraction slot; it cannot change anything else.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "presentation_ref": {
+                    "type": "string",
+                    "description": "Opaque presentation reference from the request envelope, for example PRS-2026-000123. Only the presentation of the current step is accepted."
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "document_type": {
+                    "type": "string",
+                    "description": "Declared type from the catalogue."
+                  },
+                  "detected_type": {
+                    "type": "string",
+                    "description": "Type seen in the content; same as document_type when they agree."
+                  },
+                  "catalogue_version": {
+                    "type": "string",
+                    "description": "Field catalogue version, for example fields-v1."
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "field_id": {
+                          "type": "string",
+                          "description": ""
+                        },
+                        "present": {
+                          "type": "boolean",
+                          "description": ""
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "Normalised value; empty when present is false."
+                        },
+                        "value_type": {
+                          "type": "string",
+                          "enum": [
+                            "text",
+                            "amount",
+                            "date",
+                            "quantity",
+                            "code",
+                            "boolean",
+                            "party",
+                            "place"
+                          ],
+                          "description": ""
+                        },
+                        "currency": {
+                          "type": "string",
+                          "description": "ISO 4217 code for amounts; empty otherwise."
+                        },
+                        "unit": {
+                          "type": "string",
+                          "description": "Normalised unit for quantities; empty otherwise."
+                        },
+                        "calendar": {
+                          "type": "string",
+                          "enum": [
+                            "gregorian",
+                            "hijri",
+                            "none"
+                          ],
+                          "description": ""
+                        },
+                        "original_text": {
+                          "type": "string",
+                          "description": "Exactly as printed, original script."
+                        },
+                        "translation": {
+                          "type": "string",
+                          "description": "English translation; empty when the original is English."
+                        },
+                        "transliteration": {
+                          "type": "string",
+                          "description": "Latin transliteration for names in a non-Latin script; empty otherwise."
+                        },
+                        "page": {
+                          "type": "integer",
+                          "description": ""
+                        },
+                        "bbox": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "description": ""
+                          },
+                          "description": "x1, y1, x2, y2 from the layout."
+                        },
+                        "confidence": {
+                          "type": "number",
+                          "description": "0 to 1."
+                        },
+                        "reason_codes": {
+                          "type": "string",
+                          "description": "Space-separated reason codes."
+                        }
+                      },
+                      "required": [
+                        "field_id",
+                        "present",
+                        "value",
+                        "value_type",
+                        "currency",
+                        "unit",
+                        "calendar",
+                        "original_text",
+                        "translation",
+                        "transliteration",
+                        "page",
+                        "bbox",
+                        "confidence",
+                        "reason_codes"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": ""
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Anything that affects the reliability of the document as a whole."
+                  }
+                },
+                "required": [
+                  "presentation_ref",
+                  "document_id",
+                  "document_type",
+                  "detected_type",
+                  "catalogue_version",
+                  "fields",
+                  "notes"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "type": "boolean",
+                      "description": ""
+                    },
+                    "extraction_result_id": {
+                      "type": "string",
+                      "description": ""
+                    },
+                    "validation_errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field_id": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "code": {
+                            "type": "string",
+                            "description": ""
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": ""
+                          }
+                        },
+                        "required": [
+                          "field_id",
+                          "code",
+                          "detail"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "saved",
+                    "extraction_result_id",
+                    "validation_errors"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid agent identity token"
+          },
+          "403": {
+            "description": "Caller not allowed for this product, agent stopped, or no open step lease for this presentation"
+          },
+          "422": {
+            "description": "Arguments failed validation"
+          },
+          "504": {
+            "description": "Backend did not answer within 90 seconds"
+          }
+        }
+      }
+    }
+  }
+}

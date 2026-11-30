@@ -1,0 +1,40 @@
+id: HP-1
+seq: 1
+title: Compliant conventional presentation, USD below the G4 limit, known vessel, no list hit
+tier: critical
+family: HP
+pack: own
+base: std
+
+credit:
+  applicant: APP-003
+  goods_id: G-COFFEE
+  quantity: 15000
+  unit_price: "4.60"
+  currency: USD
+
+# What the persona does; the documents and reference data decide everything else.
+actions:
+  - {step: 1, actor: tradeops,   action: register_presentation, source: pack}
+  - {step: 2, actor: examiner,   action: review_every_extracted_field}
+  - {step: 3, actor: examiner,   action: sign_gate, gate: G1, decision: compliant}
+  - {step: 4, actor: system,     action: release_and_seal}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    pre_checks_failed: []
+    sharia_flags: []
+    murabaha_sequence: n/a
+    goods: {classification: none, needs_human: false}
+    screening: {overall_outcome: clear, matches: [], tbml_flags: [], route_to_edd: false}
+    limit: {amount: "69000.00", currency: USD, amount_usd: "69000.00", g4_required: false}
+    charge_bearer: SHAR            # derived by the oracle from the credit's field 71D (shared-charges clause)
+  runtime:
+    gates: [G1]
+    gate_outcomes: {G1: compliant_signoff}
+    states: [RECEIVED, EXTRACTED, UNDER_EXAMINATION, AWAITING_DECISIONS, CLEARED, RELEASED, SEALED]
+    payment_instructions: 1
+    charge_bearer: SHAR            # the release agent's instruction carries the bearer the credit's clause gives (model-dependent check)
+    decision_record: {stored: true, hash_matches_journal: true}
+    conversations_deleted: true

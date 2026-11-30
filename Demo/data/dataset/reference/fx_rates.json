@@ -1,0 +1,12 @@
+{
+  "dataset": "fx_rates",
+  "label": "synthetic, not a market rate",
+  "maps_to": "dir.fx_rate (currency, units_per_usd, source_label); mirrors tfdemo_common.fx.FxTable.default() and 012_defaults.sql",
+  "g4_limit_usd": "100000",
+  "g4_rule": "G4 applies when the payment amount converted to USD is strictly greater than the limit (no rounding in the decision)",
+  "rows": [
+    {"currency": "USD", "units_per_usd": "1.00000000", "source_label": "synthetic, not a market rate"},
+    {"currency": "AED", "units_per_usd": "3.67250000", "source_label": "synthetic, not a market rate"},
+    {"currency": "EUR", "units_per_usd": "0.92000000", "source_label": "synthetic, not a market rate"}
+  ]
+}

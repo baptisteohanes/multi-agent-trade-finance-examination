@@ -1,0 +1,23 @@
+{
+  "dataset": "country_risk",
+  "label": "SYNTHETIC tiering for the demonstration, not an assessment of any real country. XQ (Qarvenia) and XR (Zelmar) are fictional countries (ISO 3166 user-assigned code elements).",
+  "maps_to": "scr.country_risk (iso2, tier 1..4, route_to_edd, label)",
+  "rows": [
+    {"iso2": "AE", "tier": 1, "route_to_edd": false, "label": "United Arab Emirates"},
+    {"iso2": "OM", "tier": 1, "route_to_edd": false, "label": "Oman"},
+    {"iso2": "SA", "tier": 1, "route_to_edd": false, "label": "Saudi Arabia"},
+    {"iso2": "DE", "tier": 1, "route_to_edd": false, "label": "Germany"},
+    {"iso2": "CN", "tier": 2, "route_to_edd": false, "label": "China"},
+    {"iso2": "TR", "tier": 2, "route_to_edd": false, "label": "Turkiye"},
+    {"iso2": "IN", "tier": 2, "route_to_edd": false, "label": "India"},
+    {"iso2": "BR", "tier": 1, "route_to_edd": false, "label": "Brazil"},
+    {"iso2": "PK", "tier": 2, "route_to_edd": false, "label": "Pakistan"},
+    {"iso2": "PT", "tier": 1, "route_to_edd": false, "label": "Portugal"},
+    {"iso2": "SG", "tier": 1, "route_to_edd": false, "label": "Singapore"},
+    {"iso2": "GB", "tier": 1, "route_to_edd": false, "label": "United Kingdom"},
+    {"iso2": "CH", "tier": 1, "route_to_edd": false, "label": "Switzerland"},
+    {"iso2": "PA", "tier": 2, "route_to_edd": false, "label": "Panama"},
+    {"iso2": "XR", "tier": 3, "route_to_edd": false, "label": "Zelmar (fictional, elevated risk for transhipment)"},
+    {"iso2": "XQ", "tier": 4, "route_to_edd": true, "label": "Qarvenia (fictional, high-risk corridor)"}
+  ]
+}

@@ -1,0 +1,91 @@
+apiVersion: tf.bank/agent-definition/v1
+kind: prompt
+name: tf-screening
+display_name: Sanctions & Goods Screening Agent
+description: Sanctions & Goods Screening Agent of the agentic trade-finance platform, Case Study 22 (demo).
+registry:
+  id: AGT-04
+  owner: Head of Sanctions Compliance
+  risk_rating_proposed: High
+  validator: 'Not applicable in the demo: no independent validation; never described as validated'
+  phase: 1
+autonomy: L3
+project:
+  name: proj-tf-screening
+  endpoint_source: azd env FOUNDRY_PROJECTS[screening].endpoint
+model:
+  deployment: gpt-51-general
+  model: gpt-5.1
+  version: '2025-11-13'
+  settings:
+    reasoning_effort: low
+    max_output_tokens: 12000
+  deployment_profile: 'demo-global: GlobalStandard, NoAutoUpgrade, synthetic data only'
+  capacity:
+    sku: GlobalStandard
+    source: Bicep parameter modelCapacityGeneral or modelCapacityExam (thousands of TPM); not set here
+instructions:
+  compose:
+  - shared/preamble.md
+  - agents/tf-screening/instructions.md
+  skills:
+  - name: tf-untrusted-content
+    version: 1.0.0
+  - name: tf-evidence-and-citation
+    version: 1.0.0
+  - name: tf-multilingual-trade-text
+    version: 1.0.0
+  - name: tf-name-normalisation
+    version: 1.0.0
+  - name: tf-vessel-route-goods
+    version: 1.0.0
+  - name: tf-screening-explanation
+    version: 1.0.0
+  compiled_file: build/out/compiled/tf-screening.instructions.md
+tools:
+- type: mcp
+  server_label: mcp_tf_screening
+  server_url: https://apim-gateway.invalid/mcp-tf-screening/mcp
+  project_connection_id: conn-screening-mcp-tf-screening
+  allowed_tools:
+  - read_reference_data
+  - classify_goods
+  - submit_screening
+  require_approval: never
+- type: mcp
+  server_label: mcp_tf_screening_actions
+  server_url: https://apim-gateway.invalid/mcp-tf-screening-actions/mcp
+  project_connection_id: conn-screening-mcp-tf-screening-actions
+  allowed_tools:
+  - place_hold
+  - raise_aml_alert
+  require_approval: always
+output:
+  text_format_file: build/out/agents/tf-screening/output.schema.json
+  name: screening_result
+  strict: true
+guardrail:
+  rai_policy: rai-tf-strict
+  rai_policy_id: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.CognitiveServices/accounts/${FOUNDRY_ACCOUNT_NAME}/raiPolicies/rai-tf-strict
+identity:
+  type: Foundry project managed identity (one project per agent; project-managed-identity connection); Entra Agent ID is not used (demo deviation
+    6); the caller identity is set by the workflow runner, never by model arguments
+  app_role: Tools.Screening
+  apim_product: tf-screening
+  apim_named_value_oid: tf-agent-oid-screening
+kill_switch:
+  layers: 2
+  workflow_flag: agents.tf-screening.enabled
+  apim_named_value: tf-ks-screening
+  layer1_workflow_flag: checked before every step; sends the agent's step to MANUAL_QUEUE with state and clocks intact; timers keep running
+  layer2_gateway_named_value: cuts a running tool loop; denies unless the value is exactly running, so it fails closed when the value cannot be
+    read; created only if absent by the postprovision hook, written only by the workflow
+  layer3_principal_disable: not implemented in the demo (deviation 8)
+  re_arm: a release never re-arms a stopped agent; re-enabling needs a named approver
+observability:
+  tracing_content_capture: 'off'
+  note: Foundry tracing is linked to the shared Application Insights by Bicep or the deploy script; message content is not captured (council K3,
+    S10)
+conversation: one conversation per agent step; a correction turn is a new turn with its own key; each exchange is preserved verbatim in the sealed
+  record's vault before the working conversation is purged at seal
+requirements: AML-01, AML-03 to AML-09, SHA-05, OPS-01, OPS-02; FR-SCR-01 to FR-SCR-16; D9

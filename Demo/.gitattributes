@@ -1,0 +1,34 @@
+# CS22 demo: line-ending rules for files whose BYTES matter.
+#
+# The global `core.autocrlf=true` of a Windows operator rewrites line ends on checkout. That is harmless for source code, but it breaks
+# anything that is hashed, byte-compared or executed on Linux. Patterns are relative to this file (Demo/).
+
+# Generated agent build output: manifest.json holds SHA-256 hashes of these files (computed over LF text), the APIM policies and OpenAPI
+# documents are embedded byte-for-byte by Bicep (`loadTextContent`), and `build.py --check` compares them. Never hand-edit.
+src/agents/build/out/** text eol=lf
+
+# SQL schema files: the ops-runner `schema` mode records a SHA-256 per applied file in dbo.schema_migration and refuses a changed file
+# (exit 4). The runner hashes LF-normalised text, and this rule keeps the checked-out bytes identical on every machine as well.
+data/schema/** text eol=lf
+
+# Linux image sources: shell scripts and Dockerfiles must not carry CR characters; Python is copied into Linux images.
+**/Dockerfile text eol=lf
+**/*.sh text eol=lf
+scripts/hooks/ops-runner/** text eol=lf
+
+# Seed payload (`tfdemo_seed`), generator (`tfdemo_dataset`, locks, image-context.json) and dataset: copied into the ops-runner image, whose tag is a hash of the staged tree, executed on Linux, and the
+# scenario packs are generated from the dataset text (deterministic bytes per run date keep the layout cache hitting). The fonts are binary: no end-of-line conversion.
+scripts/seed/payload/** text eol=lf
+data/generator/** text eol=lf
+data/generator/fonts/** binary
+data/dataset/** text eol=lf
+
+# Hash-locked requirement files are read by `pip --require-hashes` on Linux and compared by `locks.py check`; dockerignore files are parsed by BuildKit and the ACR client.
+**/requirements*.lock text eol=lf
+**/requirements*.txt text eol=lf
+**/requirements*.in text eol=lf
+**/.dockerignore text eol=lf
+**/*.dockerignore text eol=lf
+
+# Generated workflow schemas: runtime/schemas is a copy of the agent build output (sync_agent_assets.py --check compares bytes) and is packaged into the Function app and read on Linux.
+src/workflow/runtime/schemas/** text eol=lf

@@ -1,0 +1,6 @@
+# CS22 walking skeleton: everything the harness writes is local evidence and is never committed.
+# out/ holds the Gate GS results (JSON per check, summary, logs, evidence); runs/ is already ignored by Demo/.gitignore.
+out/
+runs/
+__pycache__/
+*.pyc

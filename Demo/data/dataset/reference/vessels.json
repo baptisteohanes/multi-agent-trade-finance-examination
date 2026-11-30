@@ -1,0 +1,14 @@
+{
+  "dataset": "vessel_registry",
+  "label": "SYNTHETIC vessel registry. Vessel names and owners are fictional. IMO numbers carry a valid check digit but are invented; they are not claimed to be unassigned in any real register.",
+  "maps_to": "scr.vessel_registry (imo, name, former_names_json, flag, owner_name, manager_name)",
+  "rows": [
+    {"imo": "9312042", "name": "MV SOLIS MERIDIAN", "former_names": [], "flag": "PA", "owner_name": "Solis Maritime Holdings Ltd", "manager_name": "Solis Ship Management Ltd"},
+    {"imo": "9473119", "name": "MV TARAXA VOYAGER", "former_names": ["MV TARAXA TRADER"], "flag": "PA", "owner_name": "Orchid Delta Shipping Holdings Ltd", "manager_name": "Taraxa Fleet Services Ltd"},
+    {"imo": "9518725", "name": "MV GULF HARMONY STAR", "former_names": [], "flag": "SG", "owner_name": "Harmony Star Shipping Pte Ltd", "manager_name": "Harmony Star Ship Management Pte Ltd"},
+    {"imo": "9284661", "name": "MV CORVUS PIONEER", "former_names": [], "flag": "PA", "owner_name": "Corvus Pioneer Shipping SA", "manager_name": "Corvus Fleet Services SA"},
+    {"imo": "9365506", "name": "MV BLUE HALCYON", "former_names": ["MV HALCYON TRADER"], "flag": "SG", "owner_name": "Blue Halcyon Maritime Pte Ltd", "manager_name": "Meridian Blue Line Shipping Ltd"},
+    {"imo": "9440186", "name": "MV NORTHERN LANTERN", "former_names": [], "flag": "DE", "owner_name": "Lantern Reederei GmbH", "manager_name": "Lantern Reederei GmbH"},
+    {"imo": "9177337", "name": "MV CASPIAN LANTERN", "former_names": [], "flag": "XQ", "owner_name": "Varnis Lantern Shipping Co", "manager_name": "Varnis Lantern Shipping Co"}
+  ]
+}

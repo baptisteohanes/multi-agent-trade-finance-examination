@@ -1,0 +1,34 @@
+<!-- Diagnostic fixture (informational: never changes the exit code). The fix shape proposed in report 6 for DEV-003:
+     the tenant in a plain set-variable attribute (no expression), the issuers built by concatenation, and the condition as
+     a multi-statement block @{ ... return ...; } in element-free attribute form. Raw quotes are used inside the
+     single-quoted attribute so no &quot; is involved. If it saves, the shape is accepted by API Management. -->
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="expectedTid" value="{{tf-tenant-id}}" />
+        <set-variable name="tokenTid" value='@(context.Request.Headers.GetValueOrDefault("x-tid", "").ToLowerInvariant())' />
+        <set-variable name="tokenIss" value='@(context.Request.Headers.GetValueOrDefault("x-iss", "").ToLowerInvariant())' />
+        <choose>
+            <when condition='@{
+                var tid = ((string)context.Variables["expectedTid"]).ToLowerInvariant();
+                var iss = (string)context.Variables["tokenIss"];
+                var issV1 = "https:" + "/" + "/sts.windows.net/" + tid + "/";
+                var issV2 = "https:" + "/" + "/login.microsoftonline.com/" + tid + "/v2.0";
+                return (string)context.Variables["tokenTid"] != tid || (iss != issV1 &amp;&amp; iss != issV2);
+            }'>
+                <return-response>
+                    <set-status code="401" reason="Unauthorized" />
+                </return-response>
+            </when>
+        </choose>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

@@ -1,0 +1,14 @@
+# Phase-0 probe outputs. Nothing in here is ever committed.
+# Results JSON, run state, the Entra object-ID manifest, generated fixtures, built packages and the tooling venv
+# are all produced at run time by the scripts in this folder.
+out/
+results/
+*.manifest.json
+entra-objects.json
+state.json
+.venv/
+.build/
+__pycache__/
+*.pyc
+*.zip
+*.pdf

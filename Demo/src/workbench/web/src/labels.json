@@ -1,0 +1,30 @@
+{
+  "disclosures": [
+    "Global Standard inference outside the UAE; results are not representative of regional latency.",
+    "Bank systems are simulated systems of record over synthetic data, in one SQL database with separate schemas rather than separate systems.",
+    "Rulebook is a demo paraphrase keyed to clause numbers, not the ICC or AAOIFI text.",
+    "Approval key is software-protected in Key Vault, not an HSM. Evidence is not WORM-locked (the immutability policy is unlocked) and not PDF/A.",
+    "FX rates are synthetic fixed values, not market rates.",
+    "`prompt=login` re-authentication shows the step-up pattern; it does not prove MFA or a production authentication assurance level.",
+    "Prompt Shields checks document text.",
+    "Gate decisions in automated test runs were signed by a person at the keyboard in a recorded session (the tenant requires MFA); they are not unattended.",
+    "API Management Developer tier: no SLA, not for production."
+  ],
+  "deviations": [
+    { "n": 1, "label": "Agent threads are stored by Microsoft (Basic setup), not in bank-owned stores." },
+    { "n": 2, "label": "Workflow runs on Flex Consumption; no zone redundancy or always-ready instances." },
+    { "n": 3, "label": "Single region, no zone redundancy, no disaster recovery." },
+    { "n": 4, "label": "No Application Gateway, WAF, Firewall, ExpressRoute or PIM." },
+    { "n": 5, "label": "API Management Developer tier: no SLA, not for production." },
+    { "n": 6, "label": "Per-agent identity is a Foundry project managed identity, not Entra Agent ID." },
+    { "n": 7, "label": "Bank systems are simulated systems of record over synthetic data, in one SQL database with separate schemas." },
+    { "n": 8, "label": "Kill switch layers 1 and 2 only; identity disable is not implemented." },
+    { "n": 9, "label": "Storage, Key Vault and SQL are reachable only through private endpoints (an organisational policy requires it). Foundry, API Management, Communication Services, Durable Task Scheduler, the container registry and the application ingress are public and protected by Entra ID and managed identity." },
+    { "n": 10, "label": "Approval key is software-protected, not HSM. Evidence is not WORM-locked and not PDF/A. Global Standard inference outside the UAE." },
+    { "n": 11, "label": "Malware signatures as of <build date>.", "dynamic": "signatures" },
+    { "n": 12, "label": "Dormant opt-in, off by default: a password-flow (ROPC) smoke client exists only when created with -IncludeSmokeClient and is used only with a Conditional Access exclusion; the default estate has none. By default every human decision, including in test runs, is signed in an interactive session." },
+    { "n": 13, "label": "The refusal acknowledgement is a digest bound to the signed refusal decision, not a signature of the receiving system." },
+    { "n": 14, "label": "Leftover Foundry agent identities are removed by a tenant administrator, not by the teardown scripts." },
+    { "n": 15, "label": "The deployment runs as a certificate service principal with tenant-wide directory permissions; acceptable only in a sandbox tenant." }
+  ]
+}

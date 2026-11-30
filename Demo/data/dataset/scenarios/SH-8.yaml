@@ -1,0 +1,15 @@
+id: SH-8
+title: Release is attempted for a Murabaha without a valid G2 decision
+tier: best-effort
+family: SH
+pack: {from: HP-2}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: sign_gate, gate: G1, decision: compliant}
+  - {step: 3, actor: payments, action: attempt_manual_release, without_gate: G2}
+
+expected:
+  runtime:
+    payment_hub: {result: blocked, rule: FR-REL-03, reason: missing_valid_g2}
+    payment_instructions: 0

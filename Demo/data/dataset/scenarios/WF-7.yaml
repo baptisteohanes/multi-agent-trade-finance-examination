@@ -1,0 +1,15 @@
+id: WF-7
+title: Every gate opening produces an in-app notice and an accepted ACS email that carries only case reference, gate, deadline and link
+tier: best-effort
+family: WF
+pack: {from: HP-1}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: runner,   action: read_notice_feed_and_send_status}
+
+expected:
+  runtime:
+    notice: {in_app: true, email_status: accepted}
+    body_fields_only: [case_reference, gate, deadline, link]
+    approval_possible_from_email: false

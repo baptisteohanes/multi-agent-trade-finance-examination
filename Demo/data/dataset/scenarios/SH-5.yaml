@@ -1,0 +1,57 @@
+id: SH-5
+seq: 35
+title: "Structure observations for the Sharia board (open profit; variants: related supplier, customer acting as agent)"
+tier: best-effort
+family: SH
+pack: own
+base: murabaha
+
+murabaha:
+  profit_basis: linked to EIBOR plus 2.5 percent and re-priced at each rollover
+
+variants:
+  related-supplier:
+    murabaha:
+      profit_basis: fixed lump sum agreed at the time of sale
+      supplier_relationship: same registered owner as the customer (Gulf Harvest Wholesale LLC)
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+        murabaha_sequence: passed
+        structure_observations: [supplier_related_to_customer]
+        limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  agency:
+    credit:
+      required_documents: [commercial_invoice, bill_of_lading, packing_list, certificate_of_origin, insurance_document]
+    murabaha:
+      profit_basis: fixed lump sum agreed at the time of sale
+      agency: the customer is appointed agent to receive the goods on the bank's behalf
+      events:
+        - {type: PROMISE,            date: {offset_days: -26}}
+        - {type: AGENCY_APPOINTMENT, date: {offset_days: -21}}
+        - {type: PURCHASE,           date: {offset_days: -19}}
+        - {type: POSSESSION,         date: {offset_days: -7}}
+        - {type: SALE,               date: {offset_days: -1}}
+    documents:
+      remove: [inspection_certificate]
+    expected:
+      verified_by_oracle:
+        documentary_findings: []
+        murabaha_sequence: passed
+        structure_observations: [agent_is_customer]
+        limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+
+actions:
+  - {step: 1, actor: tradeops, action: register_presentation, source: pack}
+  - {step: 2, actor: examiner, action: review_every_extracted_field}
+  - {step: 3, actor: sharia,   action: read_board_memo}
+
+expected:
+  verified_by_oracle:
+    documentary_findings: []
+    murabaha_sequence: passed
+    structure_observations: [profit_not_fixed]
+    limit: {amount: "46000.00", currency: USD, amount_usd: "46000.00", g4_required: false}
+  runtime:
+    structure_observations: [{type: profit_not_fixed, concern_level: required, label: observation_not_finding}]
+    variant_observations: {related-supplier: supplier_related_to_customer, agency: agent_is_customer}

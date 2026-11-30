@@ -1,0 +1,103 @@
+<!-- MCP server mcp-tf-examination (product tf-examination), API Management apim-tf-uaen.
+     Applies to every tool of this server. Never read context.Response.Body here: it breaks MCP streaming. -->
+<policies>
+    <inbound>
+        <base />
+        <!-- 1. The caller must present this agent's agent identity token with the product's app role.
+             Gap closed in the demo: gate GS attempt 3 proved that API Management accepts these agent tokens (agent A 200, agent C 403). -->
+        <validate-azure-ad-token tenant-id="{{tf-tenant-id}}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized" output-token-variable-name="agentToken">
+            <audiences>
+                <audience>{{tf-tools-audience}}</audience>
+                <audience>{{tf-tools-audience-uri}}</audience>
+            </audiences>
+            <required-claims>
+                <claim name="roles" match="any">
+                    <value>Tools.Examination</value>
+                </claim>
+            </required-claims>
+        </validate-azure-ad-token>
+        <!-- Demo deviation D-GS3-06 (ORIGIN.md A17). Entra mints this token in v1 form (aud = App ID URI, iss = https://sts.windows.net/{tid}/)
+             or in v2 form (aud = client ID, iss = https://login.microsoftonline.com/{tid}/v2.0); both audiences are accepted above. Here the
+             tenant and the two issuer forms of this tenant are pinned. The object-id allow-list below keys on oid, which both versions carry. -->
+        <set-variable name="pinTenant" value="{{tf-tenant-id}}" />
+        <set-variable name="tokenTid" value="@(((Jwt)context.Variables[&quot;agentToken&quot;]).Claims.GetValueOrDefault(&quot;tid&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <set-variable name="tokenIss" value="@(((Jwt)context.Variables[&quot;agentToken&quot;]).Claims.GetValueOrDefault(&quot;iss&quot;, &quot;&quot;).ToLowerInvariant())" />
+        <choose>
+            <when condition="@{
+                    var slash = &quot;/&quot;;
+                    var tid = ((string)context.Variables[&quot;pinTenant&quot;]).ToLowerInvariant();
+                    var issV1 = &quot;https:&quot; + slash + slash + &quot;sts.windows.net&quot; + slash + tid + slash;
+                    var issV2 = &quot;https:&quot; + slash + slash + &quot;login.microsoftonline.com&quot; + slash + tid + slash + &quot;v2.0&quot;;
+                    var tokenTid = (string)context.Variables[&quot;tokenTid&quot;];
+                    var tokenIss = (string)context.Variables[&quot;tokenIss&quot;];
+                    if (tokenTid != tid) { return true; }
+                    return tokenIss != issV1 &amp;&amp; tokenIss != issV2;
+                }">
+                <trace source="tf-mcp" severity="error">
+                    <message>@("token refused: tenant or issuer; aud=" + ((Jwt)context.Variables["agentToken"]).Claims.GetValueOrDefault("aud", "") + " ver=" + ((Jwt)context.Variables["agentToken"]).Claims.GetValueOrDefault("ver", "") + " iss=" + ((Jwt)context.Variables["agentToken"]).Claims.GetValueOrDefault("iss", ""))</message>
+                    <metadata name="agent" value="tf-examination" />
+                </trace>
+                <return-response>
+                    <set-status code="401" reason="Unauthorized" />
+                </return-response>
+            </when>
+        </choose>
+        <set-variable name="callerOid" value="@(((Jwt)context.Variables[&quot;agentToken&quot;]).Claims.GetValueOrDefault(&quot;oid&quot;, &quot;&quot;))" />
+        <!-- 2. Object-id allow-list: only the identity of tf-examination -->
+        <choose>
+            <when condition="@(!(&quot;,&quot; + &quot;{{tf-agent-oid-examination}}&quot; + &quot;,&quot;).Contains(&quot;,&quot; + (string)context.Variables[&quot;callerOid&quot;] + &quot;,&quot;))">
+                <return-response>
+                    <set-status code="403" reason="Caller not allowed" />
+                </return-response>
+            </when>
+        </choose>
+        <!-- 3. Kill switch, layer 2: cuts a running tool loop. Denies unless named value tf-ks-examination is exactly "running", so an unreadable value denies (fails closed) -->
+        <choose>
+            <when condition="@(&quot;{{tf-ks-examination}}&quot; != &quot;running&quot;)">
+                <return-response>
+                    <set-status code="403" reason="Agent stopped" />
+                </return-response>
+            </when>
+        </choose>
+        <!-- 4. Per-agent rate limit and daily quota -->
+        <rate-limit-by-key calls="300" renewal-period="60" counter-key="tf-examination" />
+        <quota-by-key calls="100000" renewal-period="86400" counter-key="tf-examination" />
+        <!-- 5. Verified caller to the backend; the backend checks the step lease for presentation_ref -->
+        <set-header name="x-tf-agent" exists-action="override">
+            <value>tf-examination</value>
+        </set-header>
+        <set-header name="x-tf-agent-oid" exists-action="override">
+            <value>@((string)context.Variables[&quot;callerOid&quot;])</value>
+        </set-header>
+        <authentication-managed-identity resource="{{tf-adapters-audience}}" client-id="{{tf-apim-client-id}}" />
+        <!-- 6. Metadata-only trace: no arguments, no results -->
+        <trace source="tf-mcp" severity="information">
+            <message>tool call</message>
+            <metadata name="agent" value="tf-examination" />
+        </trace>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+        <!-- Demo deviation D-GS3-06 (ORIGIN.md A17). A token that validate-azure-ad-token refused is traced with its aud, ver and iss claims
+             only (read without validation; never the token, never another claim), so a v1/v2 audience mismatch shows in the gateway logs. -->
+        <choose>
+            <when condition="@(context.LastError != null &amp;&amp; (context.LastError.Source ?? &quot;&quot;).StartsWith(&quot;validate-&quot;))">
+                <trace source="tf-mcp" severity="error">
+                    <message>@{
+                        var jwt = context.Request.Headers.GetValueOrDefault("Authorization", "").Split(' ').Last().AsJwt();
+                        var why = "token refused: " + context.LastError.Reason;
+                        if (jwt == null) { return why + " (no readable JWT)"; }
+                        return why + "; aud=" + jwt.Claims.GetValueOrDefault("aud", "") + " ver=" + jwt.Claims.GetValueOrDefault("ver", "") + " iss=" + jwt.Claims.GetValueOrDefault("iss", "");
+                    }</message>
+                    <metadata name="agent" value="tf-examination" />
+                </trace>
+            </when>
+        </choose>
+    </on-error>
+</policies>
