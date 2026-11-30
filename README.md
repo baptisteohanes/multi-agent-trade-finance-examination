@@ -128,7 +128,7 @@ The eleven personas are `tradeops`, `examiner`, `examlead`, `headops`, `sharia`,
 
 After the demo is deployed, the user exeprience for an examiner would be like below :
 
-![HP-2 scenario - examiner experience](Assets\HP-2-user-journey.gif)
+![HP-2 scenario - examiner experience](Assets/HP-2-user-journey.gif)
 
 ## What was measured
 
