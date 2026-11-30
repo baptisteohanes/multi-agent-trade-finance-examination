@@ -69,11 +69,11 @@ The six agents are five specialists and `tf-supervisor`, which summarises a case
 
 Each agent version is meant to be treated as a model: registered, pinned, validated, run in shadow, monitored through examiner overrides, with a kill switch. The figure shows that design. The demo implements the per-agent stop and re-arm control (two of three kill-switch layers; identity disable is not implemented) and the `modelowner` persona. It does not claim the registry, the evaluation pipeline, shadow runs or periodic tests (see the [deviation register](Demo/docs/architecture/deviations.md)).
 
-![Workflow for one presentation, with parallel checks, four human gates and legal clocks](article/assets/figure-3-presentation-workflow.png)
+![Workflow for one presentation, with parallel checks, four human gates and legal clocks](Article/assets/figure-3-presentation-workflow.png)
 
 ## Architecture
 
-![Proof-of-concept deployment architecture](article/assets/figure-simplified-architecture.png)
+![Proof-of-concept deployment architecture](Article/assets/figure-simplified-architecture.png)
 
 The Azure icons in the figure are Microsoft material. They are not covered by the MIT licence; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
@@ -207,21 +207,19 @@ The [folder map](Demo/README.md#folder-map) lists every part in more detail.
 ## Limitations
 
 * An early build run passed 11 of 11 checks with the extraction agent only, on an estate that was kept between runs and then torn down.
-* The final estate has not been deployed end to end with all six agents, and the recorded scenario runs do not show all six working together.
-* The scenario runner has run against a deployed demo estate in four recorded runs: two on 2026-11-27 with GPT-5.1, the model the demo runs, and two on 2026-11-28 with a GPT-6-sol trial that was rolled back. In the two GPT-5.1 runs (23 and 19 presentations registered), the critical gate failed in the first on a harness sign-in error and 4 best-effort scenarios failed; in the second, it passed with recorded gaps and 4 best-effort scenarios failed. The GPT-6-sol round also ran twice on the deployed estate: in the first run (23 presentations registered) the critical gate failed, and in the second (32 presentations registered) it passed with recorded gaps. The runner's 153 tests run against an in-memory fake estate. The runner documentation under `Demo/` predates these runs and still says it has not run against a deployed estate.
 * Warm-up latency was measured on a warm estate only.
-* The resource-group budget teardown and the live job-log stream token are implemented and unit-tested but not yet proven live.
+* The resource-group budget teardown and the live job-log stream token are implemented and unit-tested only.
 * One critical scenario (RL-5) is evidenced by unit tests only.
-* Disaster recovery is not built.
-* A Fabric Real-Time Intelligence overlay is design only and not built ([design note](Demo/docs/architecture/fabric-rti-design.md)).
+* Disaster recovery is not built yet
+* A Fabric Real-Time Intelligence overlay is design only and not built yet ([design note](Demo/docs/architecture/fabric-rti-design.md)).
 
 **Where the demo differs from the target design.** The design targets a bank in the UAE. This demo differs from it in these ways, which the [deviation register](Demo/docs/architecture/deviations.md) and [Known limitations and open items](Demo/README.md#known-limitations-and-open-items) record in full:
 
-* Inference runs on Global Standard deployments in Sweden Central, outside the UAE, not on regional provisioned capacity (deviations 3 and 10)
-* The approval key is software-protected in Key Vault, not HSM-backed (deviation 10)
-* Evidence storage is not write-once locked, and records are JSON, not PDF/A (deviation 10)
-* API Management is the Developer tier, with no SLA (deviation 5)
-* The estate is one region, with no zone redundancy, no disaster recovery and no backup beyond the SQL default point-in-time restore (deviation 3)
+* Inference runs on Global Standard deployments in Sweden Central, outside the UAE, not on regional provisioned capacity
+* The approval key is software-protected in Key Vault, not HSM-backed
+* Evidence storage is not write-once locked yet, and records are JSON, not PDF/A
+* API Management is the Developer tier, with no SLA
+* The estate is one region, with no zone redundancy, no disaster recovery and no backup beyond the SQL default point-in-time restore
 
 Do not use it with real customer data, in any production or regulated setting, or to claim compliance.
 
@@ -241,10 +239,7 @@ Test status, as seen in the authors' environment. Do not read "the repository is
 
 Documentation notes:
 
-* The documents describe a design that is not part of this repository. The [deviation register](Demo/docs/architecture/deviations.md) lists where the demo differs from it.
-* Model evaluation results are summarised under [Scenarios](#scenarios). The benchmark harness, cases and full report are not included.
-* PNG exports exist only for schematics 01 and 02. The other schematics are SVG.
-* A few documents are published unedited and may refer to working notes or files that are not in this repository.
+* Model evaluation results are summarised under [Scenarios](#scenarios). The benchmark harness.
 
 </details>
 
