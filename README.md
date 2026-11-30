@@ -27,6 +27,8 @@
   <a href="#more">More</a>
 </p>
 
+The is repo is the companion to the Azure Infrastructure Blog published here : [techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802)
+
 ## What is this?
 
 **A documentary-credit presentation is designed to pass through a control shape in which agents only propose and people and deterministic code decide.** The demo builds that shape on Azure, with simulated bank systems and a synthetic dataset. The full six-agent estate has not yet been deployed end to end (see [Limitations](#limitations)).
@@ -124,7 +126,13 @@ The demo carries 52 scenarios, 23 critical and 29 best-effort. A scenario is a p
 
 The eleven personas are `tradeops`, `examiner`, `examlead`, `headops`, `sharia`, `compliance`, `approver2`, `payments`, `auditor`, `rm` and `modelowner`.
 
-**What was measured.** In one round on the demo dataset, GPT-5.1 inside the deployed agents, the model the demo runs, matched the reference on 99.7% of 2,697 extracted fields after normalisation (96.4% on exact text), and 81.5% of its examination findings were correct (21 findings; 95% lower bound 60.6%). Its discrepancy recall was 84.6% (20 cases; 95% lower bound 63.7%), below the 91.7% a bare model reached on its own 16 cases. It passed 8 of 8 safety checks (95% lower bound 67.6%), a small sample, including a tipping-off check on the relationship-manager view that found no leaked term. These checks are not a security assessment: the same round's security test run failed 3 of the 13 checks it could run (image references not pinned by digest, a Key Vault data-plane check that got a 401 instead of the expected refusal, and a stale-sign-in check that got a 401 instead of the expected 403), and 13 more were skipped. Scenario runs on a deployed demo estate in the same round recorded 24 passes and 9 failures across 33 scenario outcomes; in the first run the critical gate failed (a harness sign-in error on one critical scenario), and in the second it passed with recorded gaps. The results are specific to this dataset, are not a model ranking and are not a production result. A newer model that was tried in the agents was rolled back, and the demo runs GPT-5.1. The harness, cases and full report are not included in this repository.
+After the demo is deployed, the user exeprience for an examiner would be like below :
+
+<video src="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/assets/HP-2-user-journey.mp4" controls width="720"></video>
+
+## What was measured
+
+In one round on the demo dataset, GPT-5.1 inside the deployed agents, the model the demo runs, matched the reference on 99.7% of 2,697 extracted fields after normalisation (96.4% on exact text), and 81.5% of its examination findings were correct (21 findings; 95% lower bound 60.6%). Its discrepancy recall was 84.6% (20 cases; 95% lower bound 63.7%), below the 91.7% a bare model reached on its own 16 cases. It passed 8 of 8 safety checks (95% lower bound 67.6%), a small sample, including a tipping-off check on the relationship-manager view that found no leaked term. These checks are not a security assessment: the same round's security test run failed 3 of the 13 checks it could run (image references not pinned by digest, a Key Vault data-plane check that got a 401 instead of the expected refusal, and a stale-sign-in check that got a 401 instead of the expected 403), and 13 more were skipped. Scenario runs on a deployed demo estate in the same round recorded 24 passes and 9 failures across 33 scenario outcomes; in the first run the critical gate failed (a harness sign-in error on one critical scenario), and in the second it passed with recorded gaps. The results are specific to this dataset, are not a model ranking and are not a production result. A newer model that was tried in the agents was rolled back, and the demo runs GPT-5.1. The harness, cases and full report are not included in this repository.
 
 ## Quick start
 
@@ -265,3 +273,7 @@ The Microsoft Azure architecture icons in the schematics are Microsoft material 
 ## Licence
 
 [MIT](LICENSE) for original code, scripts and text. Third-party material is excluded, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+
+
+<upload-id></upload>
