@@ -210,7 +210,6 @@ The [folder map](Demo/README.md#folder-map) lists every part in more detail.
 
 ## Limitations
 
-* An early build run passed 11 of 11 checks with the extraction agent only, on an estate that was kept between runs and then torn down.
 * Warm-up latency was measured on a warm estate only.
 * The resource-group budget teardown and the live job-log stream token are implemented and unit-tested only.
 * One critical scenario (RL-5) is evidenced by unit tests only.
