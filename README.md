@@ -48,6 +48,53 @@ The word Accelerator means a starting point to study and adapt. It is not a prod
 > [!WARNING]
 > This is a demo for a sandbox tenant. All data is synthetic: companies, people, vessels, accounts, sanctions entries, prices and the FX table are fictional. It is not validated, not compliant and not production-ready, and it must not be deployed into a production tenant or used with real data. The full six-agent estate has not been deployed end to end. The rulebook is an original paraphrase, not a published standard. Nothing here is financial, legal, regulatory or compliance advice. It comes with no warranty and no support commitment (see [LICENSE](LICENSE)).
 
+## The story behind : grow trade finance without delegating trust
+
+Our opportunity is not to replace the people who protect the bank. It is to give them the capacity to grow the business without weakening that protection.
+
+Consider a trade-finance examiner on a Monday morning. A documentary pack arrives: an invoice, a bill of lading, a certificate of origin and Murabaha contracts. The customer needs the transaction to move. The examiner must reconcile the documents. Compliance must investigate a possible name match. The Sharia board must establish whether the sequence supports the proposed structure.
+
+Each question matters. Yet highly qualified people spend much of their time finding and assembling the evidence before they can exercise their judgement.
+
+That is the constraint this project addresses.
+
+### A faster path to a human decision
+We propose an agent-assisted trade-finance workbench that reads documents, cross-checks information and prepares evidence for the people authorised to decide.
+- For the examiner, it brings discrepancies alongside the source passages and relevant rule references.
+- For Compliance, it assembles screening evidence and routes potential matches for investigation. The proposed controls allow automation to place a hold—not to release one.
+- For the Sharia board, it prepares a transaction-sequence analysis and a referenced memo. It does not issue a Sharia ruling.
+
+The change is straightforward: less time assembling the file; more time judging what the file means.
+
+### Growth and control must advance together
+**For Wholesale Banking, the ambition is a same-day service and greater capacity without a proportional increase in examination headcount**. The design targets examination in under four hours and, ultimately, twice the volume with the same team. These are hypotheses to validate—not benefits we can book today.
+
+**For the Chief Compliance Officer, speed must not create a less visible process.** The design binds approvals to the evidence reviewed, records decisions for replay and requires renewed checks when relevant evidence changes. A sanctions-list update must be able to stop a previously approved transaction.
+
+**For the Sharia board, efficiency must strengthen—not dilute—oversight.** The board receives the supporting evidence and retains its decision-making authority. An agent’s recommendation cannot become approval simply because it sounds convincing.
+
+Autonomy is a permission, not a prompt. The boundary must be enforced by what the system can do, not merely by what the model is told.
+
+### Sponsor the proof, not the promise
+We already have a working proof of concept using synthetic data and simulated bank systems. It demonstrates the workflow and approval pattern; it does not establish production readiness, regulatory compliance or realised financial returns. Its current deployment also does not meet the proposed UAE production-residency requirements.
+
+The sponsorship request is therefore for a bounded, stage-gated validation programme, jointly owned by Wholesale Banking, Compliance, Sharia governance, Technology and Model Risk.
+
+### Success should be measured in banking terms:
+
+Shorter end-to-end turnaround, including human review.
+Discrepancy detection at least as reliable as the agreed examiner baseline.
+Useful, traceable evidence for Compliance and Sharia decisions.
+Demonstrated prevention of unauthorised releases and stale approvals.
+A credible cost per correctly examined presentation.
+Progression to live use should depend on those results and the bank’s required approvals—not on the quality of a demonstration.
+
+### The decision
+
+**We are not asking the bank to trust AI with its judgement. We are asking it to test whether AI can make that judgement better informed, faster to exercise and easier to evidence.**
+
+Sponsor a controlled path to greater trade-finance capacity—while keeping the authority to approve, refuse, release and rule exactly where it belongs.
+
 ## Why this design
 
 A documentary credit must be examined within five banking days of presentation, and the rules a bank works under already say who decides each call: the examiner decides whether documents comply, the Sharia board approves structures, and only Compliance releases a sanctions hold. So the agents here only propose. A deterministic workflow holds the case and the clocks. People sign through an approval service whose key no agent can reach. The systems that move money or release holds check each signature against the evidence it covers.
