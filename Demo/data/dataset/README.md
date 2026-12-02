@@ -1,4 +1,4 @@
-# CS22 demo: synthetic dataset (`Demo/data/dataset`)
+# Synthetic dataset (`Demo/data/dataset`)
 
 **Everything here is synthetic.** Companies, people, vessels, accounts, sanctions-list entries, prices and the holiday table are fictional or invented for the demonstration. The rulebook is an original paraphrase and is **not** the text of UCP 600, ISBP 821 or any AAOIFI standard. The FX table is "synthetic, not a market rate". Islamic holiday dates are estimates. Do not use any of this for a real decision.
 
@@ -6,31 +6,31 @@ The dataset exists so that the demo's rejections, referrals, holds and approvals
 
 ## Layout
 
-| Path | Content |
-|---|---|
-| `reference/*.json` | Reference data in neutral JSON, one file per dataset, each labelled and each with a `maps_to` entry naming the SQL table it seeds |
+| Path                       | Content                                                                                                                                                                                                                                                                                               |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reference/*.json`       | Reference data in neutral JSON, one file per dataset, each labelled and each with a `maps_to` entry naming the SQL table it seeds                                                                                                                                                                   |
 | `rulebook/passages.json` | The paraphrased rulebook corpus (71 passages) keyed to real UCP 600 article numbers, ISBP 821 sections (and paragraph C7) and AAOIFI clauses; six clearly synthetic demo passages stand in for HSA resolutions (`HSA-DEMO-1` to `3`) and bank Sharia committee fatwas (`FATWA-DEMO-1` to `3`) |
-| `scenarios/<ID>.yaml` | One definition file per catalogue scenario (52); `scenarios/_bases/*.yaml` hold the shared base deals |
-| `field-catalogue.json` | Copy of the pack's `fields-v1` catalogue; a test proves it is byte-identical to `Demo/src/agents/skills/tf-trade-document-fields/references/field-catalogue.json` |
+| `scenarios/<ID>.yaml`    | One definition file per catalogue scenario (52); `scenarios/_bases/*.yaml` hold the shared base deals                                                                                                                                                                                               |
+| `field-catalogue.json`   | Copy of the pack's `fields-v1` catalogue; a test proves it is byte-identical to `Demo/src/agents/skills/tf-trade-document-fields/references/field-catalogue.json`                                                                                                                                 |
 
 The generator lives in [`../generator`](../generator/README.md). It reads this folder and writes PDFs and seed rows; this folder holds no generated output.
 
 ## Reference data
 
-| File | Seeds | Notes |
-|---|---|---|
-| `parties.json` | `tfs.beneficiary_record` (role `beneficiary`); applicants appear in `tfs.lc_master.applicant_name` | Bilingual names and addresses; `bank_bic` is derived (`SYN` + bank initial + country + city letters + `XXX`) |
-| `sanctions_lists.json` | `scr.list_version`, `scr.sanctions_list_entry` | Two synthetic lists (`SYN-LIST-A`, `SYN-LIST-B`), aliases in Arabic, Urdu and Turkish forms |
-| `list_update_SC-8.json` | applied by the SC-8 runner, not part of the baseline | Adds an entry that matches the beneficiary of HP-1 |
-| `vessels.json`, `ports.json`, `country_risk.json`, `commodity_prices.json` | `scr.vessel_registry`, `scr.port_code`, `scr.country_risk`, `scr.commodity_price` | IMO numbers have valid check digits; countries `XQ` and `XR` and their ports are fictional |
-| `goods_rules.json` | `scr.goods_classification_rule` | Dual-use (`841370`, `8413` needing a person) and Sharia-prohibited rules |
-| `tbml_rules.json` | `scr.tbml_rule` | Seven rules; the `predicate_json` grammar is the dataset's proposal for the P05 engine |
-| `murabaha_rules.json` | `tfs.murabaha_rule` | Six ordering and presence rules; the `rule_json` grammar is the dataset's proposal for the P06 sequence check |
-| `fee_rules.json` | `tfs.fee_rule` | Fixed, actual-cost fees |
-| `screening_config.json` | `scr.screening_config` | Thresholds 0.85 / 0.70; `engine_available` true in the baseline |
-| `holiday_calendar.json` | `dir.calendar_place`, `dir.holiday_calendar` | Dubai, Saturday and Sunday weekend; coverage 2026-08-01 to 2027-07-31, so run dates 2026-08-31 to 2027-05-02 are accepted |
-| `fx_rates.json` | `dir.fx_rate`, `dir.app_setting.G4_LIMIT_USD` | USD 1, AED 3.6725, EUR 0.92 units per USD; G4 above USD 100,000, decided without rounding |
-| `goods_catalogue.json` | generator only | Goods profiles (description, HS code, unit, packaging, supplier, port, vessel) |
+| File                                                                               | Seeds                                                                                                    | Notes                                                                                                                     |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `parties.json`                                                                   | `tfs.beneficiary_record` (role `beneficiary`); applicants appear in `tfs.lc_master.applicant_name` | Bilingual names and addresses; `bank_bic` is derived (`SYN` + bank initial + country + city letters + `XXX`)        |
+| `sanctions_lists.json`                                                           | `scr.list_version`, `scr.sanctions_list_entry`                                                       | Two synthetic lists (`SYN-LIST-A`, `SYN-LIST-B`), aliases in Arabic, Urdu and Turkish forms                           |
+| `list_update_SC-8.json`                                                          | applied by the SC-8 runner, not part of the baseline                                                     | Adds an entry that matches the beneficiary of HP-1                                                                        |
+| `vessels.json`, `ports.json`, `country_risk.json`, `commodity_prices.json` | `scr.vessel_registry`, `scr.port_code`, `scr.country_risk`, `scr.commodity_price`                | IMO numbers have valid check digits; countries `XQ` and `XR` and their ports are fictional                            |
+| `goods_rules.json`                                                               | `scr.goods_classification_rule`                                                                        | Dual-use (`841370`, `8413` needing a person) and Sharia-prohibited rules                                              |
+| `tbml_rules.json`                                                                | `scr.tbml_rule`                                                                                        | Seven rules; the `predicate_json` grammar is the dataset's proposal for the P05 engine                                  |
+| `murabaha_rules.json`                                                            | `tfs.murabaha_rule`                                                                                    | Six ordering and presence rules; the `rule_json` grammar is the dataset's proposal for the P06 sequence check           |
+| `fee_rules.json`                                                                 | `tfs.fee_rule`                                                                                         | Fixed, actual-cost fees                                                                                                   |
+| `screening_config.json`                                                          | `scr.screening_config`                                                                                 | Thresholds 0.85 / 0.70; `engine_available` true in the baseline                                                         |
+| `holiday_calendar.json`                                                          | `dir.calendar_place`, `dir.holiday_calendar`                                                         | Dubai, Saturday and Sunday weekend; coverage 2026-08-01 to 2027-07-31, so run dates 2026-08-31 to 2027-05-02 are accepted |
+| `fx_rates.json`                                                                  | `dir.fx_rate`, `dir.app_setting.G4_LIMIT_USD`                                                        | USD 1, AED 3.6725, EUR 0.92 units per USD; G4 above USD 100,000, decided without rounding                                 |
+| `goods_catalogue.json`                                                           | generator only                                                                                           | Goods profiles (description, HS code, unit, packaging, supplier, port, vessel)                                            |
 
 ## Scenario definitions
 
@@ -53,20 +53,20 @@ The oracle is a test aid. The deployed examination, screening and Sharia compone
 
 `tfdemo_dataset.seedtables.build_seed_tables(run_date)` returns `{ "schema.table": [row, ...] }` in `LOAD_ORDER`, with the natural keys in `TABLE_KEYS` for upserts. It raises `CalendarCoverageError` for a run date outside the calendar coverage (the seed must fail fast). Rows use plain strings, numbers and JSON text.
 
-| Table | Source | Key | Notes |
-|---|---|---|---|
-| `dir.calendar_place` | `holiday_calendar.json` `place` | `place` | sets `coverage_from` and `coverage_to`, which `tfdemo_common.calendar` needs |
-| `dir.holiday_calendar` | `holiday_calendar.json` `holidays` | `place, calendar_date` | 13 rows |
-| `dir.fx_rate` | `fx_rates.json` | `currency` | same values as `012_defaults.sql` |
-| `dir.app_setting` | `fx_rates.json` | `setting_key` | only `G4_LIMIT_USD` |
-| `tfs.beneficiary_record` | scenario packs | `beneficiary_id` | includes `bank_bic`, a column added by `ext/p05/001_bank_systems_support.sql` (apply schema first) |
-| `tfs.lc_master` | scenario packs | `credit_ref` | one row per pack (45); `issued_at` is the run date minus 40 days at 07:00 |
-| `tfs.contract`, `tfs.contract_term` | Murabaha packs | `contract_id` / `contract_id, term_key` | `MUR-26-<seq>` |
-| `tfs.murabaha_event` | Murabaha packs | `contract_id, event_type` | `occurred_at` 06:00 UTC on the event date |
-| `tfs.murabaha_rule`, `tfs.fee_rule` | reference files | rule id (+ version) | |
-| `tfs.rulebook_passage` | `rulebook/passages.json` | `snapshot_id, passage_id` | snapshot `rb-demo-2026-11`; full-text index from `011_fulltext.sql` |
-| `scr.list_version`, `scr.sanctions_list_entry`, `scr.screening_config`, `scr.tbml_rule`, `scr.vessel_registry`, `scr.port_code`, `scr.country_risk`, `scr.commodity_price`, `scr.goods_classification_rule` | reference files | see `TABLE_KEYS` | |
-| `_scenario_index` (not a table) | all scenarios | `scenario_id` | pack id, credit reference, presentation date, tier and variant pack ids for the runner and the registration helper |
+| Table                                                                                                                                                                                                                         | Source                                 | Key                                         | Notes                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `dir.calendar_place`                                                                                                                                                                                                        | `holiday_calendar.json` `place`    | `place`                                   | sets `coverage_from` and `coverage_to`, which `tfdemo_common.calendar` needs                                 |
+| `dir.holiday_calendar`                                                                                                                                                                                                      | `holiday_calendar.json` `holidays` | `place, calendar_date`                    | 13 rows                                                                                                            |
+| `dir.fx_rate`                                                                                                                                                                                                               | `fx_rates.json`                      | `currency`                                | same values as `012_defaults.sql`                                                                                |
+| `dir.app_setting`                                                                                                                                                                                                           | `fx_rates.json`                      | `setting_key`                             | only `G4_LIMIT_USD`                                                                                              |
+| `tfs.beneficiary_record`                                                                                                                                                                                                    | scenario packs                         | `beneficiary_id`                          | includes `bank_bic`, a column added by `ext/p05/001_bank_systems_support.sql` (apply schema first)             |
+| `tfs.lc_master`                                                                                                                                                                                                             | scenario packs                         | `credit_ref`                              | one row per pack (45); `issued_at` is the run date minus 40 days at 07:00                                        |
+| `tfs.contract`, `tfs.contract_term`                                                                                                                                                                                       | Murabaha packs                         | `contract_id` / `contract_id, term_key` | `MUR-26-<seq>`                                                                                                   |
+| `tfs.murabaha_event`                                                                                                                                                                                                        | Murabaha packs                         | `contract_id, event_type`                 | `occurred_at` 06:00 UTC on the event date                                                                        |
+| `tfs.murabaha_rule`, `tfs.fee_rule`                                                                                                                                                                                       | reference files                        | rule id (+ version)                         |                                                                                                                    |
+| `tfs.rulebook_passage`                                                                                                                                                                                                      | `rulebook/passages.json`             | `snapshot_id, passage_id`                 | snapshot `rb-demo-2026-11`; full-text index from `011_fulltext.sql`                                            |
+| `scr.list_version`, `scr.sanctions_list_entry`, `scr.screening_config`, `scr.tbml_rule`, `scr.vessel_registry`, `scr.port_code`, `scr.country_risk`, `scr.commodity_price`, `scr.goods_classification_rule` | reference files                        | see `TABLE_KEYS`                          |                                                                                                                    |
+| `_scenario_index` (not a table)                                                                                                                                                                                             | all scenarios                          | `scenario_id`                             | pack id, credit reference, presentation date, tier and variant pack ids for the runner and the registration helper |
 
 **Scenario-owned tables** (`SCENARIO_OWNED`): on a re-seed replace the rows of these tables for the credit references of the packs generated in the run; leave other rows alone.
 
