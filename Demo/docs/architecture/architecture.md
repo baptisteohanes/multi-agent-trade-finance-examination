@@ -204,7 +204,7 @@ Every app, API Management and the job have their own user-assigned managed ident
 | Reach a data store from outside the network | Nobody                                                                                               |
 | Read a stored secret                        | Nobody: the demo stores no secrets                                                                   |
 
-The full matrix is in [interfaces §12](interfaces.md#12-managed-identities-and-role-assignments) and [interfaces §21](interfaces.md#21-network-paths-and-data-plane-access-matrix-new).
+The full matrix is in [interfaces §12](interfaces.md#12-managed-identities-and-role-assignments) and [interfaces §21](interfaces.md#21-network-paths-and-data-plane-access-matrix).
 
 ### 7.3 Segregation of duties
 

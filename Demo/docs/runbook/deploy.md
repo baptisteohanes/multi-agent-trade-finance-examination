@@ -338,7 +338,7 @@ azd env set DEMO_WARM false
 azd provision
 ```
 
-The six warm replicas cost about USD 0.10 to 0.30 per hour on top of the idle rate, and SQL adds about USD 0.26 per hour while it is online ([cost-and-teardown §1c](../architecture/cost-and-teardown.md#1c-reuse-mode-and-the-warm-demo-window)), so keep the window short. A teardown resets `DEMO_WARM` to `false` by itself.
+The six warm replicas cost about USD 0.10 to 0.30 per hour on top of the idle rate, and SQL adds about USD 0.26 per hour while it is online ([cost-and-teardown §1c](../architecture/cost-and-teardown.md#1c-the-warm-demo-window)), so keep the window short. A teardown resets `DEMO_WARM` to `false` by itself.
 
 ## Step 10: Close the session
 

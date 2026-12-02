@@ -215,7 +215,7 @@ Plan the time: APIM Developer creates slowly (tens of minutes), so a first `azd 
 * The development runs of the walking-skeleton harness (an estate kept between runs, then torn down) cost about USD 20 to 25 in total, read from Cost Management
 * The Container Apps infrastructure resource group bills a load balancer, about USD 7 to 10 more per month. Two meters are still to be read at the preflight; if the Container Apps environment management meter bills a Consumption-only environment, idle rises by about USD 73 per month
 * The resource-group budget is USD 300 per month with actual alerts at 50, 80 and 100 percent and a forecast alert at 100 percent. It notifies only and cost data lags 8 to 24 hours. With four demo days a month, expect the forecast alert
-* Prices are Azure Retail list prices read on 2026-11-20, not a quote. The measured and estimated cost of the walking-skeleton attempts is in [cost-and-teardown.md](docs/architecture/cost-and-teardown.md)
+* Prices are Azure Retail list prices read on 2026-11-20, not a quote. Estimates for a demonstration period are in [cost-and-teardown.md](docs/architecture/cost-and-teardown.md)
 
 APIM Developer, the private endpoints and the other fixed meters cannot be paused. Run the estate only while demonstrating: tear it down between demo sessions, and in any case after 7 days with no demo.
 
@@ -234,5 +234,5 @@ If `azd down` stops part-way, run `Demo/scripts/entra/Remove-EntraObjects.ps1` o
 * Warm-up latency was measured on a warm estate only; the first request after a SQL auto-pause without a warm-up is not tested (deviation O1). The share of `needs_human` extraction outcomes is an extraction-quality item that still needs a measurement on the full estate
 * The resource-group budget teardown and the live job-log stream token are implemented and unit-tested but not yet proven live
 * RL-5 is evidenced by the payment hub's unit tests (`evidence: unit-test`: the scenario cannot run from outside the estate), so the critical scenario verdict can at best be PASS_WITH_GAPS, not PASS; the in-estate run stays open
-* The extraction agent's output schema still accepts a null `extraction_result_id` with `processing_status: "saved"`; the workflow refuses that output as `NOT_SAVED` ([interfaces §6.2c](docs/architecture/interfaces.md#62c-extraction-output-rule-and-post-check-new-dev-079))
+* The extraction agent's output schema still accepts a null `extraction_result_id` with `processing_status: "saved"`; the workflow refuses that output as `NOT_SAVED` ([interfaces §6.2c](docs/architecture/interfaces.md#62c-extraction-output-rule-and-post-check))
 * Not every automated suite passes in every environment: some need Azure access, extra packages or parameters, and two end-to-end tests in `tests/e2e/tests/test_mapping.py` fail today (the pack catalogue gives every pack the same presentation date). The details are under "Known test status" in the [repository front page](../README.md)
