@@ -8,7 +8,7 @@ Authored by the iac-author for the implementation in an internal project record.
 |---|---|
 | `Demo/docs/architecture/resource-table.md` (final, post-G0) | every resource row, SKU, AVM version, parameter (§5), output (§6), role (§4), network row (§2.1) |
 | `Demo/docs/architecture/interfaces.md` | §1 services, §5 Easy Auth, §10.2 containers, §12 identities and roles, §14 environment keys, §20 `ops-runner` |
-| `Demo/docs/architecture/architecture.md` §5, §12.4, §12.5 | address plan, private endpoints, final contract values |
+| `Demo/docs/architecture/architecture.md` §6, §10 | address plan, private endpoints, key design choices |
 | `Demo/docs/adr/ADR-001` to `ADR-006` | per-agent projects, kill-switch writer, app boundary, APIM tier, token trust, private networking |
 | `Demo/docs/architecture/cost-and-teardown.md` | guardrails (budget, log cap, SQL, replicas, DTS, model capacity) |
 | an internal project record | D9, D16, D21, D24, D25, Q7, PR-10, PR-11 lessons |
