@@ -50,16 +50,14 @@ The word Accelerator means a starting point to study and adapt. It is not a prod
 
 ## The story behind : grow trade finance without delegating trust
 
-Our opportunity is not to replace the people who protect the bank. It is to give them the capacity to grow the business without weakening that protection.
+![1796202913920](image/README/1796202913920.png)Consider a trade-finance examiner on a Monday morning. A documentary pack arrives: an invoice, a bill of lading, a certificate of origin and Murabaha contracts. The customer needs the transaction to move. The examiner must reconcile the documents. Compliance must investigate a possible name match. The Sharia board must establish whether the sequence supports the proposed structure.
 
-Consider a trade-finance examiner on a Monday morning. A documentary pack arrives: an invoice, a bill of lading, a certificate of origin and Murabaha contracts. The customer needs the transaction to move. The examiner must reconcile the documents. Compliance must investigate a possible name match. The Sharia board must establish whether the sequence supports the proposed structure.
-
-Each question matters. Yet highly qualified people spend much of their time finding and assembling the evidence before they can exercise their judgement.
-
-That is the constraint this project addresses.
+Each question matters. Yet highly qualified people spend much of their time finding and assembling the evidence before they can exercise their judgement. That is the constraint this project addresses.
 
 ### A faster path to a human decision
+
 We propose an agent-assisted trade-finance workbench that reads documents, cross-checks information and prepares evidence for the people authorised to decide.
+
 - For the examiner, it brings discrepancies alongside the source passages and relevant rule references.
 - For Compliance, it assembles screening evidence and routes potential matches for investigation. The proposed controls allow automation to place a hold—not to release one.
 - For the Sharia board, it prepares a transaction-sequence analysis and a referenced memo. It does not issue a Sharia ruling.
@@ -67,6 +65,7 @@ We propose an agent-assisted trade-finance workbench that reads documents, cross
 The change is straightforward: less time assembling the file; more time judging what the file means.
 
 ### Growth and control must advance together
+
 **For Wholesale Banking, the ambition is a same-day service and greater capacity without a proportional increase in examination headcount**. The design targets examination in under four hours and, ultimately, twice the volume with the same team. These are hypotheses to validate—not benefits we can book today.
 
 **For the Chief Compliance Officer, speed must not create a less visible process.** The design binds approvals to the evidence reviewed, records decisions for replay and requires renewed checks when relevant evidence changes. A sanctions-list update must be able to stop a previously approved transaction.
@@ -76,7 +75,8 @@ The change is straightforward: less time assembling the file; more time judging 
 Autonomy is a permission, not a prompt. The boundary must be enforced by what the system can do, not merely by what the model is told.
 
 ### Sponsor the proof, not the promise
-We already have a working proof of concept using synthetic data and simulated bank systems. It demonstrates the workflow and approval pattern; it does not establish production readiness, regulatory compliance or realised financial returns. Its current deployment also does not meet the proposed UAE production-residency requirements.
+
+This demo is a working proof of concept using synthetic data and simulated bank systems. It demonstrates the workflow and approval pattern; it does not establish production readiness, regulatory compliance or realised financial returns. Its current deployment also does not meet the proposed UAE production-residency requirements.
 
 The sponsorship request is therefore for a bounded, stage-gated validation programme, jointly owned by Wholesale Banking, Compliance, Sharia governance, Technology and Model Risk.
 
