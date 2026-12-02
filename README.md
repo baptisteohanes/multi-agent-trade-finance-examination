@@ -295,19 +295,17 @@ Documentation notes:
 
 ## More
 
-| What you need                                 | Start here                                                                                                                                                              |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deploy the estate                             | [Deploy runbook](Demo/docs/runbook/deploy.md)                                                                                                                            |
-| Run a demonstration                           | [Demo-day runbook](Demo/docs/runbook/demo-day.md)                                                                                                                        |
-| Run the scenarios                             | [Scenario runner](Demo/docs/runbook/scenario-runner.md)                                                                                                                  |
-| Fix a problem                                 | [Troubleshooting](Demo/docs/runbook/troubleshooting.md)                                                                                                                  |
-| Tear down                                     | [Teardown guide](Demo/docs/runbook/teardown.md)                                                                                                                          |
-| Understand why it is designed this way        | [Why this design](#why-this-design)                                                                                                                                      |
-| Understand the design                         | [Architecture](Demo/docs/architecture/architecture.md), [interfaces](Demo/docs/architecture/interfaces.md), [security posture](Demo/docs/architecture/security-posture.md) |
-| See the decisions                             | [Architecture decision records](Demo/docs/adr/README.md)                                                                                                                 |
-| See where it differs from the original design | [Deviation register](Demo/docs/architecture/deviations.md)                                                                                                               |
-| Browse the scenarios                          | [Scenario catalogue](Demo/docs/scenarios.md)                                                                                                                             |
-| Report a vulnerability                        | [SECURITY.md](SECURITY.md)                                                                                                                                               |
+| What you need                          | Start here                                                                                                                                                              |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deploy the estate                      | [Deploy runbook](Demo/docs/runbook/deploy.md)                                                                                                                            |
+| Run a demonstration                    | [Demo-day runbook](Demo/docs/runbook/demo-day.md)                                                                                                                        |
+| Run the scenarios                      | [Scenario runner](Demo/docs/runbook/scenario-runner.md)                                                                                                                  |
+| Fix a problem                          | [Troubleshooting](Demo/docs/runbook/troubleshooting.md)                                                                                                                  |
+| Tear down                              | [Teardown guide](Demo/docs/runbook/teardown.md)                                                                                                                          |
+| Understand why it is designed this way | [Why this design](#why-this-design)                                                                                                                                      |
+| Understand the design                  | [Architecture](Demo/docs/architecture/architecture.md), [interfaces](Demo/docs/architecture/interfaces.md), [security posture](Demo/docs/architecture/security-posture.md) |
+| Browse the scenarios                   | [Scenario catalogue](Demo/docs/scenarios.md)                                                                                                                             |
+| Report a vulnerability                 | [SECURITY.md](SECURITY.md)                                                                                                                                               |
 
 To contribute or ask a question, open an issue or pull request on [the project repository](https://github.com/baptisteohanes/multi-agent-trade-finance-examination). Contributions are handled on a best-effort basis, and there is no support commitment.
 

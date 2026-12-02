@@ -8,20 +8,20 @@ ms.topic: reference
 
 ## Scope
 
-The demo carries 52 scenarios, 23 critical and 29 best-effort. Critical scenarios are the ones the demo must show or prove. Best-effort scenarios are shown when time allows. A scenario is a prepared document pack (or a reuse of one) plus the personas' actions plus an expected outcome. The dataset oracle recomputes every expected discrepancy from the generated PDF text, so the outcome is a property of the data and never a scripted answer.
+The demo has 52 scenarios: 23 critical ones, which the demo must show or prove, and 29 best-effort ones, shown when time allows. Each scenario is a prepared document pack (its own, or one reused from another scenario), the actions of the personas, and an expected outcome. The dataset's oracle (its checker) recomputes every expected discrepancy from the text of the generated PDF files, so the outcome comes from the data, never from a scripted answer.
 
-This file is generated. Do not edit the tables by hand.
+This file is generated; do not edit the tables by hand.
 
-* Source of the rows: `Demo/data/dataset/scenarios/*.yaml` (the ID links to the file)
-* Source of the coverage column: `python -m tfe2e dry-run --markdown`, the dry run of the end-to-end runner ([Run-Scenarios.ps1](../scripts/smoke/README.md))
-* Regenerate: `Demo/.build/e2e-venv/Scripts/python.exe Demo/docs/runbook/tools/generate_scenarios_doc.py`, check only with `--check`
+* Rows: from `Demo/data/dataset/scenarios/*.yaml` (each ID links to its file)
+* Coverage column: from `python -m tfe2e dry-run --markdown`, the dry run of the end-to-end runner ([Run-Scenarios.ps1](../scripts/smoke/README.md))
+* To regenerate: `Demo/.build/e2e-venv/Scripts/python.exe Demo/docs/runbook/tools/generate_scenarios_doc.py`; add `--check` to only check that the file is up to date
 
 How to read the columns:
 
-* Persona path lists who acts, in order. `system` is the workflow acting alone. `runner` is the scenario runner applying a data or switch change that a person does not perform in the demo
-* Data trigger is the scenario title, which states what is in the documents or reference data, and whether the pack is its own or reused
-* Expected outcome is derived from the `expected` block: gates and decisions, final states, payment instructions, finding categories, screening and Sharia results
-* Runner coverage says what `Run-Scenarios.ps1` automates. `automated` means every assertion runs. `partial` and `partial proxy` name the assertions that are skipped with a reason code, never passed
+* Persona path: who acts, in order. `system` is the workflow acting on its own; `runner` is the scenario runner making a data or switch change that no person makes in the demo
+* Data trigger: the scenario title. It says what is in the documents or the reference data, and whether the pack is the scenario's own or reused
+* Expected outcome: derived from the scenario's `expected` block (gates and decisions, final states, payment instructions, finding categories, and screening and Sharia results)
+* Runner coverage: what `Run-Scenarios.ps1` automates. `automated` means every check runs. `partial` and `partial proxy` name the checks that are skipped with a reason code; a skipped check never counts as passed
 
 Related documents: [demo-day runbook](runbook/demo-day.md), [running the scenario runner](runbook/scenario-runner.md), [demo README](../README.md).
 
@@ -118,6 +118,6 @@ Related documents: [demo-day runbook](runbook/demo-day.md), [running the scenari
 * Automated with a partial proxy: 5
 * Partial: 10
 * Not runnable from outside the estate: 0
-* Evidenced by the service's own unit tests instead of an estate run: 1 (RL-5; the live refusal stays a recorded gap, so the best critical verdict is PASS_WITH_GAPS)
+* Proven by the service's own unit tests instead of a run against the estate: 1 (RL-5). The live refusal stays a recorded gap, so the best possible critical verdict is `PASS_WITH_GAPS`
 
-Reasons a check is skipped and what each reason code means: [Demo/tests/e2e/README.md](../tests/e2e/README.md).
+The reason codes for skipped checks, and what each one means, are in [Demo/tests/e2e/README.md](../tests/e2e/README.md).
