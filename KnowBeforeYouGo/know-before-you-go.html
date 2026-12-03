@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know before you go · Agentic Trade Finance</title>
+<meta name="description" content="Trade finance, Islamic finance and UAE regulation: the context an architect needs before designing agentic trade finance.">
+<meta name="author" content="Baptiste Ohanes">
+<style>
+:root{--navy:#0D0061;--blue:#0000B3;--pink:#D12ACA;--pinkd:#B0189F;--violet:#6A2BD9;--ink:#1B1B2F;--muted:#4B4B5C;--line:#DADCF0;--soft:#EEF0FB;--accent:#D12ACA;--accent2:#6A2BD9;--ease:cubic-bezier(.2,.7,.2,1)}
+.p1{--accent:#D12ACA;--accent2:#6A2BD9}.p2{--accent:#0E9F6E;--accent2:#0077B6}.p3{--accent:#00A3C4;--accent2:#0060D6}.p4{--accent:#6A2BD9;--accent2:#0000B3}.p5{--accent:#F2711C;--accent2:#D12ACA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:'Segoe UI','Segoe UI Variable Text',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em;background:#EEF0FB;color:var(--navy);padding:1px 6px;border-radius:5px}
+.ic{width:var(--s,24px);height:var(--s,24px);fill:currentColor;flex:none;vertical-align:middle}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* progress and navigation */
+.progress{position:fixed;inset:0 0 auto;height:5px;z-index:100;background:rgba(13,0,97,.25)}
+.progress i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#D12ACA,#6A2BD9,#00A3C4,#0E9F6E,#F2711C)}
+.topnav{position:fixed;top:5px;left:0;right:0;z-index:90;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s var(--ease)}
+.topnav.show{transform:none}
+.topnav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.brand .ic{--s:22px;color:var(--pink)}
+.topnav nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topnav nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);padding:6px 13px;border-radius:16px;white-space:nowrap;transition:background .25s,color .25s}
+.topnav nav a:hover{background:#EEF0FB;color:var(--blue)}
+.topnav nav a.on{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.totop{position:fixed;right:22px;bottom:22px;z-index:80;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--pink));box-shadow:0 8px 24px rgba(13,0,97,.3);opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;translate:0 10px}
+.totop.show{opacity:1;pointer-events:auto;translate:0 0}
+.totop .ic{transform:rotate(180deg)}
+
+/* hero */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden;color:#fff;background:var(--navy)}
+.hero-bg{position:absolute;inset:-4%;background:url(assets/dubai-port-cover.jpeg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(13,0,97,.97) 0%,rgba(0,0,179,.9) 40%,rgba(106,43,217,.5) 72%,rgba(209,42,202,.28) 100%);background-size:200% 200%}
+.hero::after{content:"";position:absolute;z-index:1;width:620px;height:620px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(244,167,240,.35),transparent 65%);filter:blur(10px)}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.hero .eyebrow{color:#F4A7F0}
+.hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.015em;font-weight:800;margin:18px 0 20px;max-width:900px}
+.shine{background:linear-gradient(90deg,#fff 0%,#F4A7F0 25%,#fff 50%,#F4A7F0 75%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(19px,2vw,24px);color:#E3E6FA;max-width:760px;margin:0 0 30px}
+.byline{font-size:15.5px;color:#C9CCF5;margin:0 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1000px}
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:18px 20px}
+.kpi .big{font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1.05;white-space:nowrap}
+.kpi .lab{font-size:14.5px;color:#E3E6FA;margin-top:6px;line-height:1.3}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-top:10px}
+.tag.fact{background:#E3E6FA;color:var(--blue)}.tag.target{background:#FBE3FA;color:var(--pinkd)}
+.hero .fine{font-size:13px;color:#C9CCF5;margin-top:34px;max-width:900px}
+.cue{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;color:#fff;opacity:.75}
+.cue .ic{--s:30px}
+
+/* sections */
+.sec{position:relative;padding:92px 0;background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--accent) 11%,transparent) 0,transparent 34%),radial-gradient(circle at 0% 100%,color-mix(in srgb,var(--accent2) 8%,transparent) 0,transparent 40%),#fff}
+.sec+.sec{border-top:1px solid #F0F1F9}
+.head{position:relative;padding-left:26px;margin-bottom:34px}
+.head::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:3px;background:linear-gradient(180deg,var(--blue),var(--accent))}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;color:var(--blue);margin:10px 0 14px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;color:var(--blue);margin:0 0 6px;line-height:1.25}
+.lede{font-size:19.5px;color:#2B2B3B;max-width:860px;margin:0}
+p{margin:0 0 14px}
+.prose{max-width:860px}
+.prose p{color:#2B2B3B}
+.mt{margin-top:34px}.mt-s{margin-top:18px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:34px;align-items:start}
+.split.rev{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+
+/* tiles and cards */
+.tile{position:relative;background:#fff;border:1px solid color-mix(in srgb,var(--accent2) 14%,transparent);border-top:4px solid var(--accent);border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(13,0,97,.07);transition:translate .25s var(--ease),box-shadow .25s}
+.tile:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(13,0,97,.14)}
+.tile p{font-size:15.5px;color:#3B3B4B;margin:0}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;margin-bottom:12px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent2)}
+.badge .ic{--s:26px}
+.tile.hl{background:linear-gradient(135deg,var(--blue) 0%,var(--accent2) 60%,var(--accent) 130%);border-top-color:transparent;color:#fff}
+.tile.hl h3,.tile.hl p{color:#fff}.tile.hl .badge{background:rgba(255,255,255,.18);color:#fff}
+.tile.warn{background:#FFF5FE;border-top-color:var(--pink)}.tile.warn h3{color:var(--pinkd)}
+.num{font-size:44px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.small{font-size:14.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:22px;padding:6px 14px;font-size:15px;color:var(--navy);box-shadow:0 3px 10px rgba(13,0,97,.06)}
+.chip .ic{--s:20px;color:var(--accent)}
+.chip b{color:var(--blue)}
+.punch{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.25;color:var(--blue);border-left:6px solid var(--accent);padding:4px 0 4px 20px;margin:0}
+.callout{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:18px 22px;background:#EEF0FB;border-left:5px solid var(--blue);max-width:980px}
+.callout .ic{--s:26px;color:var(--blue);margin-top:1px}
+.callout p{margin:0;color:#2B2B3B}.callout b{color:var(--blue)}
+.callout.warn{background:#FFF5FE;border-left-color:var(--pink)}.callout.warn .ic,.callout.warn b{color:var(--pinkd)}
+.callout.tip{background:#F1FBF6;border-left-color:#0E9F6E}.callout.tip .ic,.callout.tip b{color:#0B6B3A}
+.callout.imp{background:linear-gradient(135deg,var(--navy),var(--blue) 60%,var(--accent2));border-left-color:var(--accent);color:#fff}.callout.imp p{color:#E3E6FA}.callout.imp .ic,.callout.imp b{color:#fff}
+.photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(13,0,97,.24)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(13,0,97,.85))}
+.photo.tall{aspect-ratio:3/4}
+
+/* parts */
+.divider{position:relative;overflow:hidden;color:#fff;padding:110px 0 96px;background:linear-gradient(120deg,var(--navy) 0%,var(--blue) 45%,var(--accent2) 100%);background-size:200% 200%}
+.divider::after{content:"";position:absolute;width:520px;height:520px;right:-120px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent),transparent 65%)}
+.divider .wrap{position:relative;z-index:1}
+.divider .big{font-size:clamp(96px,13vw,160px);font-weight:800;line-height:.9;background:linear-gradient(90deg,#fff,var(--accent) 60%,#F4A7F0);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.divider h2{color:#fff;font-size:clamp(36px,5vw,62px);margin:8px 0 10px}
+.divider p{font-size:21px;color:#E3E6FA;max-width:760px}
+.parts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.parts span{font-size:14.5px;padding:6px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.35);color:#C9CCF5}
+.parts span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+
+/* step flow with rail */
+.flowx{position:relative;margin-top:10px}
+.flowx .rail{position:absolute;top:33px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:6px;border-radius:3px;background:#E3E6FA}
+.flowx .rail i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent2),var(--accent));transform-origin:left;transition:transform 1.8s .15s linear}
+.flowx .rail b{position:absolute;top:-6px;left:100%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}
+.flowx .nodes{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}
+.node{text-align:center}
+.bub{position:relative;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--accent2);color:var(--accent2);box-shadow:0 8px 20px rgba(13,0,97,.15)}
+.bub .ic{--s:32px}
+.bub em{position:absolute;top:-6px;right:-8px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--accent2);border-radius:10px;padding:1px 7px}
+.node b{display:block;font-size:17px;color:var(--navy);margin-top:10px;line-height:1.2}
+.node span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
+.node.hl .bub{background:linear-gradient(135deg,var(--blue),var(--accent));border-color:transparent;color:#fff}
+.node.hl .bub em{background:var(--pink)}
+.here{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--pink),#F2711C);border-radius:10px;padding:3px 10px}
+.flowx.pinkish .bub{border-color:var(--accent);color:var(--accent)}
+
+/* rows: rule -> design */
+.rules{display:grid;gap:14px}
+.rule{display:grid;grid-template-columns:200px minmax(0,1fr) 40px minmax(0,1.2fr);align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 6px 16px rgba(13,0,97,.06);transition:translate .25s var(--ease),box-shadow .25s}
+.rule:hover{translate:6px 0;box-shadow:0 12px 28px rgba(13,0,97,.12)}
+.rule .ref{font-weight:800;color:var(--blue);font-size:15.5px}
+.rule .says{font-size:15.5px;color:#3B3B4B}
+.rule .ar{color:var(--accent);display:flex;justify-content:center}
+.rule .ar .ic{--s:28px}
+.rule .does{font-size:15.5px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--accent2) 80%,var(--accent) 140%);border-radius:12px;padding:10px 14px}
+.colhead{display:grid;grid-template-columns:200px minmax(0,1fr) 40px minmax(0,1.2fr);gap:14px;padding:0 18px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
+/* donut */
+.donut{display:flex;align-items:center;gap:20px}
+.donut svg{width:140px;height:140px;flex:none;transform:rotate(-90deg)}
+.donut .trk{fill:none;stroke:#EEF0FB;stroke-width:14}
+.donut .val{fill:none;stroke:url(#gradDonut);stroke-width:14;stroke-linecap:round;stroke-dasharray:67.9 339.3;transition:stroke-dasharray 1.6s .3s var(--ease)}
+.donut .pct{font-size:48px;font-weight:800;line-height:1;color:var(--pinkd)}
+
+/* chevrons */
+.chev{display:flex;margin-top:8px}
+.chev>div{flex:1;background:#fff;padding:20px 30px 18px 40px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,24px 50%);text-align:center;filter:drop-shadow(0 6px 10px rgba(13,0,97,.10));background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--accent) 8%,#fff))}
+.chev>div:first-child{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);padding-left:22px}
+.chev .badge{margin-bottom:6px}
+.chev b{display:block;font-size:17px;color:var(--blue)}
+.chev span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
+.chev>div.hl{background:linear-gradient(135deg,var(--blue),var(--accent2) 60%,var(--accent))}
+.chev>div.hl b,.chev>div.hl span{color:#fff}.chev>div.hl .badge{background:rgba(255,255,255,.18);color:#fff}
+
+/* sequence check */
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seq .ev{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:14.5px;font-weight:600;background:#F1FBF6;color:#0B6B3A;border:1px solid #BFE6D2}
+.seq .ev.bad{background:#FFF5FE;color:#8E1281;border-color:#E9A6E5}
+.seq .ev .ic{--s:18px}
+.seq .to{color:#8A8FB8}.seq .to .ic{--s:18px}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;margin-left:6px}
+.verdict.ok{color:#0B6B3A}.verdict.no{color:#B0189F}
+
+/* pyramid */
+.pyr{display:grid;gap:10px;justify-items:center}
+.tier{border-radius:14px;padding:16px 20px;color:#fff;text-align:center;box-shadow:0 10px 24px rgba(13,0,97,.18)}
+.tier b{display:block;font-size:18px}.tier span{display:block;font-size:14px;opacity:.92;margin-top:4px;line-height:1.35}
+.tier.t1{width:56%;background:linear-gradient(135deg,var(--navy),var(--blue))}
+.tier.t2{width:78%;background:linear-gradient(135deg,var(--blue),var(--accent2))}
+.tier.t3{width:100%;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.clause{font-family:Consolas,'Cascadia Code',monospace;font-size:13px;font-weight:700;display:inline-block;padding:3px 9px;border-radius:6px;background:var(--navy);color:#9FF0CF;margin-bottom:10px}
+
+/* regulation tiles */
+.reg h3{font-size:18px}
+.reg .texts{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.reg .imp{display:flex;flex-wrap:wrap;gap:6px}
+.reg .imp span{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent2)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+/* outsourcing pairs */
+.pair{display:grid;grid-template-columns:minmax(0,1.1fr) 46px minmax(0,1fr);align-items:stretch;gap:0}
+.pair .req{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 6px 16px rgba(13,0,97,.06)}
+.pair .req b{display:block;color:var(--blue);font-size:16.5px}
+.pair .req span{font-size:14.5px;color:#3B3B4B}
+.pair .link{display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.pair .link .ic{--s:26px}
+.pair .resp{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px 18px;color:#fff;font-size:15px;background:linear-gradient(135deg,var(--blue),var(--accent2) 75%,var(--accent) 140%)}
+.pair .resp .ic{--s:24px;color:#BDF3FF}
+.pairs{display:grid;gap:12px}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+
+/* residency map */
+.geo{position:relative;border:2px dashed color-mix(in srgb,var(--accent) 60%,transparent);border-radius:26px;padding:42px 26px 26px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff)}
+.geo .border{position:absolute;top:-14px;left:26px;display:inline-flex;align-items:center;gap:6px;background:#fff;padding:3px 12px;border-radius:14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.geo .border .ic{--s:18px}
+.regions{display:grid;grid-template-columns:minmax(0,1.35fr) 110px minmax(0,1fr);align-items:center}
+.region{border-radius:18px;padding:22px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 26px rgba(13,0,97,.1)}
+.region.prod{background:linear-gradient(140deg,var(--navy),var(--blue) 55%,var(--accent2));color:#fff;border:none}
+.region h3{display:flex;align-items:center;gap:8px;font-size:21px;margin:0}
+.region.prod h3{color:#fff}
+.region .role{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:4px 0 14px}
+.region.prod .role{color:#9FEAFF}
+.region ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.region li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.region li .ic{--s:20px;color:var(--accent);margin-top:1px}
+.region.prod li .ic{color:#9FEAFF}
+.zones{display:flex;gap:8px;margin:2px 0 16px}
+.zones span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.14)}
+.zones span::before{content:"";width:8px;height:8px;border-radius:50%;background:#46F0A8;box-shadow:0 0 0 0 rgba(70,240,168,.6)}
+.repl{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent2);text-align:center}
+.repl .line{width:80%;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 18px);background-size:36px 4px}
+.denied{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.denied .lbl{margin:0 6px 0 0}
+.no{position:relative;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;font-size:15px;font-weight:600;color:#8E1281;background:#FFF5FE;border:1px solid #E9A6E5}
+.no .ic{--s:19px}
+.no::after{content:"";position:absolute;left:34px;right:12px;top:50%;height:2px;background:#B0189F;transform-origin:left;transition:transform .5s .6s var(--ease)}
+
+/* model risk ladder */
+.ladder{display:grid;gap:12px}
+.lvl{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 6px 16px rgba(13,0,97,.06)}
+.lvl .lv{font-size:30px;font-weight:800;text-align:center;border-radius:14px;padding:8px 0;color:#fff;background:linear-gradient(135deg,var(--blue),var(--accent))}
+.lvl b{display:block;color:var(--blue);font-size:17px}
+.meter{height:10px;border-radius:5px;background:#EEF0FB;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,var(--accent2),var(--accent));transform-origin:left;transition:transform 1.3s .3s var(--ease)}
+.lvl p{margin:0;font-size:15px;color:#3B3B4B}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.check .ic{--s:24px;color:#0E9F6E;margin-top:-1px}
+
+/* night card */
+.night{position:relative;overflow:hidden;border-radius:22px;padding:30px 32px;color:#fff;background:linear-gradient(130deg,var(--navy),var(--blue) 55%,var(--accent2))}
+.night::after{content:"";position:absolute;width:360px;height:360px;right:-100px;top:-140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent),transparent 65%)}
+.night>*{position:relative;z-index:1}
+.night h3{color:#fff;font-size:22px}
+.night p{color:#E3E6FA}
+.night .stats{display:flex;flex-wrap:wrap;gap:30px;margin:18px 0 14px}
+.night .stat .v{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1}
+.night .stat .k{font-size:14px;color:#C9CCF5;margin-top:6px}
+
+/* clocks */
+.clock{text-align:left}
+.clock .when{font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1;margin:6px 0 4px;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock dl{margin:12px 0 0;display:grid;gap:8px;font-size:14.5px}
+.clock dt{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.clock dd{margin:0;color:#3B3B4B}
+.clock.miss dd.m{color:#8E1281;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.day{text-align:center;border-radius:14px;padding:14px 6px;background:#EEF0FB;border:2px solid transparent}
+.day b{display:block;font-size:20px;color:var(--blue)}
+.day span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.day.esc{background:#FFF4EC;border-color:#F2711C}.day.esc b{color:#C2520D}
+.day.due{background:linear-gradient(135deg,var(--pink),#F2711C)}.day.due b,.day.due span{color:#fff}
+.day .ic{--s:18px;color:#C2520D;margin-top:4px}
+
+/* decision tree */
+.tree{position:relative;display:grid;justify-items:center;gap:0}
+.box{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(13,0,97,.08);min-width:260px;max-width:340px}
+.box .bub{width:52px;height:52px;border-width:2px;flex:none}
+.box .bub .ic{--s:24px}
+.box b{display:block;color:var(--navy);font-size:16.5px;line-height:1.2}
+.box span{display:block;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.box.agent .bub{border-color:#6A2BD9;color:#6A2BD9}
+.box.person{background:linear-gradient(135deg,var(--blue),var(--accent2));border:none}
+.box.person .bub{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);color:#fff}
+.box.person b,.box.person span{color:#fff}
+.box.data .bub{border-color:#8A8FB8;color:#5B6BBF}
+.box .lv{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--pink),#F2711C);border-radius:10px;padding:2px 9px}
+.box .gate{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:800;color:var(--blue);background:#fff;border-radius:10px;padding:2px 9px;box-shadow:0 2px 6px rgba(13,0,97,.2)}
+.vwire{width:3px;height:34px;background:repeating-linear-gradient(180deg,var(--accent) 0 7px,transparent 7px 12px);background-size:3px 24px}
+.sideflow{position:relative}
+.sideflow .side{position:absolute;left:100%;top:50%;translate:0 -50%;display:flex;align-items:center;width:max-content}
+.hwire{width:46px;height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 12px);background-size:24px 3px}
+.mini{font-size:13.5px;font-weight:600;color:var(--muted);background:#fff;border:1px dashed #B9BCD6;border-radius:12px;padding:6px 12px}
+.bus{position:relative;width:calc(200% / 3);height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 12px);background-size:24px 3px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;justify-items:center}
+.col{display:grid;justify-items:center}
+.sup{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;padding:12px 18px;border-radius:14px;background:#F6F3FE;border:1px solid #DCD0FA;color:var(--navy);font-size:15px}
+.sup .ic{--s:22px;color:var(--accent2)}
+.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gatec{border-radius:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(13,0,97,.06)}
+.gatec .g{font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:8px;padding:2px 9px;display:inline-block;margin-bottom:8px}
+.gatec p{margin:0;font-size:14.5px}
+.keys{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;color:var(--muted);margin-top:22px;justify-content:center}
+.keys span{display:inline-flex;align-items:center;gap:7px}
+.keys i{width:14px;height:14px;border-radius:50%;border:3px solid;display:inline-block}
+
+/* principles */
+.pr .n{font-size:52px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.q .n{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));margin-bottom:10px}
+.q h3{font-size:17.5px}
+
+/* accordion */
+.qa{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 16px rgba(13,0,97,.05);overflow:hidden;transition:box-shadow .25s}
+.qa+.qa{margin-top:12px}
+.qa[open]{box-shadow:0 14px 30px rgba(13,0,97,.12);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;font-size:18px;font-weight:700;color:var(--navy)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{--s:22px;color:var(--accent)}
+.qa summary .chev-i{margin-left:auto;transition:transform .3s var(--ease);color:var(--muted)}
+.qa[open] summary .chev-i{transform:rotate(180deg)}
+.qa .ans{padding:0 22px 18px 58px;color:#2B2B3B}
+.qa .ans p:last-child{margin:0}
+.qa.bonus summary{color:var(--accent2)}
+
+/* glossary */
+.search{display:flex;align-items:center;gap:10px;max-width:420px;padding:10px 16px;border-radius:24px;border:1px solid var(--line);background:#fff;box-shadow:0 4px 12px rgba(13,0,97,.06);margin-bottom:22px}
+.search .ic{color:var(--accent)}
+.search input{border:none;outline:none;font:inherit;font-size:16px;width:100%;background:transparent;color:var(--ink)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.gls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:translate .2s,box-shadow .2s}
+.gl:hover{translate:0 -3px;box-shadow:0 10px 22px rgba(13,0,97,.1)}
+.gl b{display:block;color:var(--blue);font-size:16px}
+.gl span{font-size:14.5px;color:#3B3B4B}
+
+/* footer */
+footer{color:#E3E6FA;background:linear-gradient(140deg,#07003D,var(--navy) 40%,#1A0A7A);padding:80px 0 60px;font-size:15px}
+footer h2{color:#fff;font-size:28px}
+footer p{color:#C9CCF5}
+footer ol{padding-left:20px;color:#C9CCF5}
+footer li{margin-bottom:8px}
+footer a{color:#F4A7F0;word-break:break-word}
+footer .cols2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+footer .credit{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#9EA3D6}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes left{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  @keyframes right{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+  @keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+  @keyframes drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  @keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1%)}}
+  @keyframes shine{to{background-position:200% center}}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}50%{box-shadow:0 0 0 14px transparent}}
+  @keyframes run{from{left:0}to{left:100%}}
+  @keyframes dashx{to{background-position:24px 0}}
+  @keyframes dashx2{to{background-position:36px 0}}
+  @keyframes dashy{to{background-position:0 24px}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(70,240,168,.7)}100%{box-shadow:0 0 0 9px rgba(70,240,168,0)}}
+  @keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+  @keyframes flash{0%{background:color-mix(in srgb,var(--accent) 22%,#fff)}100%{background:#fff}}
+
+  .hero-bg{animation:kenburns 32s ease-in-out infinite alternate}
+  .hero::before,.divider{animation:drift 14s ease-in-out infinite alternate}
+  .hero::after,.divider::after,.night::after{animation:float 16s ease-in-out infinite}
+  .shine{animation:shine 6s linear infinite}
+  .cue .ic{animation:bounce 1.8s ease-in-out infinite}
+  .hero .eyebrow{animation:left .6s .1s var(--ease) both}
+  .hero h1{animation:up .8s .2s var(--ease) both}
+  .hero .sub{animation:up .8s .35s var(--ease) both}
+  .hero .byline{animation:up .8s .45s var(--ease) both}
+  .hero .kpis>*{animation:up .7s var(--ease) both}
+  .hero .kpis>:nth-child(1){animation-delay:.6s}.hero .kpis>:nth-child(2){animation-delay:.72s}.hero .kpis>:nth-child(3){animation-delay:.84s}.hero .kpis>:nth-child(4){animation-delay:.96s}
+  .hero .fine{animation:up .8s 1.1s var(--ease) both}
+
+  .js .rv:not(.in){opacity:0}
+  .js .rv.in{animation:up .65s calc(var(--i,0) * 90ms + var(--d,0ms)) var(--ease) both}
+  .js .rv.left.in{animation-name:left}
+  .js .rv.right.in{animation-name:right}
+  .js .rv.pop.in{animation-name:pop}
+  .js .rv.zoom.in{animation-name:zoom;animation-duration:.9s}
+  .js .rv.glow.in{animation:up .65s calc(var(--i,0) * 90ms + var(--d,0ms)) var(--ease) both,glow 2.4s 1.2s 2}
+  .js .flowx .node.rv.in{animation:pop .55s calc(var(--i,0) * 330ms + 120ms) var(--ease) both}
+  .js .flowx .node.rv.in .bub{animation:ring 1s calc(var(--i,0) * 330ms + 420ms) ease-out 1}
+  .js .flowx .node.hl.rv.in .bub{animation:ring 1.4s calc(var(--i,0) * 330ms + 420ms) ease-out 3}
+  .js .flowx:not(.in) .rail i{transform:scaleX(0)}
+  .js .flowx.in .rail b{animation:run 1.8s .15s linear both,run 4s 4.5s ease-in-out infinite}
+  .js .flowx:not(.in) .rail b{left:0}
+  .js .donut:not(.in) .val{stroke-dasharray:0 339.3}
+  .js .anim:not(.in) .meter i{transform:scaleX(0)}
+  .js .anim:not(.in) .no::after{transform:scaleX(0)}
+  .zones span::before{animation:pulse 1.8s ease-out infinite}
+  .repl .line{animation:dashx2 1s linear infinite}
+  .vwire{animation:dashy 1s linear infinite}
+  .hwire,.bus{animation:dashx 1s linear infinite}
+  .js .day.rv.in{animation:pop .5s calc(var(--i,0) * 260ms + 100ms) var(--ease) both}
+  .js .day.due.rv.in{animation:pop .5s calc(var(--i,0) * 260ms + 100ms) var(--ease) both,glow 1.8s 2s 3}
+  .js .tree .rv.in{animation:up .55s calc(var(--i,0) * 160ms) var(--ease) both}
+  .js .gl.rv.in{animation-delay:calc(var(--i,0) * 30ms)}
+  .qa[open] .ans{animation:up .45s var(--ease) both}
+  .js .check.rv.in .ic{animation:pop .5s calc(var(--i,0) * 90ms + 250ms) var(--ease) both}
+}
+
+/* responsive */
+@media (max-width:980px){
+  .g4,.kpis,.gates{grid-template-columns:1fr 1fr}
+  .g3,.gls{grid-template-columns:1fr 1fr}
+  .split,.split.rev{grid-template-columns:1fr}
+  .rule,.colhead{grid-template-columns:1fr}
+  .colhead{display:none}
+  .rule .ar{justify-content:flex-start}.rule .ar .ic{transform:rotate(90deg)}
+  .regions{grid-template-columns:1fr;gap:14px}
+  .repl{flex-direction:row;height:auto}.repl .line{width:60px}
+  .lvl{grid-template-columns:60px 1fr}.lvl p{grid-column:1/-1}
+  .topnav nav a{padding:6px 10px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .g2,.g3,.g4,.gls,.checks,.gates{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .flowx .rail{display:none}
+  .flowx .nodes{grid-template-columns:1fr 1fr;row-gap:24px}
+  .chev{flex-direction:column;gap:8px}
+  .chev>div,.chev>div:first-child{clip-path:none;border-radius:14px;padding:16px}
+  .pair{grid-template-columns:1fr}.pair .link{height:34px}.pair .link .ic{transform:rotate(90deg)}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr;gap:26px}.bus{display:none}
+  .sideflow .side{position:static;translate:none;flex-direction:column;width:auto}.sideflow .hwire{width:3px;height:20px;background:repeating-linear-gradient(180deg,var(--accent) 0 7px,transparent 7px 12px)}
+  .tier.t1,.tier.t2{width:100%}
+  footer .cols2{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media print{
+  .progress,.topnav,.totop,.cue{display:none}
+  .hero{min-height:auto}
+  .rv{opacity:1!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!-- Icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, MIT License, https://github.com/microsoft/fluentui-system-icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 1 7.5 7.25v4.35l1.38 3.15a1.25 1.25 0 0 1-1.15 1.75H15a3 3 0 0 1-6 .18v-.18H4.27a1.25 1.25 0 0 1-1.14-1.75L4.5 13.6V9.5C4.5 5.35 7.85 2 12 2m1.5 16.5h-3a1.5 1.5 0 0 0 3 .15zM12 3.5c-3.32 0-6 2.67-6 6v4.4L4.66 17h14.7L18 13.9V9.29a6 6 0 0 0-6-5.78"/></symbol><symbol id="i-apps_list" viewBox="0 0 24 24"><path d="M6.25 16C7.2 16 8 16.8 8 17.75v2.5C8 21.22 7.2 22 6.25 22h-2.5C2.78 22 2 21.22 2 20.25v-2.5C2 16.8 2.78 16 3.75 16zm0 1.5h-2.5a.25.25 0 0 0-.25.25v2.5c0 .14.11.25.25.25h2.5q.23-.02.25-.25v-2.5a.25.25 0 0 0-.25-.25m3.5.5h11.5a.75.75 0 0 1 .1 1.5H9.75a.75.75 0 0 1-.1-1.5zh11.5zm-3.5-9C7.2 9 8 9.78 8 10.75v2.5C8 14.22 7.2 15 6.25 15h-2.5C2.78 15 2 14.22 2 13.25v-2.5C2 9.78 2.78 9 3.75 9zm0 1.5h-2.5a.25.25 0 0 0-.25.25v2.5c0 .14.11.25.25.25h2.5q.23-.02.25-.25v-2.5a.25.25 0 0 0-.25-.25m3.5.5h11.5a.75.75 0 0 1 .1 1.5H9.75a.75.75 0 0 1-.1-1.5zh11.5zm-3.5-9C7.2 2 8 2.78 8 3.75v2.5C8 7.2 7.2 8 6.25 8h-2.5C2.78 8 2 7.2 2 6.25v-2.5C2 2.78 2.78 2 3.75 2zm0 1.5h-2.5a.25.25 0 0 0-.25.25v2.5c0 .14.11.25.25.25h2.5q.23-.02.25-.25v-2.5a.25.25 0 0 0-.25-.25m3.5.5h11.5a.75.75 0 0 1 .1 1.5H9.75a.75.75 0 0 1-.1-1.5zh11.5z"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><path d="M10.25 11a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5zM3 5.25C3 4.01 4 3 5.25 3h13.5C19.99 3 21 4 21 5.25v1.5c0 .78-.4 1.47-1 1.87v8.63A3.75 3.75 0 0 1 16.25 21h-8.5A3.75 3.75 0 0 1 4 17.25V8.62c-.6-.4-1-1.09-1-1.87zM5.5 9v8.25c0 1.24 1 2.25 2.25 2.25h8.5c1.24 0 2.25-1 2.25-2.25V9zm-.25-4.5a.75.75 0 0 0-.75.75v1.5c0 .41.34.75.75.75h13.5c.41 0 .75-.34.75-.75v-1.5a.75.75 0 0 0-.75-.75z"/></symbol><symbol id="i-arrow_exit" viewBox="0 0 24 24"><path d="M6.25 3A3.25 3.25 0 0 0 3 6.25v11.5C3 19.55 4.46 21 6.25 21h9a.75.75 0 0 0 0-1.5h-9c-.97 0-1.75-.78-1.75-1.75V6.25c0-.97.78-1.75 1.75-1.75h9a.75.75 0 0 0 0-1.5zm11.28 4.22a.75.75 0 1 0-1.06 1.06l2.97 2.97H8.75a.75.75 0 0 0 0 1.5h10.69l-2.97 2.97a.75.75 0 1 0 1.06 1.06l4.25-4.25c.3-.3.3-.77 0-1.06z"/></symbol><symbol id="i-arrow_right" viewBox="0 0 24 24"><path d="M13.27 4.2a.75.75 0 0 0-1.04 1.1l6.25 5.95H3.75a.75.75 0 0 0 0 1.5h14.73l-6.25 5.95a.75.75 0 0 0 1.04 1.1l7.42-7.08a1 1 0 0 0 0-1.44z"/></symbol><symbol id="i-arrow_sync" viewBox="0 0 24 24"><path d="M16.25 5.18c-.25.33-.19.8.14 1.05a7.24 7.24 0 0 1-3.6 12.98l.68-.68a.75.75 0 0 0-.98-1.13l-.08.07-2 2a.75.75 0 0 0-.07.98l.07.08 2 2a.75.75 0 0 0 1.13-.98l-.07-.08-.75-.75A8.75 8.75 0 0 0 17.3 5.04a.75.75 0 0 0-1.05.14m-5.72-3.71c-.3.3-.3.77 0 1.06l.75.75a8.75 8.75 0 0 0-4.85 15.47.75.75 0 1 0 .96-1.16A7.23 7.23 0 0 1 11.2 4.8l-.68.68a.75.75 0 1 0 1.06 1.06l2-2c.3-.3.3-.77 0-1.06l-2-2a.75.75 0 0 0-1.06 0"/></symbol><symbol id="i-book_open" viewBox="0 0 24 24"><path d="M12 19.14c-.5.53-1.21.86-2 .86H3.75C2.78 20 2 19.22 2 18.25V5.75C2 4.78 2.78 4 3.75 4H10c.79 0 1.5.33 2 .86.5-.53 1.21-.86 2-.86h6.25c.97 0 1.75.78 1.75 1.75v12.5c0 .97-.78 1.75-1.75 1.75H14c-.79 0-1.5-.33-2-.86M3.5 5.75v12.5c0 .14.11.25.25.25H10c.69 0 1.25-.56 1.25-1.25V6.75c0-.69-.56-1.25-1.25-1.25H3.75a.25.25 0 0 0-.25.25m9.25 11.5c0 .69.56 1.25 1.25 1.25h6.25q.23-.02.25-.25V5.75a.25.25 0 0 0-.25-.25H14c-.69 0-1.25.56-1.25 1.25z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M17.75 14C19 14 20 15 20 16.25v.9c0 1.1-.47 2.14-1.3 2.85q-2.36 2-6.7 2t-6.7-2A3.8 3.8 0 0 1 4 17.16v-.91C4 15 5.01 14 6.25 14zm0 1.5H6.25a.75.75 0 0 0-.75.75v.9c0 .66.29 1.29.79 1.71Q8.17 20.5 12 20.5q3.83-.01 5.72-1.64c.5-.43.78-1.05.78-1.7v-.91a.75.75 0 0 0-.75-.75M11.9 2h.1c.38 0 .7.28.74.65l.01.1v.75h3.5c1.24 0 2.25 1 2.25 2.25v4.5c0 1.25-1 2.25-2.25 2.25h-8.5c-1.24 0-2.25-1-2.25-2.25v-4.5c0-1.24 1-2.25 2.25-2.25h3.5v-.75c0-.38.28-.7.65-.74L12 2zm4.35 3h-8.5a.75.75 0 0 0-.75.75v4.5c0 .42.34.75.75.75h8.5c.41 0 .75-.33.75-.75v-4.5a.75.75 0 0 0-.75-.75m-6.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4.5 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><path d="M4 5.5a3.5 3.5 0 1 1 4.49 3.36 5.5 5.5 0 0 0 5.26 3.89h.33a3.5 3.5 0 1 1 0 1.5h-.33a7 7 0 0 1-5.5-2.67v3.5a3.5 3.5 0 1 1-1.5 0V8.92A3.5 3.5 0 0 1 4 5.5m3.5-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4m0 13a2 2 0 1 0 0 4 2 2 0 0 0 0-4m8-3a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/></symbol><symbol id="i-building_bank" viewBox="0 0 24 24"><path d="M13 6.25a1 1 0 1 1-2 0 1 1 0 0 1 2 0m.03-3.93a1.75 1.75 0 0 0-2.06 0L3.55 7.74c-.98.71-.48 2.26.73 2.26h.22v5.8A2.8 2.8 0 0 0 3 18.25v1.5c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75v-1.5c0-1.07-.61-2-1.5-2.45V10h.22c1.2 0 1.71-1.55.73-2.26zm-1.18 1.22q.15-.1.3 0l6.8 4.96H5.05zM18 10v5.5h-2V10zm-3.5 0v5.5h-1.75V10zm-3.25 0v5.5H9.5V10zm-5.5 7h12.5c.69 0 1.25.56 1.25 1.25V19h-15v-.75c0-.69.56-1.25 1.25-1.25M6 15.5V10h2v5.5z"/></symbol><symbol id="i-building_retail_money" viewBox="0 0 24 24"><path d="M6.75 8a.75.75 0 0 0-.75.75v3.5c0 .41.34.75.75.75h10.5c.41 0 .75-.34.75-.75v-3.5a.75.75 0 0 0-.75-.75zm.75 3.5v-2h9v2zm6.25 2.5a.75.75 0 0 0-.75.75v.3q.24-.05.5-.05H18v-.25a.75.75 0 0 0-.75-.75zm-2.25.75V16q-.48.65-.5 1.5V21H3.75a.75.75 0 0 1-.75-.75V6.73A2 2 0 0 1 4 3h16a2 2 0 0 1 1 3.73V15h-1.5V7h-15v12.5H6v-4.75c0-.41.34-.75.75-.75h4c.41 0 .75.34.75.75M3.5 5c0 .28.22.5.5.5h16a.5.5 0 0 0 0-1H4a.5.5 0 0 0-.5.5M10 19.5v-4H7.5v4zm2-2c0-.83.67-1.5 1.5-1.5h8c.83 0 1.5.67 1.5 1.5v4c0 .83-.67 1.5-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5zm10 .5a1 1 0 0 1-1-1h-1c0 1.1.9 2 2 2zm0 2a2 2 0 0 0-2 2h1a1 1 0 0 1 1-1zm-8-3a1 1 0 0 1-1 1v1a2 2 0 0 0 2-2zm1 5a2 2 0 0 0-2-2v1a1 1 0 0 1 1 1zm4.25-2.5a1.75 1.75 0 1 0-3.5 0 1.75 1.75 0 0 0 3.5 0"/></symbol><symbol id="i-calendar_ltr" viewBox="0 0 24 24"><path d="M17.75 3C19.55 3 21 4.46 21 6.25v11.5c0 1.8-1.46 3.25-3.25 3.25H6.25A3.25 3.25 0 0 1 3 17.75V6.25C3 4.45 4.46 3 6.25 3zm1.75 5.5h-15v9.25c0 .97.78 1.75 1.75 1.75h11.5c.97 0 1.75-.78 1.75-1.75zm-11.75 6a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4.25 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m-4.25-4a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4.25 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4.25 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m1.5-6H6.25c-.97 0-1.75.78-1.75 1.75V7h15v-.75c0-.97-.78-1.75-1.75-1.75"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><path d="M2 5.75A2.75 2.75 0 0 1 4.75 3h14.5A2.75 2.75 0 0 1 22 5.75v9.5A2.75 2.75 0 0 1 19.25 18H10v-1l.33-.5h8.92c.69 0 1.25-.56 1.25-1.25v-9.5c0-.69-.56-1.25-1.25-1.25H4.75c-.69 0-1.25.56-1.25 1.25v3.92Q2.6 10.19 2 11zM6.75 7a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5zm6 5a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5zM6 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8m3 8a5 5 0 0 1-6 0v3.25c0 .57.6.92 1.09.67l.09-.06L6 20.6l1.82 1.27a.75.75 0 0 0 1.17-.5v-.11z"/></symbol><symbol id="i-checkmark_circle" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17m-1.25 9.94 4.47-4.47a.75.75 0 0 1 1.13.98l-.07.08-5 5a.75.75 0 0 1-.98.07l-.08-.07-2.5-2.5a.75.75 0 0 1 .98-1.13l.08.07zl4.47-4.47z"/></symbol><symbol id="i-chevron_down" viewBox="0 0 24 24"><path d="M4.22 8.47c.3-.3.77-.3 1.06 0L12 15.19l6.72-6.72a.75.75 0 1 1 1.06 1.06l-7.25 7.25c-.3.3-.77.3-1.06 0L4.22 9.53a.75.75 0 0 1 0-1.06"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 1 17 0 8.5 8.5 0 0 1-17 0M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 4.65a.75.75 0 0 0-1.5.1v6.1c.06.37.37.65.75.65h4.1a.75.75 0 0 0-.1-1.5H12V6.65"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M12 5.5a4.5 4.5 0 0 0-4.5 4.29.75.75 0 0 1-.74.71H6.5a3 3 0 1 0 0 6h11a3 3 0 1 0 0-6h-.26a.75.75 0 0 1-.74-.71A4.5 4.5 0 0 0 12 5.5M6.08 9.02a6 6 0 0 1 11.84 0A4.5 4.5 0 0 1 17.5 18h-11a4.5 4.5 0 0 1-.42-8.98"/></symbol><symbol id="i-data_trending" viewBox="0 0 24 24"><path d="M4.5 3.75a.75.75 0 0 0-1.5 0v14C3 19.55 4.46 21 6.25 21h14a.75.75 0 0 0 0-1.5h-14c-.97 0-1.75-.78-1.75-1.75zM14.75 6a.75.75 0 0 0 0 1.5h3.19l-4.69 4.69-1.97-1.97a.75.75 0 0 0-1.06 0l-3.75 3.75a.75.75 0 1 0 1.06 1.06l3.22-3.22 1.97 1.97c.3.3.77.3 1.06 0L19 8.56v3.2a.75.75 0 0 0 1.5 0V6.75a.75.75 0 0 0-.75-.75z"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><path d="M4 6c0-.7.32-1.3.77-1.78a6 6 0 0 1 1.8-1.2A14 14 0 0 1 12 2c2.08 0 4 .38 5.43 1.02q1.1.48 1.8 1.2c.45.49.77 1.09.77 1.78v12c0 .7-.32 1.3-.77 1.78q-.7.72-1.8 1.2A14 14 0 0 1 12 22c-2.08 0-4-.38-5.43-1.02a6 6 0 0 1-1.8-1.2A2.6 2.6 0 0 1 4 18zm1.5 0c0 .2.09.46.37.75q.4.46 1.31.86c1.2.54 2.9.89 4.82.89s3.62-.35 4.82-.89q.9-.4 1.31-.86c.28-.3.37-.54.37-.75s-.09-.46-.37-.75q-.4-.46-1.31-.86c-1.2-.54-2.9-.89-4.82-.89s-3.62.35-4.82.89q-.9.4-1.31.86c-.28.3-.37.54-.37.75m13 2.4a7 7 0 0 1-1.07.58A14 14 0 0 1 12 10c-2.08 0-4-.38-5.43-1.02A7 7 0 0 1 5.5 8.4V18c0 .2.09.46.37.75q.4.46 1.31.86c1.2.54 2.9.89 4.82.89s3.62-.35 4.82-.89q.9-.4 1.31-.86c.28-.3.37-.54.37-.75z"/></symbol><symbol id="i-dismiss_circle" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17m3.45 4.9.08.07c.27.27.3.68.07.98l-.07.08L13.06 12l2.47 2.47c.27.27.3.68.07.98l-.07.08a.75.75 0 0 1-.98.07l-.08-.07L12 13.06l-2.47 2.47a.75.75 0 0 1-.98.07l-.08-.07a.75.75 0 0 1-.07-.98l.07-.08L10.94 12 8.47 9.53a.75.75 0 0 1-.07-.98l.07-.08a.75.75 0 0 1 .98-.07l.08.07L12 10.94l2.47-2.47a.75.75 0 0 1 .98-.07"/></symbol><symbol id="i-document_search" viewBox="0 0 24 24"><path d="M4 4c0-1.1.9-2 2-2h6.17a2 2 0 0 1 1.42.59L19.4 8.4A2 2 0 0 1 20 9.83V20a2 2 0 0 1-2 2h-4.02q-.07-.55-.5-.99l-.5-.51H18a.5.5 0 0 0 .5-.5V10H14a2 2 0 0 1-2-2V3.5H6a.5.5 0 0 0-.5.5v7.1q-.8.14-1.5.5zm10 4.5h3.38L13.5 4.62V8c0 .28.22.5.5.5M6.5 21c.97 0 1.87-.3 2.6-.83l2.62 2.61a.75.75 0 1 0 1.06-1.06l-2.61-2.61A4.5 4.5 0 1 0 6.5 21m0-1.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></symbol><symbol id="i-document_text" viewBox="0 0 24 24"><path d="M8.75 11.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5zm0 2.75a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5zm0 2.75a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5zm4.84-14.41L19.4 8.4A2 2 0 0 1 20 9.83V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h6.17c.52 0 1.05.22 1.42.59M18 20.5a.5.5 0 0 0 .5-.5V10H14a2 2 0 0 1-2-2V3.5H6a.5.5 0 0 0-.5.5v16c0 .27.22.5.5.5zm-.62-12L13.5 4.62V8c0 .28.22.5.5.5z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 1.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5m0-5a10 10 0 0 1 9.7 7.56.75.75 0 1 1-1.45.37 8.5 8.5 0 0 0-16.5 0 .75.75 0 0 1-1.45-.36A10 10 0 0 1 12 5.5"/></symbol><symbol id="i-flash_flow" viewBox="0 0 24 24"><path d="M7.43 2.83C7.6 2.33 8.07 2 8.6 2h6.46c.85 0 1.45.84 1.18 1.65L14.8 8h3.96c1.1 0 1.67 1.33.9 2.12l-3.18 3.29a12 12 0 0 0-.57-1.57l2.26-2.34h-4.4a.75.75 0 0 1-.72-.99L14.7 3.5H8.78l-3.26 9.16c-.06.16.06.33.23.33h.96a3.8 3.8 0 0 0 2 2.18l-1.2 5.32 5.67-5.85.43 1.71-5.02 5.19c-1.06 1.08-2.87.1-2.54-1.38l1.27-5.66-1.57-.01c-1.21 0-2.05-1.2-1.65-2.34zm5.38 9.92a2.75 2.75 0 1 1 .14-1.5h.3q.59-.02 1.15.36.56.4.8 1.13c.2.48.45 1.46.65 2.27l.35 1.44.02.1q.13.31.25.37.1.08.28.08h.76a2.75 2.75 0 1 1 .29 1.5h-1.05q-.59.02-1.15-.36a2.3 2.3 0 0 1-.83-1.22v-.03l-.03-.1-.34-1.42a23 23 0 0 0-.61-2.13c-.09-.26-.19-.36-.26-.41a.5.5 0 0 0-.28-.08zm-1.31-1a1.25 1.25 0 1 0-2.5 0 1.25 1.25 0 0 0 2.5 0m8.75 6.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"/></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><path d="M14.14 2.98a2.25 2.25 0 0 0-3.41-.27L7.26 6.18c-1 1-.83 2.67.35 3.46l2 1.34-6.87 6.74a2.5 2.5 0 1 0 3.53 3.57l6.88-6.88 1.21 1.92a2.25 2.25 0 0 0 3.5.38l3.43-3.44c.98-.98.85-2.6-.27-3.4l-3.89-2.84-.16-.16zm-2.35.8a.75.75 0 0 1 1.14.08l.46.63-4.32 4.32-.63-.42a.75.75 0 0 1-.12-1.15zm-1.45 5.88 3.94-3.94 1.47 2.03q.21.3.5.5l1.96 1.42-3.85 3.85-1.06-1.65a2 2 0 0 0-.65-.67zm4.84 5.16 4.26-4.26.7.51c.37.28.41.82.09 1.14l-3.44 3.44a.75.75 0 0 1-1.16-.13zm-2.86-1.7-7.1 7.1a1 1 0 1 1-1.43-1.43l7.1-6.96.93.62q.13.09.22.22zM14.75 19a.75.75 0 0 0 0 1.5h-2a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-2a.75.75 0 0 0 0-1.5z"/></symbol><symbol id="i-globe_location" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 9.94 11.16q-.63-.65-1.44-1.06V12q0-1.04-.24-2h-3.35q.07.78.09 1.59-.8.15-1.5.5V12q0-1.04-.1-2H8.6a19 19 0 0 0 .14 5h4.13q-.27.7-.35 1.5H9.06c.65 2.41 1.79 4 2.94 4q.69-.01 1.33-.7.54.93 1.4 1.83A10 10 0 1 1 12 2M7.5 16.5H4.8a8.5 8.5 0 0 0 4.09 3.41q-.79-1.25-1.27-3.02zM7.1 10H3.73v.02a8.5 8.5 0 0 0 .3 4.98h3.18a20 20 0 0 1-.13-5m1.78-5.91h-.02a8.5 8.5 0 0 0-4.61 4.4l3.05.01c.31-1.75.86-3.28 1.58-4.41m3.12-.6-.12.01c-1.26.12-2.48 2.12-3.05 5h6.34c-.56-2.87-1.78-4.87-3.04-5zm3.12.6.1.17A13 13 0 0 1 16.7 8.5h3.05a8.5 8.5 0 0 0-4.34-4.29zm7.38 12.9a4.5 4.5 0 0 0-9 0q.02 2.8 4.2 5.9a.5.5 0 0 0 .6 0q4.18-3.1 4.2-5.9m-6 0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M12.24 2.96q-.36.01-.58.28l-.06.04a6.3 6.3 0 0 0-6.26 1.56 6.2 6.2 0 0 0-1.74 5.5l-.02.02-.95.95a2.1 2.1 0 0 0 0 3c.49.48 1.15.68 1.79.6a2.1 2.1 0 0 0 1.88 1.56 2.13 2.13 0 0 0 2.02 1.94 2.14 2.14 0 0 0 3.4 1.59l.4.38a2.15 2.15 0 0 0 3.64-1.32 2.1 2.1 0 0 0 1.94-1.93 2.1 2.1 0 0 0 1.87-1.6 2.1 2.1 0 0 0 1.76-3.6l-.83-.83.17-.67a6.02 6.02 0 0 0-5.83-7.46h-2.6m2.92 4.95 3.47 3.44.02.02 1.62 1.61c.25.25.25.64 0 .88a.63.63 0 0 1-.89 0l-1.62-1.61a.76.76 0 0 0-1.06 0l-.02.02c-.3.29-.3.76 0 1.05l1.27 1.26c.24.24.24.64 0 .88a.63.63 0 0 1-.82.06.76.76 0 0 0-.99.07.74.74 0 0 0-.06.98c.19.25.17.6-.06.82a.63.63 0 0 1-.83.05.76.76 0 0 0-1 .06c-.26.27-.29.7-.06.99.2.25.18.6-.05.83a.64.64 0 0 1-.9 0l-.37-.37.1-.1a2.1 2.1 0 0 0-1.4-3.61 2.1 2.1 0 0 0-1.95-2 2.14 2.14 0 0 0-2.41-1.93 2.13 2.13 0 0 0-2.12-1.56 4.77 4.77 0 0 1 4.95-5.23l-1.5 1.13a2.3 2.3 0 0 0-.44 3.25 2.33 2.33 0 0 0 3.26.44l1.9-1.43zM9.4 6.84l3.14-2.38h.5l.19.01h1.62a4.52 4.52 0 0 1 4.43 5.37l-3.21-3.2a.8.8 0 0 0-.54-.23h-2.58a1 1 0 0 0-.45.15l-2.1 1.59a.83.83 0 0 1-1.16-.16.8.8 0 0 1 .16-1.15M6.03 14.8a.6.6 0 0 1 0-.88l.96-.95a.63.63 0 0 1 .89 0c.24.24.24.62 0 .87l-.96.96a.63.63 0 0 1-.88 0m-.49-3.37a.6.6 0 0 1 0 .87l-.96.95a.63.63 0 0 1-.89 0 .6.6 0 0 1 0-.88l.96-.95a.63.63 0 0 1 .88 0zm5.35 7.31a.63.63 0 0 1-.89 0 .6.6 0 0 1 0-.88l.96-.95a.63.63 0 0 1 .89 0c.24.25.24.64 0 .88zm-2.02-2a.63.63 0 0 1-.89 0 .6.6 0 0 1 0-.88l.96-.96h.01a.63.63 0 0 1 .88 0c.24.25.24.64 0 .88z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M18.25 7a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M15.5 2.05A6.55 6.55 0 0 0 9.06 9.7q.02.16-.07.25l-6.24 6.23c-.51.52-.8 1.22-.8 1.95v2.17c0 .97.78 1.75 1.75 1.75h2.5c.97 0 1.75-.78 1.75-1.75v-1.25H9.7c.69 0 1.25-.56 1.25-1.25v-1.75h1.75c.67 0 1.22-.54 1.25-1.2q.75.19 1.55.2a6.55 6.55 0 0 0 6.55-6.55 6.47 6.47 0 0 0-6.55-6.45M10.45 8.6a5.05 5.05 0 0 1 5.05-5.05c2.8 0 5.05 2.18 5.05 4.95a5.05 5.05 0 0 1-7.06 4.61.75.75 0 0 0-1.04.69v.75H10.7c-.7 0-1.25.56-1.25 1.25v1.75H7.7c-.7 0-1.25.56-1.25 1.25v1.5c0 .14-.11.25-.25.25H3.7a.25.25 0 0 1-.25-.25v-2.17q0-.51.37-.89l6.23-6.23c.42-.42.58-1 .49-1.57q-.1-.45-.1-.84"/></symbol><symbol id="i-layer" viewBox="0 0 24 24"><path d="M20.03 12.2a2 2 0 0 1-.58.59l-6.05 4.08a2.5 2.5 0 0 1-2.8 0L4.55 12.8a2 2 0 0 1-.78-2.29l6.84 4.56c.79.52 1.8.56 2.62.1l.16-.1 6.84-4.56a2 2 0 0 1-.2 1.7m.2 1.55a2 2 0 0 1-.78 2.29l-6.05 4.08a2.5 2.5 0 0 1-2.8 0l-6.05-4.08a2 2 0 0 1-.78-2.29l6.84 4.56c.79.52 1.8.56 2.62.1l.16-.1zM13.39 3.42l6.36 4.25a1 1 0 0 1 0 1.66l-6.36 4.25a2.5 2.5 0 0 1-2.78 0L4.25 9.33a1 1 0 0 1 0-1.66l6.36-4.25a2.5 2.5 0 0 1 2.78 0m-1.83 1.19-.11.06L5.7 8.5l5.74 3.83a1 1 0 0 0 .99.06l.11-.06L18.3 8.5l-5.74-3.83a1 1 0 0 0-.99-.06"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M12 2c4 0 7.25 3.25 7.25 7.25q-.01 3.15-2.66 5.74a1 1 0 0 0-.18.27l-.03.1-1.13 4.9a2.25 2.25 0 0 1-2.02 1.73l-.17.01h-2.12c-.99 0-1.85-.65-2.14-1.58l-.05-.16-1.13-4.9a1 1 0 0 0-.2-.37q-2.53-2.47-2.66-5.44l-.01-.3v-.24a7.25 7.25 0 0 1 7.25-7m2.12 16.5H9.88l.33 1.42c.07.3.33.53.63.57l.1.01h2.12c.31 0 .59-.2.7-.48l.03-.1zM12 3.5a5.75 5.75 0 0 0-5.75 5.53v.5q.1 2.34 2.21 4.39.4.4.57.93l.05.17.46 1.98h4.92l.46-1.98q.12-.54.5-.97l.12-.13q2.1-2.05 2.2-4.4l.01-.27v-.22A5.75 5.75 0 0 0 12 3.5"/></symbol><symbol id="i-lock_closed" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 1 5 5v2.01c1.68.13 3 1.53 3 3.24v7.5c0 1.8-1.46 3.25-3.25 3.25h-9.5A3.25 3.25 0 0 1 4 18.75v-7.5a3.25 3.25 0 0 1 3-3.24V6a5 5 0 0 1 5-5M7.25 9.5c-.97 0-1.75.78-1.75 1.75v7.5c0 .97.78 1.75 1.75 1.75h9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75zM12 13.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 2.5A3.5 3.5 0 0 0 8.5 6v2h7V6A3.5 3.5 0 0 0 12 2.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M5.25 4h13.5a3.25 3.25 0 0 1 3.24 3.07l.01.18v9.5a3.25 3.25 0 0 1-3.07 3.24l-.18.01H5.25a3.25 3.25 0 0 1-3.24-3.07L2 16.75v-9.5a3.25 3.25 0 0 1 3.07-3.24zh13.5zM20.5 9.37l-8.15 4.3q-.3.14-.6.04l-.1-.05L3.5 9.37v7.38c0 .92.7 1.67 1.6 1.74l.15.01h13.5c.92 0 1.67-.7 1.74-1.6l.01-.15zM18.75 5.5H5.25c-.92 0-1.67.7-1.74 1.6l-.01.15v.43l8.5 4.47 8.5-4.47v-.43c0-.92-.7-1.67-1.6-1.74z"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><path d="M10.5 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6M9 11a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M2 7.25C2 6.01 3 5 4.25 5h12.5C17.99 5 19 6 19 7.25v7.5c0 1.24-1 2.25-2.25 2.25H4.25C3.01 17 2 16 2 14.75zm2.25-.75a.75.75 0 0 0-.75.75V8h.75c.41 0 .75-.34.75-.75V6.5zm-.75 6h.75c1.24 0 2.25 1 2.25 2.25v.75h8v-.75c0-1.24 1-2.25 2.25-2.25h.75v-3h-.75c-1.24 0-2.25-1-2.25-2.25V6.5h-8v.75c0 1.24-1 2.25-2.25 2.25H3.5zm14-4.5v-.75a.75.75 0 0 0-.75-.75H16v.75c0 .41.34.75.75.75zm0 6h-.75a.75.75 0 0 0-.75.75v.75h.75c.41 0 .75-.34.75-.75zm-14 .75c0 .41.34.75.75.75H5v-.75a.75.75 0 0 0-.75-.75H3.5zm.9 3.75A3 3 0 0 0 7 20h10.25A4.75 4.75 0 0 0 22 15.25V10a3 3 0 0 0-1.5-2.6v7.85c0 1.8-1.46 3.25-3.25 3.25z"/></symbol><symbol id="i-payment" viewBox="0 0 24 24"><path d="M15.75 14.5a.75.75 0 0 0 0 1.5h2.5a.75.75 0 0 0 0-1.5zM2 8.25C2 6.45 3.46 5 5.25 5h13.5C20.55 5 22 6.46 22 8.25v7.5c0 1.8-1.46 3.25-3.25 3.25H5.25A3.25 3.25 0 0 1 2 15.75zM20.5 9.5V8.25c0-.97-.78-1.75-1.75-1.75H5.25c-.97 0-1.75.78-1.75 1.75V9.5zM3.5 11v4.75c0 .97.78 1.75 1.75 1.75h13.5c.97 0 1.75-.78 1.75-1.75V11z"/></symbol><symbol id="i-people_team" viewBox="0 0 24 24"><path d="M14.75 10c.97 0 1.75.78 1.75 1.75v4.75a4.5 4.5 0 0 1-9 0v-4.75c0-.97.79-1.75 1.75-1.75zm0 1.5h-5.5a.25.25 0 0 0-.25.25v4.75a3 3 0 0 0 6 0v-4.75a.25.25 0 0 0-.25-.25m-11-1.5h3.38q-.53.63-.62 1.5H3.75a.25.25 0 0 0-.25.25V15a2.5 2.5 0 0 0 3.08 2.43q.13.76.45 1.43Q6.55 19 6 19a4 4 0 0 1-4-4v-3.25c0-.97.78-1.75 1.75-1.75m13.12 0h3.38c.97 0 1.75.78 1.75 1.75V15a4 4 0 0 1-5.03 3.87q.32-.68.46-1.44.27.07.57.07a2.5 2.5 0 0 0 2.5-2.5v-3.25a.25.25 0 0 0-.25-.25h-2.76a2.7 2.7 0 0 0-.62-1.5M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6m6.5 1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5m-13 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5m6.5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m6.5 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-13 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M17.75 14C19 14 20 15 20 16.25v.57c0 .9-.32 1.76-.9 2.44Q16.74 22.01 12 22q-4.74.01-7.1-2.74a3.8 3.8 0 0 1-.9-2.43v-.58C4 15 5.01 14 6.25 14zm0 1.5H6.25a.75.75 0 0 0-.75.75v.58c0 .53.2 1.05.54 1.46C7.3 19.76 9.26 20.5 12 20.5q4.09 0 5.96-2.21c.35-.41.54-.93.54-1.47v-.57a.75.75 0 0 0-.75-.75M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M8.2 4.82a.75.75 0 0 1 .64 1.36 7.51 7.51 0 1 0 6.34 0 .75.75 0 1 1 .63-1.35 9 9 0 1 1-7.6-.01M12 2.5c.38 0 .7.28.74.64v7.6a.75.75 0 0 1-1.48.1l-.01-.1v-7.5c0-.4.33-.74.75-.74"/></symbol><symbol id="i-question_circle" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 1.67a8.34 8.34 0 0 0 0 16.66 8.34 8.34 0 0 0 0-16.66m0 11.83a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-8.75a2.75 2.75 0 0 1 2.75 2.75c0 1.01-.3 1.57-1.05 2.36l-.17.17c-.62.62-.78.89-.78 1.47a.75.75 0 0 1-1.5 0c0-1.01.3-1.57 1.05-2.36l.17-.17c.62-.62.78-.89.78-1.47a1.25 1.25 0 0 0-2.5-.13v.13a.75.75 0 0 1-1.5 0A2.75 2.75 0 0 1 12 6.75"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M3 5.25C3 4.01 4 3 5.25 3h9.5C15.99 3 17 4 17 5.25V14h4v3.75c0 1.8-1.46 3.25-3.25 3.25H6.25A3.25 3.25 0 0 1 3 17.75zM17 19.5h.75c.97 0 1.75-.78 1.75-1.75V15.5H17zM5.25 4.5a.75.75 0 0 0-.75.75v12.5c0 .97.78 1.75 1.75 1.75h9.25V5.25a.75.75 0 0 0-.75-.75zm2 2.5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5zm-.75 4.75c0-.41.34-.75.75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75M7.25 15a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5z"/></symbol><symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 5 11.9v7.35c0 .57-.6.92-1.1.67l-.08-.06L12 19.18l-3.82 2.68a.75.75 0 0 1-1.17-.5v-.11L7 13.9A7 7 0 0 1 12 2m3.5 17.8v-4.74a7 7 0 0 1-7 0v4.74l3.07-2.15a.8.8 0 0 1 .76-.06l.1.06zv-4.75zM12 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M3 3.75c0-.41.34-.75.75-.75h16.5a.75.75 0 0 1 0 1.5h-1.04l2.73 6.72q.06.13.06.28a3.5 3.5 0 1 1-7 0q0-.15.06-.28l2.73-6.72h-5.04v12h4a2.25 2.25 0 0 1 0 4.5h-9.5a2.25 2.25 0 0 1 0-4.5h4v-12H6.21l2.73 6.72q.06.13.06.28a3.5 3.5 0 1 1-7 0q0-.15.06-.28L4.79 4.5H3.75A.75.75 0 0 1 3 3.75m3.5 15c0 .41.34.75.75.75h9.5a.75.75 0 0 0 0-1.5h-9.5a.75.75 0 0 0-.75.75m.85-6.5h-3.7a2 2 0 0 0 3.7 0m-.22-1.5L5.5 6.74l-1.63 4.01zM18.5 13.5a2 2 0 0 0 1.85-1.25h-3.7a2 2 0 0 0 1.85 1.25m-1.63-2.75h3.26L18.5 6.74z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M16.1 17.16a8 8 0 1 1 1.06-1.06l4.62 4.62a.75.75 0 1 1-1.06 1.06zM17.5 11a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0"/></symbol><symbol id="i-shield_checkmark" viewBox="0 0 24 24"><path d="M3 5.75c0-.41.34-.75.75-.75q3.99 0 7.8-2.85c.27-.2.63-.2.9 0Q16.26 5 20.25 5c.41 0 .75.34.75.75V11q0 .5-.04 1a7 7 0 0 0-1.46-.69V6.48a14.4 14.4 0 0 1-7.5-2.8 14.4 14.4 0 0 1-7.5 2.8V11c0 4.15 2.33 7.22 7.13 9.28q.4.84 1 1.52l-.36.15a.8.8 0 0 1-.54 0C5.96 19.68 3 16 3 11zM23 17.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0m-2.15-2.35a.5.5 0 0 0-.7 0l-3.65 3.64-1.65-1.64a.5.5 0 0 0-.7.7l2 2c.2.2.5.2.7 0l4-4a.5.5 0 0 0 0-.7"/></symbol><symbol id="i-shield_error" viewBox="0 0 24 24"><path d="M20.25 5q-3.99 0-7.8-2.85a.75.75 0 0 0-.9 0Q7.74 5 3.75 5a.75.75 0 0 0-.75.75V11c0 5 2.96 8.68 8.73 10.95q.27.1.54 0C18.04 19.68 21 16 21 11V5.75a.75.75 0 0 0-.75-.75M4.5 6.48a14.4 14.4 0 0 0 7.5-2.8 14.4 14.4 0 0 0 7.5 2.8V11c0 4.26-2.45 7.38-7.5 9.44-5.05-2.06-7.5-5.18-7.5-9.44zm8.24 1.17a.75.75 0 0 0-1.49.1v6.6a.75.75 0 0 0 1.5-.1v-6.6M12 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></symbol><symbol id="i-shield_lock" viewBox="0 0 24 24"><path d="M3 5.75c0-.41.34-.75.75-.75q3.99 0 7.8-2.85c.27-.2.63-.2.9 0Q16.26 5 20.25 5c.41 0 .75.34.75.75V11l-.01.54a3.5 3.5 0 0 0-1.49-.9V6.48a14.4 14.4 0 0 1-7.5-2.8 14.4 14.4 0 0 1-7.5 2.8V11c0 4.26 2.45 7.38 7.5 9.44l1-.44v1.65l-.73.3a.8.8 0 0 1-.54 0C5.96 19.68 3 16 3 11zM16 15v-1a2.5 2.5 0 0 1 5 0v1h.5c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5zm1.5-1v1h2v-1a1 1 0 1 0-2 0m2 5a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="M14.75 16.5c1.3 0 1.82.58 2.2 1.87l.07.24c.19.66.3.86.52.95.26.1.43.09.7-.05l.15-.08.17-.11.67-.46c.61-.4 1.17-.67 1.84-.84a.75.75 0 1 1 .36 1.46q-.59.14-1.14.49l-.3.19-.48.33q-.33.22-.58.35a2.2 2.2 0 0 1-1.96.1c-.75-.3-1.05-.78-1.33-1.72l-.16-.54c-.18-.59-.3-.68-.73-.68q-.43-.01-1.07.52l-.18.16-.92.88c-1.41 1.32-2.61 1.97-4.33 1.97q-2.54 0-4.37-.77l2.95-.8q.67.06 1.42.07c1.18 0 2.03-.42 3.09-1.37l.25-.24.54-.5.59-.55c.68-.57 1.3-.87 2.03-.87m4.28-13.53a3.6 3.6 0 0 1 0 5.06l-.29.29c1.15 1.4 1.11 2.89.04 3.96l-2 2a.75.75 0 0 1-1.06-1.06l2-2c.48-.49.54-1.09-.04-1.84L9.06 18q-.42.43-1 .58l-5.11 1.4a.75.75 0 0 1-.92-.93l1.4-5.11q.16-.58.57-1l9.97-9.97a3.6 3.6 0 0 1 5.06 0m-4 1.06L5.06 14q-.14.14-.19.33l-1.05 3.85 3.85-1.05q.2-.05.33-.2l9.97-9.96a2.08 2.08 0 1 0-2.94-2.94"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M8.67 15.73q.37.27.83.27a1.4 1.4 0 0 0 1.33-.88l.61-1.86a2.9 2.9 0 0 1 1.82-1.81l1.78-.58a1.44 1.44 0 0 0-.06-2.74l-1.75-.57a2.9 2.9 0 0 1-1.82-1.82l-.58-1.78a1.45 1.45 0 0 0-2.73.02l-.59 1.8a2.9 2.9 0 0 1-1.77 1.78l-1.77.57a1.44 1.44 0 0 0 .01 2.73l1.76.57a2.9 2.9 0 0 1 1.82 1.83l.58 1.77q.15.44.53.7m-.38-4.25-.36-.4A4.4 4.4 0 0 0 6.21 10l-1.6-.5 1.61-.53A4.4 4.4 0 0 0 8.95 6.2l.52-1.58.51 1.59a4.4 4.4 0 0 0 2.79 2.77l1.61.52-1.58.52a4.4 4.4 0 0 0-2.78 2.77l-.51 1.59-.52-1.59q-.25-.71-.7-1.3m8.04 9.3q-.29-.2-.4-.55l-.34-1a1.3 1.3 0 0 0-.82-.83l-.99-.32A1.15 1.15 0 0 1 13 17a1.1 1.1 0 0 1 .77-1.08l1-.33a1.3 1.3 0 0 0 .8-.82l.33-.99a1.14 1.14 0 0 1 2.16-.02l.33 1.01a1.3 1.3 0 0 0 .82.82l.99.32a1.14 1.14 0 0 1 .04 2.17l-1.01.33a1.3 1.3 0 0 0-.82.82l-.32.99a1.14 1.14 0 0 1-1.76.56M15.3 17a2.8 2.8 0 0 1 1.7 1.7 2.8 2.8 0 0 1 1.7-1.7 2.8 2.8 0 0 1-1.72-1.7A2.8 2.8 0 0 1 15.3 17"/></symbol><symbol id="i-target_arrow" viewBox="0 0 24 24"><path d="M12 2q1.82 0 3.42.6l-1.19 1.2a8.51 8.51 0 1 0 5.97 5.97l1.2-1.2Q22 10.2 22 12A10 10 0 1 1 12 2m0 4q.78 0 1.5.19v1.57a4.5 4.5 0 1 0 2.74 2.74h1.57A6.01 6.01 0 1 1 12 6m2 6a2 2 0 1 1-1.22-1.84l1.72-1.72V5.25q0-.31.22-.53l2.5-2.5a.75.75 0 0 1 1.28.53V5.5h2.75a.75.75 0 0 1 .53 1.28l-2.5 2.5a.8.8 0 0 1-.53.22h-3.19l-1.72 1.72q.15.36.16.78m4.44-4 1-1h-1.69a.75.75 0 0 1-.75-.75V4.56l-1 1v2.38l.06.06z"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M12 5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17m0 1.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14M12 8c.38 0 .7.28.74.65l.01.1v4.5a.75.75 0 0 1-1.5.1v-4.6c0-.41.34-.75.75-.75m7.15-2.89.08.06 1.16.97a.75.75 0 0 1-.88 1.21l-.08-.06-1.16-.96a.75.75 0 0 1 .88-1.22m-4.9-2.61a.75.75 0 0 1 .1 1.5h-4.6a.75.75 0 0 1-.1-1.5h4.6"/></symbol><symbol id="i-vehicle_ship" viewBox="0 0 24 24"><path d="M8.75 2a.75.75 0 0 0-.75.75V5H5.75a.75.75 0 0 0-.75.75v4.76l-1.46.54a.75.75 0 0 0-.42 1.02l2.33 5.02a1.75 1.75 0 0 1 1.93.58l-2.56-5.5 6.59-2.4q.59-.22 1.19-.01l6.77 2.42-2.62 5.34a1.8 1.8 0 0 1 1.87-.4l2.47-5.04a.75.75 0 0 0-.42-1.03l-1.67-.6v-4.7a.75.75 0 0 0-.75-.75H16V2.75a.75.75 0 0 0-.75-.75zm5.75 3h-5V3.5h5zm3 1.5v3.42l-4.4-1.57a3.3 3.3 0 0 0-2.2 0L6.5 9.98V6.5zm1.23 12.06a.75.75 0 0 0-1.45-.03v.01l-.12.3q-.13.31-.42.71c-.38.52-.94.95-1.74.95s-1.36-.44-1.74-.95a4 4 0 0 1-.54-1v-.02a.75.75 0 0 0-1.44 0v.01l-.02.06a3 3 0 0 1-.52.95c-.38.51-.93.95-1.74.95s-1.36-.44-1.74-.95a4 4 0 0 1-.54-1v-.02a.75.75 0 0 0-1.44.02v.01l-.11.28q-.13.31-.42.7c-.38.49-1 .96-2 .96a.75.75 0 0 0 0 1.5A3.9 3.9 0 0 0 6 20.37l.06.08C6.6 21.19 7.56 22 9 22a3.6 3.6 0 0 0 3-1.63l.06.08C12.6 21.2 13.56 22 15 22a3.6 3.6 0 0 0 3-1.62l.06.08c.6.76 1.61 1.54 3.19 1.54a.75.75 0 0 0 0-1.5 2.4 2.4 0 0 1-2-.96 3 3 0 0 1-.52-.98"/></symbol><symbol id="i-warning" viewBox="0 0 24 24"><path d="M9.14 3.7a3.25 3.25 0 0 1 5.72 0l6.74 12.5a3.25 3.25 0 0 1-2.86 4.8H5.25a3.25 3.25 0 0 1-2.86-4.8zm4.4.72a1.75 1.75 0 0 0-3.08 0L3.7 16.92a1.75 1.75 0 0 0 1.54 2.58h13.5a1.75 1.75 0 0 0 1.53-2.58zM12 15a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-7.5c.41 0 .75.34.75.75v4.5a.75.75 0 0 1-1.5 0v-4.5c0-.41.34-.75.75-.75"/></symbol></svg>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="topnav" id="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="ic" aria-hidden="true"><use href="#i-globe_location"/></svg><span>Know before you go</span></a>
+    <nav aria-label="Parts">
+      <a class="p1" data-part="1" href="#part-1">The business</a>
+      <a class="p2" data-part="2" href="#part-2">Islamic finance</a>
+      <a class="p3" data-part="3" href="#part-3">The regulator</a>
+      <a class="p4" data-part="4" href="#part-4">The design</a>
+      <a class="p5" data-part="5" href="#part-5">Before you go</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero p1" id="top">
+  <div class="hero-bg" role="img" aria-label="Aerial view of a container port at sunrise with gantry cranes loading a container ship and the Dubai skyline in the background"></div>
+  <div class="wrap">
+    <p class="eyebrow">Know before you go · Agentic Trade Finance</p>
+    <h1>Understand the business <span class="shine">before you design for it</span></h1>
+    <p class="sub">Trade finance, Islamic finance and UAE regulation: the context an architect needs before defending an agentic trade-finance design.</p>
+    <p class="byline">Baptiste Ohanes · Senior Cloud Solution Architect</p>
+    <div class="kpis">
+      <div class="glass kpi"><div class="big" data-to="150000">150,000</div><div class="lab">documents a year, across letters of credit and Murabaha</div><span class="tag fact">Scenario figure</span></div>
+      <div class="glass kpi"><div class="big" data-to="4" data-pre="&lt; " data-suf=" h">&lt; 4 h</div><div class="lab">examination per presentation, against 3 to 4 days today</div><span class="tag target">Design target</span></div>
+      <div class="glass kpi"><div class="big" data-to="20" data-suf="%">20%</div><div class="lab">of transactions carry at least one discrepancy</div><span class="tag fact">Scenario figure</span></div>
+      <div class="glass kpi"><div class="big" data-to="400" data-pre="AED +" data-suf=" M">AED +400 M</div><div class="lab">of annual revenue if capacity doubles</div><span class="tag target">Scenario assumption</span></div>
+    </div>
+    <p class="fine">Fictional bank, synthetic data. This briefing reflects the author's own views. It isn't official Microsoft documentation, legal advice or regulatory advice. Regulatory positions were checked against public sources in October and November 2026; confirm each one with your own Legal, Compliance and Sharia functions. Background photo: AI-generated illustration with no documentary value.</p>
+  </div>
+  <div class="cue" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chevron_down"/></svg></div>
+</section>
+
+<main>
+
+<!-- PART 1 -->
+<section class="divider p1" id="part-1" data-part="1">
+  <div class="wrap">
+    <p class="big rv pop">01</p>
+    <h2 class="rv">The business</h2>
+    <p class="rv" style="--d:120ms">How a bank reasons, how a letter of credit works, and why examiners read documents, not goods.</p>
+    <div class="parts rv" style="--d:240ms"><span class="on">The business</span><span>Islamic finance</span><span>The regulator</span><span>The design</span><span>Before you go</span></div>
+  </div>
+</section>
+
+<section class="sec p1" id="essentials" data-part="1">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The essentials</p>
+      <h2>Read faster, without losing control</h2>
+      <p class="lede">Before you defend an architecture for agentic trade finance, you need to understand the business it serves and the rules that constrain it. A bank isn't a typical cloud customer: it holds a licence, answers to a supervisor that can audit its suppliers, and must replay every decision years after the fact.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-building_bank"/></svg></span><h3>The client</h3><p>A fictional Islamic bank in Dubai trading across the UAE, Saudi Arabia, Pakistan and Türkiye. Sponsors: Head of Wholesale Banking, Chief Compliance Officer, Sharia board.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-document_search"/></svg></span><h3>The business</h3><p>Examining the documents of every letter of credit and Murabaha transaction against ICC rules, Sharia and sanctions.</p></div>
+      <div class="tile hl"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><h3>The project</h3><p>Five specialised agents prepare the work; examiners, the Sharia board and Compliance keep the decisions.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield_lock"/></svg></span><h3>The constraints</h3><p>Data and inference stay in the UAE, every agent is treated as a regulated model, and every decision is provable.</p></div>
+    </div>
+
+    <div class="split mt">
+      <div class="rv left">
+        <p class="lbl">The business case</p>
+        <p class="prose">In the scenario, fee income is capped at about AED 900 million a year by how fast examiners can read. Doubling capacity without hiring would add roughly AED 400 million.</p>
+        <p class="small">All figures are hypothetical assumptions of the fictional scenario, not projections.</p>
+      </div>
+      <div class="grid g3 stagger">
+        <div class="tile"><div class="num" data-to="44" data-pre="+" data-suf="%">+44%</div><p>revenue if capacity doubles</p></div>
+        <div class="tile"><div class="num" data-to="6000" data-pre="AED ">AED 6,000</div><p>of fees per document</p></div>
+        <div class="tile"><div class="num">18–24×</div><p>faster: under 4 h against 72 to 96 h</p></div>
+        <div class="tile"><div class="num" data-to="900" data-pre="AED " data-suf=" M">AED 900 M</div><p>annual fee income today, capped by reading speed</p></div>
+        <div class="tile warn"><div class="num" data-to="33" data-pre="AED " data-suf=" M">AED 33 M</div><p>of revenue foregone for every month of delay</p></div>
+        <div class="tile"><div class="num" data-to="5">5</div><p>specialised agents, people keep every decision</p></div>
+      </div>
+    </div>
+
+    <div class="mt rv">
+      <p class="lbl">Why now</p>
+      <div class="chips">
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-lock_closed"/></svg>PDPL implementing regulations expected</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>CBUAE AML scrutiny of trade finance stepped up since 2025</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-flash_flow"/></svg>Same-day examination is the regional benchmark</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec p1" id="bank" data-part="1">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The banking world in brief</p>
+      <h2>A bank reasons in risks and proofs</h2>
+      <p class="lede">For an architect coming from other industries, a bank is first a risk-management business that operates under licence. Four traits shape every technical choice.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-certificate"/></svg></span><h3>It is regulated</h3><p>Its licence comes from the Central Bank of the UAE (CBUAE), which can audit the bank and its providers, cloud included.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield_checkmark"/></svg></span><h3>It stays accountable</h3><p>Outsourcing doesn't transfer responsibility: the bank answers for the cloud services and AI models it uses.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-people_team"/></svg></span><h3>It separates roles</h3><p>The business takes the risk, Risk and Compliance control it, Internal Audit verifies. Whoever prepares never approves.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg></span><h3>It proves everything</h3><p>Each decision must be explainable and replayable, with its evidence, for at least five years.</p></div>
+    </div>
+    <div class="split mt">
+      <div class="pyr stagger" aria-label="Three lines of defence">
+        <div class="tier t1"><b>3 · Internal audit</b><span>Verifies independently</span></div>
+        <div class="tier t2"><b>2 · Control functions</b><span>Risk, Compliance, Sharia control</span></div>
+        <div class="tier t3"><b>1 · The business</b><span>Trade-finance operations take the risk</span></div>
+      </div>
+      <div class="rv right">
+        <p class="lbl">Three lines of defence</p>
+        <p>The CBUAE generally prohibits outsourcing control functions (Outsourcing Regulation, Art 8.2) and requires access to the service provider (Art 5). The four-eyes rule means no one prepares and approves the same step. Records must be kept for at least five years (Cabinet Resolution No. 134 of 2025, Art 25).</p>
+        <p class="punch mt-s">Who decided? With which version? On what evidence?</p>
+        <p class="small mt-s">Every technical choice must hold up in front of an auditor who asks these three questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec p1" id="letter-of-credit" data-part="1">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Trade finance</p>
+      <h2>The letter of credit replaces trust</h2>
+      <p class="lede">A seller and a buyer far apart don't trust each other. The buyer's bank commits to paying the seller if the documents presented comply with the terms of the credit. That commitment is the letter of credit (LC), or documentary credit: the central instrument of trade finance.</p>
+    </div>
+    <div class="flowx anim" style="--n:6">
+      <div class="rail" aria-hidden="true"><i></i><b></b></div>
+      <div class="nodes stagger">
+        <div class="node"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg><em>1</em></span><b>Contract</b><span>Buyer and seller agree to pay by LC</span></div>
+        <div class="node"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-building_bank"/></svg><em>2</em></span><b>Issuance</b><span>Our bank issues the LC (SWIFT MT700): its promise to pay</span></div>
+        <div class="node"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-vehicle_ship"/></svg><em>3</em></span><b>Shipment</b><span>The seller ships and receives the bill of lading</span></div>
+        <div class="node"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><em>4</em></span><b>Presentation</b><span>B/L, invoice and certificates go to the bank</span></div>
+        <div class="node hl"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-document_search"/></svg><em>5</em></span><b>Examination</b><span>The bank checks compliance within 5 banking days</span><span class="here">The project acts here</span></div>
+        <div class="node"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-payment"/></svg><em>6</em></span><b>Payment</b><span>Compliant: the bank pays. Otherwise: one refusal notice</span></div>
+      </div>
+    </div>
+    <div class="split mt">
+      <div class="rv left">
+        <p class="lbl">Vocabulary the rules use</p>
+        <div class="chips">
+          <span class="chip"><b>Applicant</b> = the buyer</span>
+          <span class="chip"><b>Beneficiary</b> = the seller</span>
+          <span class="chip"><b>Issuing bank</b> = our bank</span>
+          <span class="chip"><b>MT700</b> = SWIFT issuance message</span>
+        </div>
+      </div>
+      <div class="rv right prose">
+        <p>The bill of lading (B/L) is both the carrier's receipt and the title that lets its holder collect the goods. The bank can use it as collateral or, in Islamic finance, to prove that it owns the goods.</p>
+        <p class="small">Public example: the proof of concept presented by Microsoft, ANZ, HSBC and Lloyds at Sibos 2025 analysed an MT700 and flagged currency and amount mismatches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec p1" id="documents" data-part="1">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The core of the business</p>
+      <h2>Documents, not goods</h2>
+      <p class="lede">The examiner compares each document with the letter of credit and with the other documents presented.</p>
+    </div>
+    <div class="split">
+      <figure class="photo tall rv zoom" style="margin:0"><img src="assets/containers-crane.jpeg" alt="A gantry crane lifting a shipping container beside a stacked container ship at dusk" loading="lazy"><figcaption>AI-generated illustration</figcaption></figure>
+      <div>
+        <div class="grid g3 stagger">
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-vehicle_ship"/></svg></span><h3>Bill of lading</h3><p>Shipment and ownership of the goods</p></div>
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></span><h3>Commercial invoice</h3><p>Amount, currency and description</p></div>
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-ribbon"/></svg></span><h3>Certificates</h3><p>Origin, inspection and quality</p></div>
+        </div>
+        <div class="tile warn mt-s rv">
+          <div class="donut anim">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gradDonut" x1="0" x2="1"><stop offset="0" stop-color="#D12ACA"/><stop offset="1" stop-color="#F2711C"/></linearGradient></defs><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" cx="60" cy="60" r="54"/></svg>
+            <div>
+              <div class="pct" data-to="20" data-suf="%">20%</div>
+              <h3 class="mt-s">One transaction in five has a discrepancy</h3>
+              <p>A <b>discrepancy</b> is any inconsistency: an amount or currency that differs from the credit, a shipment after the latest date, a conflicting description. That's the most delicate step to judge, and the slowest.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid g2 mt-s stagger">
+          <div class="chip"><b>UCP 600, Art 5</b> Banks deal with documents, not goods</div>
+          <div class="chip"><b>Art 14(a)</b> Examination on the documents alone, on their face</div>
+          <div class="chip"><b>Art 14(d)</b> Data may differ but must not conflict</div>
+          <div class="chip"><b>ISBP 821</b> (2023) Examination practice, replaces ISBP 745</div>
+        </div>
+        <p class="small mt-s">Discrepancy examples come from common practice, not from the bank's statistics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec p1" id="icc-rules" data-part="1">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The ICC rules</p>
+      <h2>Five ICC rules, five design requirements</h2>
+      <p class="lede">Each rule from the International Chamber of Commerce (ICC) translates into a concrete requirement on the design.</p>
+    </div>
+    <div class="colhead rv" aria-hidden="true"><span>Rule</span><span>What it says</span><span></span><span>What it imposes on the design</span></div>
+    <div class="rules stagger mt-s">
+      <div class="rule"><span class="ref">UCP 600, Arts 5 and 14(a)</span><span class="says">The bank decides on the documents alone, as they appear.</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="does">The examination agent sees only the credit and the documents; vessels and prices go to screening.</span></div>
+      <div class="rule"><span class="ref">UCP 600, Art 14(d); ISBP 821</span><span class="says">Data may differ but must never conflict.</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="does">Every discrepancy cites a UCP article and an ISBP paragraph, verified in code.</span></div>
+      <div class="rule"><span class="ref">UCP 600, Art 14(b)</span><span class="says">At most five banking days after presentation.</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="does">One clock per presentation, a calendar per place, escalation on days 2, 3 and 4.</span></div>
+      <div class="rule"><span class="ref">UCP 600, Art 16</span><span class="says">A single refusal notice listing every discrepancy, or preclusion.</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="does">A complete list in one pass; the notice is sent only after the examiner agrees.</span></div>
+      <div class="rule"><span class="ref">ICC copyright</span><span class="says">No AI mining of ICC texts without written permission.</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="does">ICC and AAOIFI licences obtained before indexing the search corpus.</span></div>
+    </div>
+    <div class="callout warn mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg>
+      <p><b>Preclusion is the key risk.</b> Under UCP 600, Art 16(f), if the bank misses either the deadline or the single-notice rule, it can no longer claim that the documents don't comply. eUCP 2.1 (in force since 1 July 2023) governs electronic presentations, which are out of scope for the first version.</p>
+    </div>
+    <div class="chips mt-s rv">
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg>A deterministic workflow owns clocks and approval gates</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-book_open"/></svg>Licensed, versioned corpus with citations checked in code</span>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section class="divider p2" id="part-2" data-part="2">
+  <div class="wrap">
+    <p class="big rv pop">02</p>
+    <h2 class="rv">Islamic finance</h2>
+    <p class="rv" style="--d:120ms">Selling instead of lending, and the Sharia governance that keeps the last word.</p>
+    <div class="parts rv" style="--d:240ms"><span>The business</span><span class="on">Islamic finance</span><span>The regulator</span><span>The design</span><span>Before you go</span></div>
+  </div>
+</section>
+
+<section class="sec p2" id="murabaha" data-part="2">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <div class="head rv left">
+          <p class="eyebrow">Islamic finance</p>
+          <h2>Sell a good rather than lend</h2>
+          <p class="lede">Interest (<i>riba</i>) is prohibited, and financing must be backed by real assets. A Murabaha finances a purchase through a sale: the bank discloses its cost and margin, and the customer pays later (AAOIFI Shari'ah Standard No. 8).</p>
+        </div>
+        <p class="rv">In an import Murabaha financed by a letter of credit (AAOIFI Standard No. 14, 3/5/2), the bank must buy from the supplier, own the goods and bear their risk before selling them to the customer.</p>
+      </div>
+      <figure class="photo tall rv zoom" style="margin:0;max-height:440px"><img src="assets/lattice-screen.jpeg" alt="A carved stone lattice screen with a geometric star pattern casting shadows, a mosque visible through it" loading="lazy"><figcaption>AI-generated illustration</figcaption></figure>
+    </div>
+    <div class="chev mt stagger">
+      <div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg></span><b>1 · Promise to buy</b><span>The customer promises to buy the goods from the bank</span></div>
+      <div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-building_retail_money"/></svg></span><b>2 · Purchase by the bank</b><span>The bank buys from the supplier, paying through the LC</span></div>
+      <div class="hl"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><b>3 · Ownership and risk</b><span>The bank owns the goods and bears their risk</span></div>
+      <div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg></span><b>4 · Murabaha sale</b><span>The bank sells at cost plus margin, paid later</span></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="tile rv left">
+        <h3>What the system checks: the order of dated events</h3>
+        <div class="seq mt-s"><span class="ev"><svg class="ic" aria-hidden="true"><use href="#i-calendar_ltr"/></svg>Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Ownership</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Sale</span><span class="verdict ok"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-checkmark_circle"/></svg>Compliant</span></div>
+        <div class="seq mt-s"><span class="ev bad">Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Sale</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Ownership</span><span class="verdict no"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-dismiss_circle"/></svg>Sold before owning</span></div>
+      </div>
+      <div class="tile hl rv right">
+        <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg></span>
+        <h3>Checked in code, decided by people</h3>
+        <p>Selling before owning makes the structure non-compliant, so the sequence check runs in code, not in a model. A bill of lading made out to the bank's order is one way to prove possession, so the data model timestamps every event. The agent drafts the memo; the Sharia board decides.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec p2" id="sharia" data-part="2">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Sharia governance</p>
+      <h2>The Sharia board has the last word</h2>
+      <p class="lede">Sharia governance in the UAE is layered, from a national authority down to each bank's own board.</p>
+    </div>
+    <div class="split">
+      <div class="pyr stagger">
+        <div class="tier t1"><b>Higher Sharia Authority (HSA)</b><span>Attached to the CBUAE (Decree-Law No. 6 of 2025, Art 24); its resolutions and fatwas bind Islamic banks</span></div>
+        <div class="tier t2"><b>AAOIFI standards</b><span>Mandatory minimum in the UAE since 1 September 2018 (HSA Resolution 18/3/2018); any deviation goes to the HSA</span></div>
+        <div class="tier t3"><b>The bank's Sharia board</b><span>Issues fatwas and approves every structure; internal Sharia control and internal and external Sharia audit verify afterwards</span></div>
+      </div>
+      <div>
+        <p class="lbl rv">What AAOIFI Standard No. 14 imposes</p>
+        <div class="grid g2 stagger">
+          <div class="tile"><span class="clause">3/1/3</span><p>No prohibited goods and no interest, even implicit (discounting).</p></div>
+          <div class="tile"><span class="clause">3/3/1</span><p>Fees cover actual costs; the guarantee itself isn't priced.</p></div>
+          <div class="tile"><span class="clause">3/7/2 to 3/7/4</span><p>No discounting of accepted bills and no negotiation below face value.</p></div>
+          <div class="tile"><span class="clause">3/7/1</span><p>Any credit subject to UCP carries a clause: Sharia prevails, no interest applies.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+      <p><b>For the design:</b> a versioned AAOIFI and HSA corpus, an agent that drafts the memo while the board signs it, and fees calculated in code without pricing the guarantee. The annual Sharia report confirms compliance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="divider p3" id="part-3" data-part="3">
+  <div class="wrap">
+    <p class="big rv pop">03</p>
+    <h2 class="rv">The regulator</h2>
+    <p class="rv" style="--d:120ms">Seven families of rules, a material cloud outsourcing, data that stays home, regulated models and four legal clocks.</p>
+    <div class="parts rv" style="--d:240ms"><span>The business</span><span>Islamic finance</span><span class="on">The regulator</span><span>The design</span><span>Before you go</span></div>
+  </div>
+</section>
+
+<section class="sec p3" id="landscape" data-part="3">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The regulatory landscape</p>
+      <h2>Seven families of rules apply</h2>
+      <p class="lede">They carry different legal force, and the design must respect all of them at once.</p>
+    </div>
+    <div class="legend rv">
+      <span><i style="background:#0000B3"></i>Binding regulations (central bank, AML, PDPL)</span>
+      <span><i style="background:#0E9F6E"></i>Standards made mandatory (AAOIFI, through the HSA)</span>
+      <span><i style="background:#F2711C"></i>Contractual rules (ICC, in every credit)</span>
+      <span><i style="background:#D12ACA"></i>Supervisory guidance (AI note, TBML guidance)</span>
+    </div>
+    <div class="grid g4 mt-s stagger">
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><h3>Central bank and outsourcing</h3><p class="texts">Decree-Law No. 6 of 2025; Outsourcing Regulation 14/2021</p><div class="imp"><span>Cloud</span><span>Localisation</span><span>Contracts</span><span>Prior approval</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-data_trending"/></svg></span><h3>Model risk and AI</h3><p class="texts">Model Management Standards 2022; AI guidance note, 11 February 2026</p><div class="imp"><span>Inventory</span><span>Validation</span><span>Human oversight</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield_error"/></svg></span><h3>AML/CFT and sanctions</h3><p class="texts">Decree-Law No. 10 of 2025; Resolutions 134/2025 and 74/2020; TBML guidance</p><div class="imp"><span>Screening</span><span>Freezes</span><span>Reporting</span><span>Records</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg></span><h3>Sharia governance</h3><p class="texts">Decree-Law No. 6 of 2025, Art 24; HSA 18/3/2018; AAOIFI 8 and 14</p><div class="imp"><span>Who decides</span><span>Prohibited structures</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-document_text"/></svg></span><h3>ICC trade rules</h3><p class="texts">UCP 600; ISBP 821; eUCP 2.1</p><div class="imp"><span>Examination standard</span><span>Deadlines</span><span>Refusal notice</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-lock_closed"/></svg></span><h3>Personal data</h3><p class="texts">PDPL (Decree-Law No. 45 of 2021); CBUAE confidentiality</p><div class="imp"><span>Region</span><span>Deployment type</span><span>Logs</span><span>DPIA</span></div></div>
+      <div class="tile reg"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-payment"/></svg></span><h3>Payments and resilience</h3><p class="texts">AML rules for wire transfers; SWIFT CSCF; CBUAE operational risk</p><div class="imp"><span>Payment controls</span><span>Continuity</span><span>Recovery</span></div></div>
+      <div class="tile hl"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-building_bank"/></svg></span><h3>Assumption</h3><p>An onshore bank licensed by the CBUAE. An entity in the DIFC or ADGM would change both the regulator and the data protection law.</p></div>
+    </div>
+    <div class="callout warn mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><b>The law changed in 2025.</b> Federal Decree-Law No. 6 of 2025 replaced the Central Bank law (No. 14 of 2018) from 16 September 2025, and Decree-Law No. 10 of 2025 replaced the AML law (No. 20 of 2018) from 14 October 2025. Don't cite the 2018 decree-laws anymore.</p>
+    </div>
+    <p class="small mt-s rv">The PDPL excludes banking data governed by its own legislation, and most sources reported its implementing regulations as still unpublished in mid-2026. The UAE Data Office was folded into the new AI and Data Authority in June 2026.</p>
+  </div>
+</section>
+
+<section class="sec p3" id="outsourcing" data-part="3">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Central bank and cloud</p>
+      <h2>The cloud is a material outsourcing</h2>
+      <p class="lede">The Outsourcing Regulation for Banks (Circular No. 14 of 2021, in force since 15 July 2021) almost certainly classifies the Azure platform and its models as a material outsourcing. Each requirement maps to a design response.</p>
+    </div>
+    <div class="pairs stagger">
+      <div class="pair"><div class="req"><b>Prior approval</b><span>Board approval and the CBUAE's prior non-objection</span></div><div class="link"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></div><div class="resp"><svg class="ic" aria-hidden="true"><use href="#i-target_arrow"/></svg>The non-objection file sits on the critical path to production</div></div>
+      <div class="pair"><div class="req"><b>Data in the UAE</b><span>System of record and confidential data stay in the UAE (Arts 6.1, 6.3)</span></div><div class="link"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></div><div class="resp"><svg class="ic" aria-hidden="true"><use href="#i-globe_location"/></svg>UAE North, UAE Central for recovery, enforced by Azure Policy</div></div>
+      <div class="pair"><div class="req"><b>Non-delegable control</b><span>Risk, Compliance and audit can't be outsourced (Art 8.2)</span></div><div class="link"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></div><div class="resp"><svg class="ic" aria-hidden="true"><use href="#i-people_team"/></svg>The bank operates the agents and decides; Microsoft provides the platform</div></div>
+      <div class="pair"><div class="req"><b>Right to audit</b><span>CBUAE access to data and to the provider; incidents notified (Arts 4, 5)</span></div><div class="link"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></div><div class="resp"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Financial Services Amendment, outsourcing register, alerts to the incident process</div></div>
+      <div class="pair"><div class="req"><b>Exit</b><span>Another provider, back in-house, or stop; on-premises isn't mandated (Standards 2.1, 2.2)</span></div><div class="link"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></div><div class="resp"><svg class="ic" aria-hidden="true"><use href="#i-arrow_exit"/></svg>Open formats, a model gateway, a manual fallback inside the UAE</div></div>
+    </div>
+    <p class="prose mt rv">Customer data leaving the UAE would require the CBUAE's approval and the customer's written consent (Art 6.3). On the contract side, the Microsoft Financial Services Amendment grants the regulator examination and audit rights, alongside the Data Protection Addendum. For an Islamic bank, the outsourcing itself must stay Sharia-compliant (Art 10).</p>
+
+    <h3 class="mt rv">Exit strategy: three ways out, data stays home</h3>
+    <div class="grid g3 mt-s stagger">
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg></span><h3>Another provider</h3><p>Transfer the activity without undue delay (§ 2.1, point 3).</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-building_bank"/></svg></span><h3>Back to the bank</h3><p>Bring it in-house; on-premises is an option, not a mandate.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg></span><h3>Stop the activity</h3><p>Without significant disruption, with contingency plans prepared before outsourcing (§ 2.2).</p></div>
+    </div>
+    <p class="prose mt-s rv">The contract guarantees access to all data, including on termination (Art 5.2), and the CBUAE can require the end of a non-compliant or overly risky outsourcing (Art 11.3). The Enabling Technologies guidelines (principle 2.19, §§ 3.66 to 3.69) expect an exit plan for each material cloud outsourcing, including a forced exit. Whatever the route, data stays in the UAE (Art 6.1).</p>
+    <div class="chips rv">
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>Exports in open formats</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-apps_list"/></svg>Portable Agent Framework code</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-layer"/></svg>Models behind standard APIs</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-book_open"/></svg>Corpus kept in source form</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg>Exit rehearsed on a sample</span>
+      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>Open-weight models at the bank as an option</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec p3" id="residency" data-part="3">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Data residency</p>
+      <h2>Data and inference stay in the UAE</h2>
+      <p class="lede">Residency rules translate into concrete Azure choices, enforced by policy rather than by good intentions.</p>
+    </div>
+    <div class="geo anim rv zoom">
+      <span class="border"><svg class="ic" aria-hidden="true"><use href="#i-globe_location"/></svg>United Arab Emirates border</span>
+      <div class="regions">
+        <div class="region prod">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg>UAE North (Dubai)</h3>
+          <p class="role">Production</p>
+          <div class="zones"><span>Zone 1</span><span>Zone 2</span><span>Zone 3</span></div>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Agents on Foundry Agent Service</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-layer"/></svg>Models on Regional Provisioned deployments</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>The bank's own storage and indexes</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg>Immutable evidence, kept 5 years or more</li>
+          </ul>
+        </div>
+        <div class="repl" aria-hidden="true"><span>Data copies</span><span class="line"></span></div>
+        <div class="region">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg>UAE Central (Abu Dhabi)</h3>
+          <p class="role">Recovery only</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>Copies of the data</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-dismiss_circle"/></svg>No AI model deployed</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg>Recovery falls back to manual examination</li>
+          </ul>
+        </div>
+      </div>
+      <div class="denied">
+        <span class="lbl">Denied by Azure Policy</span>
+        <span class="no"><svg class="ic" aria-hidden="true"><use href="#i-dismiss_circle"/></svg>Global</span>
+        <span class="no"><svg class="ic" aria-hidden="true"><use href="#i-dismiss_circle"/></svg>Data Zone</span>
+        <span class="no"><svg class="ic" aria-hidden="true"><use href="#i-dismiss_circle"/></svg>Batch</span>
+        <span class="no"><svg class="ic" aria-hidden="true"><use href="#i-dismiss_circle"/></svg>Web search</span>
+      </div>
+    </div>
+    <div class="grid g2 mt stagger">
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-globe_location"/></svg></span><h3>Regional inference</h3><p>Only regional deployments keep prompts and responses in the resource's geography. Global and Data Zone deployments can process them elsewhere, Batch is a Global type, and no Data Zone covers the UAE. Web search (Bing grounding) isn't used with customer data.</p></div>
+      <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h3>No review outside the UAE</h3><p>Abuse monitoring can store flagged prompts for human review by Microsoft. Modified abuse monitoring removes that storage (<code>ContentLogging=false</code>), and the design verifies the setting every day. Foundry Agent Service's standard setup keeps agent state in the bank's resources, with customer-managed keys and private networking.</p></div>
+    </div>
+    <div class="callout mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-calendar_ltr"/></svg>
+      <p><b>Findings as of 5 November 2026:</b> in UAE North, chat models were available only as Regional Provisioned deployments (GPT-4.1, GPT-5.1 and others); UAE Central had no Foundry model deployment; and creating new Azure AI Search services in UAE North was temporarily unavailable. Recheck all three before signing off the design.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec p3" id="model-risk" data-part="3">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Model risk and AI</p>
+      <h2>Every agent is a regulated model</h2>
+      <p class="lede">The CBUAE applies its Model Management Standards (2022) to every model used to make decisions: governance, data management, independent validation, performance monitoring and a model oversight committee.</p>
+    </div>
+    <div class="ladder anim stagger">
+      <div class="lvl"><span class="lv">L4</span><div><b>Autonomous</b><div class="meter"><i style="--w:100%"></i></div></div><p>Document extraction, admitted only with confidence thresholds, strict schemas and sampling.</p></div>
+      <div class="lvl"><span class="lv">L3</span><div><b>Acts within limits</b><div class="meter"><i style="--w:66%"></i></div></div><p>Sanctions screening (places freezes, never lifts them); settlement (pays after the examiner signs).</p></div>
+      <div class="lvl"><span class="lv">L2</span><div><b>Recommends</b><div class="meter"><i style="--w:33%"></i></div></div><p>UCP 600 examination and Sharia structuring: a person approves every proposal.</p></div>
+    </div>
+    <div class="split mt">
+      <div class="rv left">
+        <p class="lbl">The AI guidance note of 11 February 2026 adds</p>
+        <p class="prose">An inventory of AI systems (including those hosted by third parties), no model outside the bank's control, updates tested before use, continuous monitoring, an immediate human stop capability (6.f), human oversight proportionate to risk (7.a and 7.b), explainability and traceability, and no excessive dependence on a single provider.</p>
+      </div>
+      <div>
+        <p class="lbl rv">What the CBUAE expects of every agent</p>
+        <div class="checks stagger">
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>An inventory of all models and AI systems, with their risk level</div>
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>Independent validation before go-live and at every change</div>
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>Pinned versions, with no untested automatic updates</div>
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>Continuous monitoring of drift, bias and correction rates</div>
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>An immediate kill switch per agent, without losing the legal deadlines</div>
+          <div class="check"><svg class="ic" aria-hidden="true"><use href="#i-checkmark_circle"/></svg>Out of the human loop only for low risk, which must be justified for L4</div>
+        </div>
+      </div>
+    </div>
+    <p class="punch mt rv">The extraction agent is L4: the design must justify that its risk is low, and its outputs only feed decisions that people approve.</p>
+  </div>
+</section>
+
+<section class="sec p3" id="aml" data-part="3">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <div class="head rv left">
+          <p class="eyebrow">AML/CFT and sanctions</p>
+          <h2>A high money-laundering risk</h2>
+          <p class="lede">Trade finance is a known channel for money laundering, and four obligations dominate.</p>
+        </div>
+        <div class="grid g2 stagger">
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield_lock"/></svg></span><h3>Targeted sanctions</h3><p>Screen against the UAE and UN lists at every update and before every transaction; freeze within 24 hours; report to the EOCN within 5 business days.</p></div>
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-vehicle_ship"/></svg></span><h3>Trade-based laundering</h3><p>Controls on prices, quantities, routes, transshipments and dual-use goods, expected since 7 November 2025.</p></div>
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg></span><h3>Suspicious transactions</h3><p>The MLRO decides and reports to the financial intelligence unit; tipping off the customer is prohibited.</p></div>
+          <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg></span><h3>Traceability</h3><p>Replayable results, records kept at least 5 years, and the AML risk of new technologies assessed before launch.</p></div>
+        </div>
+      </div>
+      <figure class="photo tall rv zoom" style="margin:0"><img src="assets/dhows-creek.jpeg" alt="Two wooden dhows loaded with sacks and crates moored on Dubai Creek, with the Dubai skyline behind" loading="lazy"><figcaption>AI-generated illustration</figcaption></figure>
+    </div>
+    <p class="prose mt rv">The 2025 AML framework rests on Federal Decree-Law No. 10 of 2025 (in force since 14 October 2025) and Cabinet Resolution No. 134 of 2025: Arts 18, 19 and 22 on reporting and tipping off, Art 23 on high-risk countries, Art 24 on new technologies and Art 25 on records. Targeted sanctions follow Cabinet Decision No. 74 of 2020 and the EOCN and CBUAE guidance, covering the UAE local list and the UN consolidated list; the bank's policy may add the OFAC, EU and UK lists. Dual-use goods fall under Decree-Law No. 43 of 2021.</p>
+    <div class="night mt rv zoom">
+      <p class="eyebrow" style="color:#F4A7F0">Enforcement is real · 30 October 2026</p>
+      <div class="stats">
+        <div class="stat"><div class="v" data-to="200" data-pre="AED " data-suf=" M">AED 200 M</div><div class="k">fine on the branch of a foreign bank</div></div>
+        <div class="stat"><div class="v" data-to="500000" data-pre="AED ">AED 500,000</div><div class="k">personal fine for its chief executive</div></div>
+        <div class="stat"><div class="v" data-to="300000" data-pre="AED ">AED 300,000</div><div class="k">personal fine for its MLRO</div></div>
+      </div>
+      <p style="margin:0">In June 2026, another branch was fined AED 20 million. Neither case concerns the bank in this scenario.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec p3" id="clocks" data-part="3">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">The legal deadlines</p>
+      <h2>Four clocks drive every file</h2>
+      <p class="lede">They're workflow requirements, not model requirements.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="tile clock"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></span><h3>Examination target</h3><div class="when" data-to="4" data-pre="&lt; " data-suf=" h">&lt; 4 h</div><dl><dt>Starts at</dt><dd>Presentation; measured and published daily</dd><dt>If missed</dt><dd>Capacity and revenue: the promise made to customers</dd></dl></div>
+      <div class="tile clock miss warn"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield_lock"/></svg></span><h3>Asset freeze</h3><div class="when" data-to="24" data-suf=" h">24 h</div><dl><dt>Starts at</dt><dd>A potential sanctions match; freeze without delay</dd><dt>If missed</dt><dd class="m">Breach of targeted financial sanctions</dd></dl></div>
+      <div class="tile clock miss warn"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><h3>Report to the EOCN</h3><div class="when" data-to="5" data-suf=" days">5 days</div><dl><dt>Starts at</dt><dd>A potential sanctions match (business days)</dd><dt>If missed</dt><dd class="m">Regulatory breach</dd></dl></div>
+      <div class="tile clock miss warn glow"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><h3>Decision on documents</h3><div class="when" data-to="5" data-suf=" days">5 days</div><dl><dt>Starts at</dt><dd>The day after presentation (banking days, Art 14(b))</dd><dt>If missed</dt><dd class="m">No refusal possible anymore (Art 16(f))</dd></dl></div>
+    </div>
+    <p class="lbl mt rv">The UCP banking-day clock, with a calendar per place of presentation</p>
+    <div class="days stagger">
+      <div class="day"><b>Day 0</b><span>Presentation</span></div>
+      <div class="day"><b>Day 1</b><span>Examination starts</span></div>
+      <div class="day esc"><b>Day 2</b><span>Escalation</span><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
+      <div class="day esc"><b>Day 3</b><span>Escalation</span><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
+      <div class="day esc"><b>Day 4</b><span>Escalation</span><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
+      <div class="day due"><b>Day 5</b><span>Decision deadline</span></div>
+    </div>
+    <div class="callout imp mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+      <p><b>The clocks live in the deterministic workflow (Durable Functions).</b> They escalate on days 2, 3 and 4 and survive both a regional failover and a fallback to manual examination in UAE Central.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PART 4 -->
+<section class="divider p4" id="part-4" data-part="4">
+  <div class="wrap">
+    <p class="big rv pop">04</p>
+    <h2 class="rv">The design</h2>
+    <p class="rv" style="--d:120ms">Agents prepare, people decide, and six principles follow from everything above.</p>
+    <div class="parts rv" style="--d:240ms"><span>The business</span><span>Islamic finance</span><span>The regulator</span><span class="on">The design</span><span>Before you go</span></div>
+  </div>
+</section>
+
+<section class="sec p4" id="who-decides" data-part="4">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Who decides what</p>
+      <h2>Agents prepare, people decide</h2>
+      <p class="lede">The extraction agent structures the fields, then three specialised agents work in parallel, each handing its result to the person who owns the decision.</p>
+    </div>
+    <div class="sup rv"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg><b>Transaction supervisor</b>, one per LC: launches the checks, tracks the clocks, never approves.</div>
+    <div class="tree">
+      <div class="box data rv" style="--i:0"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-document_text"/></svg></span><div><b>Documents presented</b><span>B/L, invoice, certificates</span></div></div>
+      <div class="vwire"></div>
+      <div class="sideflow rv" style="--i:1">
+        <div class="box agent"><span class="lv">L4</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><div><b>Extraction agent</b><span>Autonomous, within thresholds</span></div></div>
+        <div class="side"><div class="hwire"></div><span class="mini">Uncertain fields go to a person</span></div>
+      </div>
+      <div class="vwire"></div>
+      <div class="bus" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="col">
+          <div class="vwire"></div>
+          <div class="box agent rv" style="--i:2"><span class="lv">L2</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-document_search"/></svg></span><div><b>UCP 600 examination</b><span>Recommends</span></div></div>
+          <div class="vwire"></div>
+          <div class="box person rv" style="--i:4"><span class="gate">G1</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg></span><div><b>Examiner</b><span>Approves each discrepancy and the refusal notice</span></div></div>
+          <div class="vwire"></div>
+          <div class="box agent rv" style="--i:6"><span class="lv">L3</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-payment"/></svg></span><div><b>Settlement agent</b><span>Pays only after the examiner signs</span></div></div>
+        </div>
+        <div class="col">
+          <div class="vwire"></div>
+          <div class="box agent rv" style="--i:2"><span class="lv">L2</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg></span><div><b>Sharia structuring</b><span>Recommends, drafts the memo</span></div></div>
+          <div class="vwire"></div>
+          <div class="box person rv" style="--i:4"><span class="gate">G2</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-people_team"/></svg></span><div><b>Sharia board</b><span>Approves the Murabaha structure</span></div></div>
+        </div>
+        <div class="col">
+          <div class="vwire"></div>
+          <div class="box agent rv" style="--i:2"><span class="lv">L3</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-shield_lock"/></svg></span><div><b>Sanctions screening</b><span>Places freezes, never lifts them</span></div></div>
+          <div class="vwire"></div>
+          <div class="box person rv" style="--i:4"><span class="gate">G3</span><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-shield_checkmark"/></svg></span><div><b>Compliance</b><span>Lifts freezes; the MLRO reports</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="keys rv"><span><i style="border-color:#8A8FB8"></i>Data</span><span><i style="border-color:#6A2BD9"></i>Agent</span><span><i style="border-color:#0000B3;background:#0000B3"></i>Person who decides</span></div>
+    <p class="lbl mt rv">Four approval gates</p>
+    <div class="gates stagger">
+      <div class="gatec"><span class="g">G1</span><p>Discrepancies and the refusal notice, owned by the examiner</p></div>
+      <div class="gatec"><span class="g">G2</span><p>The Murabaha structure, owned by the Sharia board</p></div>
+      <div class="gatec"><span class="g">G3</span><p>Lifting a freeze, owned by Compliance</p></div>
+      <div class="gatec"><span class="g">G4</span><p>A second approval above a threshold</p></div>
+    </div>
+    <div class="callout mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg>
+      <p><b>No agent identity holds an approval right.</b> Approvals are signed with the approver's identity and verified by the systems that act on them. The suspicious transaction report stays in the AML case-management tool, out of the agents' reach and owned by the MLRO.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec p4" id="principles" data-part="4">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">What the context imposes</p>
+      <h2>Six architecture principles follow</h2>
+      <p class="lede">Each principle answers a family of requirements and structures eighteen design decisions and a traceability matrix covering fifty requirements.</p>
+    </div>
+    <div class="grid g3 stagger">
+      <div class="tile pr"><div class="n">01</div><h3>Data and inference stay in the UAE</h3><p>The system of record and confidential data don't leave the country.</p></div>
+      <div class="tile pr"><div class="n">02</div><h3>Agents propose, the workflow disposes</h3><p>UCP and sanctions deadlines can't depend on a model.</p></div>
+      <div class="tile pr hl glow"><div class="n" style="color:#fff;background:none;-webkit-text-fill-color:#fff">03</div><h3>People decide, permissions prove it</h3><p>Control functions can't be delegated, not even to an AI.</p></div>
+      <div class="tile pr"><div class="n">04</div><h3>Deterministic where the law demands consistency</h3><p>Screening, the Murabaha sequence and citations are verified in code.</p></div>
+      <div class="tile pr"><div class="n">05</div><h3>Every agent is a governed model</h3><p>Inventory, validation, pinned versions and a kill switch for each one.</p></div>
+      <div class="tile pr"><div class="n">06</div><h3>Evidence is a product</h3><p>Each presentation produces a sealed file kept for at least five years.</p></div>
+    </div>
+    <p class="punch mt rv">When you defend the design, link each principle to the rule that imposes it and to the alternative you rejected.</p>
+  </div>
+</section>
+
+<!-- PART 5 -->
+<section class="divider p5" id="part-5" data-part="5">
+  <div class="wrap">
+    <p class="big rv pop">05</p>
+    <h2 class="rv">Before you go</h2>
+    <p class="rv" style="--d:120ms">What to confirm with the bank, what a reviewer will ask, and the vocabulary to master.</p>
+    <div class="parts rv" style="--d:240ms"><span>The business</span><span>Islamic finance</span><span>The regulator</span><span>The design</span><span class="on">Before you go</span></div>
+  </div>
+</section>
+
+<section class="sec p5" id="open-questions" data-part="5">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">What remains to confirm</p>
+      <h2>Eight questions to ask the bank</h2>
+      <p class="lede">Each one can change the design, so they belong in the discovery workshop, before the architecture is frozen.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="tile q"><span class="n">1</span><h3>Which legal entity?</h3><p>An onshore licence is assumed; a DIFC or ADGM entity would change the regulator and the data law.</p></div>
+      <div class="tile q"><span class="n">2</span><h3>Where does the non-objection stand?</h3><p>Status with the CBUAE for Microsoft cloud, and the expected timeline for this new use of AI.</p></div>
+      <div class="tile q"><span class="n">3</span><h3>Which sanctions lists?</h3><p>Beyond the UAE and UN lists: OFAC, EU, UK and the corridor countries.</p></div>
+      <div class="tile q"><span class="n">4</span><h3>What does the Sharia board expect?</h3><p>Format, evidence and signature of AI-drafted memos.</p></div>
+      <div class="tile q"><span class="n">5</span><h3>Are the ICC and AAOIFI licences secured?</h3><p>UCP 600, ISBP 821 and AAOIFI standards in the search index.</p></div>
+      <div class="tile q"><span class="n">6</span><h3>Which Azure capacity?</h3><p>AI Search, provisioned model capacity and access to UAE Central.</p></div>
+      <div class="tile q"><span class="n">7</span><h3>What is the PDPL scope?</h3><p>Data under the PDPL or under banking law, and who owns the impact assessment.</p></div>
+      <div class="tile q"><span class="n">8</span><h3>Which exit strategy?</h3><p>The CBUAE doesn't require on-premises; does the bank's own policy go further?</p></div>
+    </div>
+    <p class="prose mt rv">Other open points affect sizing and integration: documents per presentation and the hourly load profile, the screening engine's interface (list-version timestamps and replay), whether the payment hub and core banking can verify signed approvals, second-approval thresholds, the existing SIEM, retention beyond five years, and electronic presentations (eUCP) and electronic bills of lading.</p>
+    <div class="callout tip rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+      <p><b>In front of any reviewer,</b> separate what is established from what is assumed, and say how you'll verify it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec p5" id="review-questions" data-part="5">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Prepare the review</p>
+      <h2>Six questions you should be able to answer</h2>
+      <p class="lede">A design review will probe the choices that the context forces. Open each one to check your answer.</p>
+    </div>
+    <div class="rv">
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>Why not a cheaper Global deployment?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>Inference could leave the UAE. That would require the CBUAE's approval and the written consent of every customer. As of November 2026, a Global deployment cost roughly USD 1 per PTU-hour against about USD 2 for a regional one, but the saving doesn't survive the residency rule.</p></div></details>
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>Why doesn't AI decide on sanctions?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>Sanctions results must be consistent and replayable. The deterministic screening engine decides; the model normalises names and explains matches.</p></div></details>
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>What happens after five banking days?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>The bank can no longer rely on the discrepancies (UCP 600, Art 16(f)) and must honour the presentation.</p></div></details>
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>Why must the bank own the goods?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>A Murabaha is a sale, and you can only sell what you own (AAOIFI Standards No. 8 and No. 14, 3/5/2).</p></div></details>
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>Does an L4 agent comply with the AI guidance note?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>Yes, provided its risk stays low: confidence thresholds, strict schemas and sampling, and its outputs only feed decisions that people approve.</p></div></details>
+      <details class="qa"><summary><svg class="ic" aria-hidden="true"><use href="#i-question_circle"/></svg>What if UAE North goes down?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>Availability zones absorb a zone failure, and data is recovered in UAE Central. With no model there, examination continues manually with the clocks intact.</p></div></details>
+      <details class="qa bonus"><summary><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>Bonus: must the bank be able to return on-premises?<svg class="ic chev-i" aria-hidden="true"><use href="#i-chevron_down"/></svg></summary><div class="ans"><p>No. The CBUAE requires a documented, executable exit: to another provider, back to the bank, or by stopping the activity without disruption, with data staying in the UAE (Outsourcing Standards for Banks, §§ 2.1 and 2.2; Outsourcing Regulation, Art 6.1). The immediate fallback is manual examination; after that, portable code and data allow the platform to be rehosted.</p><p>If pressed, recall that the CBUAE can require the end of an outsourcing (Art 11.3), which is why the exit plan is rehearsed and not only written. The design aims for a feasible exit, not a free one.</p></div></details>
+    </div>
+    <div class="callout tip mt rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+      <p><b>Rephrase the question before answering it,</b> separate the known from the assumed, and prefer "I don't know, here is how I would verify it" to bluffing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec p5" id="glossary" data-part="5">
+  <div class="wrap">
+    <div class="head rv left">
+      <p class="eyebrow">Annex</p>
+      <h2>The acronyms to know</h2>
+    </div>
+    <label class="search rv"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Filter the glossary</span><input id="gl-q" type="search" placeholder="Filter the glossary, for example Murabaha" autocomplete="off"></label>
+    <div class="gls stagger">
+      <div class="gl"><b>AAOIFI</b><span>Accounting and Auditing Organization for Islamic Financial Institutions; its standards are mandatory in the UAE</span></div>
+      <div class="gl"><b>ADGM</b><span>Abu Dhabi Global Market, a financial free zone with its own regulator</span></div>
+      <div class="gl"><b>B/L</b><span>Bill of lading: proof of shipment and title to the goods</span></div>
+      <div class="gl"><b>CBUAE</b><span>Central Bank of the UAE, the bank's supervisor</span></div>
+      <div class="gl"><b>DIFC</b><span>Dubai International Financial Centre, a financial free zone with its own regulator</span></div>
+      <div class="gl"><b>Discrepancy</b><span>A document's non-compliance with the letter of credit</span></div>
+      <div class="gl"><b>EOCN</b><span>Executive Office for Control and Non-Proliferation, in charge of targeted sanctions</span></div>
+      <div class="gl"><b>eUCP</b><span>Supplement to UCP for electronic presentations</span></div>
+      <div class="gl"><b>FIU</b><span>Financial intelligence unit, which receives suspicious transaction reports</span></div>
+      <div class="gl"><b>HSA</b><span>Higher Sharia Authority, attached to the Central Bank</span></div>
+      <div class="gl"><b>ISBP 821</b><span>International Standard Banking Practice for the examination of documents (2023)</span></div>
+      <div class="gl"><b>L2, L3, L4</b><span>Agent autonomy levels: recommends, acts within limits, autonomous</span></div>
+      <div class="gl"><b>LC</b><span>Letter of credit (documentary credit): the bank's promise to pay</span></div>
+      <div class="gl"><b>MLRO</b><span>Money Laundering Reporting Officer, who files suspicious transaction reports with the FIU</span></div>
+      <div class="gl"><b>MT700</b><span>SWIFT message that issues a letter of credit</span></div>
+      <div class="gl"><b>Murabaha</b><span>A sale at disclosed cost plus margin, paid later</span></div>
+      <div class="gl"><b>PDPL</b><span>UAE Federal Personal Data Protection Law (2021)</span></div>
+      <div class="gl"><b>PTU</b><span>Provisioned throughput unit for Azure models</span></div>
+      <div class="gl"><b>Riba</b><span>Interest, prohibited in Islamic finance</span></div>
+      <div class="gl"><b>STR</b><span>Suspicious transaction report</span></div>
+      <div class="gl"><b>TBML</b><span>Trade-based money laundering</span></div>
+      <div class="gl"><b>TFS</b><span>Targeted financial sanctions: freezing assets without delay</span></div>
+      <div class="gl"><b>UCP 600</b><span>ICC rules for documentary credits (2007 revision)</span></div>
+      <div class="gl"><b>WORM</b><span>Write once, read many: storage that can't be modified</span></div>
+    </div>
+    <p id="gl-none" class="small mt-s" hidden>No term matches this filter.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols2">
+      <div>
+        <h2>Legal notice</h2>
+        <p>This briefing describes the context of a fictional scenario. It isn't legal, regulatory, Sharia or other professional advice, and it doesn't represent Microsoft's view of how any regulation applies. The bank and every figure attributed to it are fictional and don't represent any real customer or deployment.</p>
+        <p>References to UAE law, CBUAE regulation, ICC rules and AAOIFI standards summarise the author's reading of public sources in October and November 2026. Confirm every regulatory point with your own Legal, Compliance and Sharia functions before you rely on it. Azure facts, regional availability and prices change often; recheck them before any decision.</p>
+        <p>Microsoft, Azure and the other Microsoft product names are trademarks of the Microsoft group of companies. Other product names are the trademarks of their respective owners. The photographs are AI-generated illustrations with no documentary value.</p>
+        <p>Read the plain version in <a href="article.md">article.md</a> and the design itself in <a href="../Article/article.md">Autonomy is a permission, not a prompt</a>.</p>
+      </div>
+      <div>
+        <h2>References</h2>
+        <ol>
+          <li>ICC, Uniform Customs and Practice for Documentary Credits (UCP 600), Arts 5, 14 and 16; International Standard Banking Practice (ISBP 821, 2023); eUCP 2.1.</li>
+          <li>UAE Federal Decree-Law No. 6 of 2025, Art 24; Higher Sharia Authority Resolution No. 18/3/2018; AAOIFI Shari'ah Standards No. 8 (Murabahah) and No. 14 (Documentary Credit).</li>
+          <li>UAE Federal Decree-Law No. 10 of 2025; Cabinet Resolution No. 134 of 2025, Arts 18, 19, 22 to 25; Cabinet Decision No. 74 of 2020; Federal Decree-Law No. 43 of 2021 on dual-use goods; CBUAE Guidance on Trade-Based Money Laundering and Illicit Transshipment (2025).</li>
+          <li>CBUAE, Model Management Standards (2022): <a href="https://rulebook.centralbank.ae/en/entiresection/4893">rulebook.centralbank.ae</a>; CBUAE AI Guidance Note (11 February 2026).</li>
+          <li>CBUAE, Outsourcing Regulation for Banks (Circular No. 14 of 2021) and Outsourcing Standards for Banks: <a href="https://rulebook.centralbank.ae/en/rulebook/outsourcing-regulation-banks">rulebook.centralbank.ae</a></li>
+          <li>WAM news agency, CBUAE enforcement announcement, 30 October 2026: <a href="https://www.wam.ae/en/article/c3051du-cbuae-imposes-financial-penalty-aed200000000">wam.ae</a></li>
+          <li>UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (PDPL).</li>
+          <li>Microsoft Learn, Deployment types for Microsoft Foundry Models: <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types">learn.microsoft.com</a></li>
+          <li>Microsoft Learn, Durable Functions overview: <a href="https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview">learn.microsoft.com</a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="credit">Icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, MIT License. Animations respect your system's reduced-motion setting.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-chevron_down"/></svg></button>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  document.querySelectorAll('.stagger').forEach((g) => {
+    [...g.children].forEach((c, i) => {
+      c.classList.add('rv');
+      if (!c.style.getPropertyValue('--i')) c.style.setProperty('--i', Math.min(i, 10));
+    });
+  });
+
+  const fmt = (n, dec) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const label = (el, v) => { el.textContent = (el.dataset.pre || '') + fmt(v, +(el.dataset.dec || 0)) + (el.dataset.suf || ''); };
+  const count = (el, wait = 250) => {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const to = +el.dataset.to;
+    if (reduce) { label(el, to); return; }
+    const t0 = performance.now() + wait, dur = 1500;
+    const step = (t) => {
+      const p = Math.max(0, Math.min(1, (t - t0) / dur));
+      label(el, to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!reduce) document.querySelectorAll('[data-to]').forEach((el) => label(el, 0));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      if (el.dataset.to) count(el);
+      el.querySelectorAll('[data-to]').forEach((c) => count(c));
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv, .anim').forEach((el) => io.observe(el));
+  document.querySelectorAll('.hero [data-to]').forEach((c) => count(c, 800));
+
+  const bar = document.querySelector('.progress i');
+  const nav = document.getElementById('topnav');
+  const top = document.getElementById('totop');
+  const onScroll = () => {
+    const h = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    const past = scrollY > innerHeight * 0.6;
+    nav.classList.toggle('show', past);
+    top.classList.toggle('show', past);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  const links = [...document.querySelectorAll('.topnav a[data-part]')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle('on', a.dataset.part === e.target.dataset.part));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main [data-part]').forEach((s) => spy.observe(s));
+
+  const q = document.getElementById('gl-q');
+  const none = document.getElementById('gl-none');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.gl').forEach((c) => {
+      const match = !v || c.textContent.toLowerCase().includes(v);
+      c.hidden = !match;
+      if (match) shown += 1;
+    });
+    none.hidden = shown > 0;
+  });
+})();
+</script>
+</body>
+</html>
