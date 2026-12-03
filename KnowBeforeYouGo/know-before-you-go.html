@@ -68,7 +68,7 @@ h3{font-size:20px;color:var(--blue);margin:0 0 6px;line-height:1.25}
 p{margin:0 0 14px}
 .prose{max-width:860px}
 .prose p{color:#2B2B3B}
-.mt{margin-top:34px}.mt-s{margin-top:18px}
+.mt{margin-top:34px!important}.mt-s{margin-top:18px!important}
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:34px;align-items:start}
@@ -83,7 +83,7 @@ p{margin:0 0 14px}
 .tile.hl{background:linear-gradient(135deg,var(--blue) 0%,var(--accent2) 60%,var(--accent) 130%);border-top-color:transparent;color:#fff}
 .tile.hl h3,.tile.hl p{color:#fff}.tile.hl .badge{background:rgba(255,255,255,.18);color:#fff}
 .tile.warn{background:#FFF5FE;border-top-color:var(--pink)}.tile.warn h3{color:var(--pinkd)}
-.num{font-size:44px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-size:44px;font-weight:800;line-height:1.1;padding-bottom:.06em;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .small{font-size:14.5px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:22px;padding:6px 14px;font-size:15px;color:var(--navy);box-shadow:0 3px 10px rgba(13,0,97,.06)}
@@ -124,10 +124,10 @@ p{margin:0 0 14px}
 .bub .ic{--s:32px}
 .bub em{position:absolute;top:-6px;right:-8px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--accent2);border-radius:10px;padding:1px 7px}
 .node b{display:block;font-size:17px;color:var(--navy);margin-top:10px;line-height:1.2}
-.node span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
+.node>span:not(.bub):not(.here){display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
 .node.hl .bub{background:linear-gradient(135deg,var(--blue),var(--accent));border-color:transparent;color:#fff}
 .node.hl .bub em{background:var(--pink)}
-.here{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--pink),#F2711C);border-radius:10px;padding:3px 10px}
+.here{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:#fff;background:linear-gradient(90deg,var(--pink),#F2711C);border-radius:10px;padding:3px 10px}
 .flowx.pinkish .bub{border-color:var(--accent);color:var(--accent)}
 
 /* rows: rule -> design */
@@ -154,9 +154,9 @@ p{margin:0 0 14px}
 .chev>div:first-child{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);padding-left:22px}
 .chev .badge{margin-bottom:6px}
 .chev b{display:block;font-size:17px;color:var(--blue)}
-.chev span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
+.chev>div>span:not(.badge){display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
 .chev>div.hl{background:linear-gradient(135deg,var(--blue),var(--accent2) 60%,var(--accent))}
-.chev>div.hl b,.chev>div.hl span{color:#fff}.chev>div.hl .badge{background:rgba(255,255,255,.18);color:#fff}
+.chev>div.hl b,.chev>div.hl>span:not(.badge){color:#fff}.chev>div.hl .badge{background:rgba(255,255,255,.18);color:#fff}
 
 /* sequence check */
 .seq{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -165,7 +165,7 @@ p{margin:0 0 14px}
 .seq .ev .ic{--s:18px}
 .seq .to{color:#8A8FB8}.seq .to .ic{--s:18px}
 .verdict{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;margin-left:6px}
-.verdict.ok{color:#0B6B3A}.verdict.no{color:#B0189F}
+.verdict.vok{color:#0B6B3A}.verdict.vno{color:#B0189F}
 
 /* pyramid */
 .pyr{display:grid;gap:10px;justify-items:center}
@@ -247,7 +247,7 @@ p{margin:0 0 14px}
 
 /* clocks */
 .clock{text-align:left}
-.clock .when{font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1;margin:6px 0 4px;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock .when{font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1.1;padding-bottom:.08em;margin:6px 0 0;background:linear-gradient(90deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .clock dl{margin:12px 0 0;display:grid;gap:8px;font-size:14.5px}
 .clock dt{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .clock dd{margin:0;color:#3B3B4B}
@@ -262,15 +262,15 @@ p{margin:0 0 14px}
 
 /* decision tree */
 .tree{position:relative;display:grid;justify-items:center;gap:0}
-.box{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(13,0,97,.08);min-width:260px;max-width:340px}
+.box{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(13,0,97,.08);width:min(100%,320px)}
 .box .bub{width:52px;height:52px;border-width:2px;flex:none}
 .box .bub .ic{--s:24px}
-.box b{display:block;color:var(--navy);font-size:16.5px;line-height:1.2}
-.box span{display:block;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.box>div>b{display:block;color:var(--navy);font-size:16.5px;line-height:1.2}
+.box>div>span{display:block;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 .box.agent .bub{border-color:#6A2BD9;color:#6A2BD9}
 .box.person{background:linear-gradient(135deg,var(--blue),var(--accent2));border:none}
 .box.person .bub{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);color:#fff}
-.box.person b,.box.person span{color:#fff}
+.box.person>div>b,.box.person>div>span{color:#fff}
 .box.data .bub{border-color:#8A8FB8;color:#5B6BBF}
 .box .lv{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--pink),#F2711C);border-radius:10px;padding:2px 9px}
 .box .gate{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:800;color:var(--blue);background:#fff;border-radius:10px;padding:2px 9px;box-shadow:0 2px 6px rgba(13,0,97,.2)}
@@ -281,7 +281,7 @@ p{margin:0 0 14px}
 .mini{font-size:13.5px;font-weight:600;color:var(--muted);background:#fff;border:1px dashed #B9BCD6;border-radius:12px;padding:6px 12px}
 .bus{position:relative;width:calc(200% / 3);height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 12px);background-size:24px 3px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;justify-items:center}
-.col{display:grid;justify-items:center}
+.col{display:grid;justify-items:center;align-content:start}
 .sup{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;padding:12px 18px;border-radius:14px;background:#F6F3FE;border:1px solid #DCD0FA;color:var(--navy);font-size:15px}
 .sup .ic{--s:22px;color:var(--accent2)}
 .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -680,8 +680,8 @@ footer .credit{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,25
     <div class="grid g2 mt">
       <div class="tile rv left">
         <h3>What the system checks: the order of dated events</h3>
-        <div class="seq mt-s"><span class="ev"><svg class="ic" aria-hidden="true"><use href="#i-calendar_ltr"/></svg>Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Ownership</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Sale</span><span class="verdict ok"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-checkmark_circle"/></svg>Compliant</span></div>
-        <div class="seq mt-s"><span class="ev bad">Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Sale</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Ownership</span><span class="verdict no"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-dismiss_circle"/></svg>Sold before owning</span></div>
+        <div class="seq mt-s"><span class="ev">Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Ownership</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev">Sale</span><span class="verdict vok"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-checkmark_circle"/></svg>Compliant</span></div>
+        <div class="seq mt-s"><span class="ev bad">Promise</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Purchase</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Sale</span><span class="to"><svg class="ic" aria-hidden="true"><use href="#i-arrow_right"/></svg></span><span class="ev bad">Ownership</span><span class="verdict vno"><svg class="ic" aria-hidden="true" style="--s:20px"><use href="#i-dismiss_circle"/></svg>Sold before owning</span></div>
       </div>
       <div class="tile hl rv right">
         <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg></span>
@@ -958,7 +958,7 @@ footer .credit{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,25
       <h2>Agents prepare, people decide</h2>
       <p class="lede">The extraction agent structures the fields, then three specialised agents work in parallel, each handing its result to the person who owns the decision.</p>
     </div>
-    <div class="sup rv"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg><b>Transaction supervisor</b>, one per LC: launches the checks, tracks the clocks, never approves.</div>
+    <div class="sup rv"><svg class="ic" aria-hidden="true"><use href="#i-arrow_sync"/></svg><span><b>Transaction supervisor</b>, one per LC: launches the checks, tracks the clocks, never approves.</span></div>
     <div class="tree">
       <div class="box data rv" style="--i:0"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-document_text"/></svg></span><div><b>Documents presented</b><span>B/L, invoice, certificates</span></div></div>
       <div class="vwire"></div>

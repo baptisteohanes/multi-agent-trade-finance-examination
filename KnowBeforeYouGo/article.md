@@ -10,6 +10,9 @@
 
 *AI-generated illustration. It has no documentary value.*
 
+> [!TIP]
+> For an animated, illustrated version of this briefing, open [know-before-you-go.html](./know-before-you-go.html) in a browser.
+
 Before you defend an architecture for agentic trade finance, you need to understand the business it serves and the rules that constrain it. A bank isn't a typical cloud customer. It holds a licence, it answers to a supervisor that can audit its suppliers, and it must be able to replay every decision years after the fact.
 
 This briefing covers the context behind the companion article, [Autonomy is a permission, not a prompt](../Article/article.md), and the proof of concept in this repository. It explains, in order, how a bank reasons, how a letter of credit works, what Islamic finance adds, which UAE regulations apply, and which architecture principles follow from all of them. It ends with the open questions to raise with the bank and the questions a design review is most likely to ask.

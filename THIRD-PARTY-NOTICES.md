@@ -7,7 +7,7 @@ The project itself is licensed under the MIT licence in [LICENSE](LICENSE). That
 | Component | Location | Terms | Status |
 |-----------|----------|-------|--------|
 | DejaVu fonts | `Demo/data/generator/fonts/` | See [LICENSE-DejaVu.txt](Demo/data/generator/fonts/LICENSE-DejaVu.txt) | Included with its licence text |
-| Fluent UI System Icons | `Demo/src/workbench/web/src/` | MIT, see [LICENSE-fluentui-system-icons.txt](Demo/src/workbench/web/src/LICENSE-fluentui-system-icons.txt) | Included with its licence text |
+| Fluent UI System Icons | `Demo/src/workbench/web/src/` and the inline icon sprite in `KnowBeforeYouGo/know-before-you-go.html` | MIT, see [LICENSE-fluentui-system-icons.txt](Demo/src/workbench/web/src/LICENSE-fluentui-system-icons.txt) | Included with its licence text |
 | Azure architecture icons | `Demo/docs/schematics/icons/` and the draw.io, SVG and PNG diagram files that embed them (listed below) | Microsoft icon terms, **not** the MIT licence | Microsoft material, not covered by this repository's MIT licence. See the section below |
 
 ## Microsoft Azure architecture icons
