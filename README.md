@@ -20,6 +20,7 @@
   <a href="#what-is-this">What is this</a> ·
   <a href="#why-this-design">Why this design</a> ·
   <a href="#architecture">Architecture</a> ·
+  <a href="#design-documentation">Design documentation</a> ·
   <a href="#scenarios">Scenarios</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#cost">Cost</a> ·
@@ -27,7 +28,11 @@
   <a href="#more">More</a>
 </p>
 
-The is repo is the companion to the Azure Infrastructure Blog published here : [techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802)
+This repo is the companion to the article [Autonomy is a permission, not a prompt](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802) on the Microsoft Tech Community.
+
+* [Agentic Trade Finance](https://baptisteohanes.github.io/agentictradefinance/) tells the story, the design, the proof and the trust case as a visual site, with the recorded journeys.
+* [Know before you go](https://baptisteohanes.github.io/knowbeforeyougo/) gives the trade finance, Islamic finance and UAE regulation context to read first.
+* [Architecture Design](Architecture%20Design/README.md) holds the target design as Markdown files.
 
 ## What is this?
 
@@ -48,7 +53,7 @@ The word Accelerator means a starting point to study and adapt. It is not a prod
 > [!WARNING]
 > This is a demo for a sandbox tenant. All data is synthetic: companies, people, vessels, accounts, sanctions entries, prices and the FX table are fictional. It is not validated, not compliant and not production-ready, and it must not be deployed into a production tenant or used with real data. The full six-agent estate has not been deployed end to end. The rulebook is an original paraphrase, not a published standard. Nothing here is financial, legal, regulatory or compliance advice. It comes with no warranty and no support commitment (see [LICENSE](LICENSE)).
 
-## The story behind : grow trade finance without delegating trust
+## The story behind: grow trade finance without delegating trust
 
 ![1796202913920](image/README/1796202913920.png)Consider a trade-finance examiner on a Monday morning. A documentary pack arrives: an invoice, a bill of lading, a certificate of origin and Murabaha contracts. The customer needs the transaction to move. The examiner must reconcile the documents. Compliance must investigate a possible name match. The Sharia board must establish whether the sequence supports the proposed structure.
 
@@ -80,13 +85,14 @@ This demo is a working proof of concept using synthetic data and simulated bank 
 
 The sponsorship request is therefore for a bounded, stage-gated validation programme, jointly owned by Wholesale Banking, Compliance, Sharia governance, Technology and Model Risk.
 
-### Success should be measured in banking terms:
+### Success should be measured in banking terms
 
-Shorter end-to-end turnaround, including human review.
-Discrepancy detection at least as reliable as the agreed examiner baseline.
-Useful, traceable evidence for Compliance and Sharia decisions.
-Demonstrated prevention of unauthorised releases and stale approvals.
-A credible cost per correctly examined presentation.
+* Shorter end-to-end turnaround, including human review
+* Discrepancy detection at least as reliable as the agreed examiner baseline
+* Useful, traceable evidence for Compliance and Sharia decisions
+* Demonstrated prevention of unauthorised releases and stale approvals
+* A credible cost per correctly examined presentation
+
 Progression to live use should depend on those results and the bank’s required approvals—not on the quality of a demonstration.
 
 ### The decision
@@ -114,7 +120,7 @@ The rules named here are a fictional scenario's reading of them, not regulatory 
 
 The six agents are five specialists and `tf-supervisor`, which summarises a case from a read-only projection. The case itself is run by the deterministic workflow, not by an agent.
 
-Each agent version is meant to be treated as a model: registered, pinned, validated, run in shadow, monitored through examiner overrides, with a kill switch. The figure shows that design. The demo implements the per-agent stop and re-arm control (two of three kill-switch layers; identity disable is not implemented) and the `modelowner` persona. It does not claim the registry, the evaluation pipeline, shadow runs or periodic tests (see the [deviation register](Demo/docs/architecture/deviations.md)).
+Each agent version is meant to be treated as a model: registered, pinned, validated, run in shadow, monitored through examiner overrides, with a kill switch. The figure shows that design. The demo implements the per-agent stop and re-arm control (two of three kill-switch layers; identity disable is not implemented) and the `modelowner` persona. It does not claim the registry, the evaluation pipeline, shadow runs or periodic tests (see [Target design and prototype](Architecture%20Design/02-architecture.md#target-design-and-prototype) and [Model risk and evaluation](Architecture%20Design/06-model-risk-and-evaluation.md)).
 
 ![Workflow for one presentation, with parallel checks, four human gates and legal clocks](Article/assets/figure-3-presentation-workflow.png)
 
@@ -145,12 +151,6 @@ Details: [architecture.md](Demo/docs/architecture/architecture.md) and the [sche
 
 A presentation moves through these states: `RECEIVED → EXTRACTED → UNDER_EXAMINATION → AWAITING_DECISIONS → CLEARED → RELEASED | REFUSED → SEALED`. Four human gates sit on the path, and each decision is signed in the workbench and verified by the system that acts on it.
 
-<p align="center">
-  <a href="Documentation/assets/figure-3-presentation-workflow.png"><img src="Documentation/assets/figure-3-presentation-workflow-readme.png" width="1000" alt="Design view of one presentation: intake, three parallel checks, four human gates with their legal clocks, release or refusal, and a sealed decision record."></a>
-</p>
-
-<p align="center"><em>Design view of the workflow. It also shows the design's service target of under four hours to examiner-ready, which is a design aim and not a result of this demo. The demo differs from the design in the ways listed under <a href="#limitations">Limitations</a>. Section references inside the figure point to the authors' design document, which is not included in this published copy. In the figure, L2, L3 and L4 are autonomy levels: at L2 an agent recommends and a person decides; at L3 it acts only within limits set in code and by signed approvals; at L4 it acts on its own within automated checks and its output still feeds a decision that a person signs.</em></p>
-
 | Gate | Signer             | Decision                        | What it signs off                                                                                  | Why a person                                                                                                   |
 | ---- | ------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | G1   | Examiner           | `approve` or `refuse`       | Documentary examination, after review of every extracted field                                     | The examiner, not an agent, decides whether documents comply and approves any refusal within five banking days |
@@ -160,7 +160,25 @@ A presentation moves through these states: `RECEIVED → EXTRACTED → UNDER_EXA
 
 Each signature is a token bound to a hash of the evidence its signer saw, and the system that acts verifies it again. The payment hub is designed to refuse a release even when every signature is genuine if the fee quote has expired, a hold is open or its final re-screen returns a match, and the case then waits for a person. Scenario RL-3 covers this only as a partial proxy; the payment-hub check itself is not yet automated. When a fee quote expires, G4 is reopened with a fresh quote. A stored "approved" flag would not catch these cases.
 
+The endings, the clocks and each agent's tools are described in [Workflow, agents and gates](Architecture%20Design/03-workflow-agents-and-gates.md).
+
 </details>
+
+## Design documentation
+
+The target design, of which the demo implements a part, is in [Architecture Design](Architecture%20Design/README.md). The same content is on the [Agentic Trade Finance](https://baptisteohanes.github.io/agentictradefinance/) site.
+
+| File                                                                                      | What it covers                                                                                                    |
+|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [01 Context and decision rights](Architecture%20Design/01-context-and-decision-rights.md) | The five-day clock, who asks what, options considered, non-negotiable rules, what each agent may and can never do |
+| [02 Architecture](Architecture%20Design/02-architecture.md)                               | The six layers, services chosen and set aside, target design compared with the prototype                          |
+| [03 Workflow, agents and gates](Architecture%20Design/03-workflow-agents-and-gates.md)    | States, gates and clocks, approvals bound to evidence, one section per agent                                      |
+| [04 Trust controls](Architecture%20Design/04-trust-controls.md)                           | Identity, signed approvals, the journal, threats, secrets, Responsible AI, AML closure, accountability            |
+| [05 Resilience and operations](Architecture%20Design/05-resilience-and-operations.md)     | Zone resilience, residency, recovery options, operations targets                                                  |
+| [06 Model risk and evaluation](Architecture%20Design/06-model-risk-and-evaluation.md)     | Model-risk lifecycle, evaluation results, release thresholds                                                      |
+| [07 Cost, roadmap and scorecard](Architecture%20Design/07-cost-roadmap-and-scorecard.md)  | Target platform cost, payback, phases, roadmap, KPIs, decisions to start                                          |
+| [08 Decisions](Architecture%20Design/08-decisions.md)                                     | The twenty design decisions and the prototype's own decision records                                              |
+| [09 Reuse, lessons and sources](Architecture%20Design/09-reuse-lessons-and-sources.md)    | Where the pattern travels, lessons, risks, sources                                                                |
 
 ## Scenarios
 
@@ -173,13 +191,13 @@ The demo carries 52 scenarios, 23 critical and 29 best-effort. A scenario is a p
 
 The eleven personas are `tradeops`, `examiner`, `examlead`, `headops`, `sharia`, `compliance`, `approver2`, `payments`, `auditor`, `rm` and `modelowner`.
 
-After the demo is deployed, the user exeprience for an examiner would be like below :
+After the demo is deployed, the examiner's experience looks like this:
 
 ![HP-2 scenario - examiner experience](Assets/HP-2-user-journey.gif)
 
 ## What was measured
 
-After having deployed the POC in Sweden Central, backed by GPT-5.1 deployments as Global, and from the dataset embedded in the repository, that you can use yourself if needed, we get the following results. from a few sets of runs. They are prototype figures on synthetic data, from one run per scenario, not results from a production deployment, and they don't predict the performance of any other deployment.
+After having deployed the POC in Sweden Central, backed by GPT-5.1 deployments as Global, and from the dataset embedded in the repository, that you can use yourself if needed, we get the following results from a few sets of runs. They are prototype figures on synthetic data, from one run per scenario, not results from a production deployment, and they don't predict the performance of any other deployment.
 
 ![Stacked horizontal bars for scenarios HP-1, HP-2 and HP-4 showing extraction, examination and release time in seconds, with human gate sign-off shown as an open-ended green tail that is not counted](Article/assets/prototype-phase-chart.png)
 
@@ -261,9 +279,9 @@ The [folder map](Demo/README.md#folder-map) lists every part in more detail.
 * The resource-group budget teardown and the live job-log stream token are implemented and unit-tested only.
 * One critical scenario (RL-5) is evidenced by unit tests only.
 * Disaster recovery is not built yet
-* A Fabric Real-Time Intelligence overlay is design only and not built yet ([design note](Demo/docs/architecture/fabric-rti-design.md)).
+* A Fabric Real-Time Intelligence overlay is design only and not built yet.
 
-**Where the demo differs from the target design.** The design targets a bank in the UAE. This demo differs from it in these ways, which the [deviation register](Demo/docs/architecture/deviations.md) and [Known limitations and open items](Demo/README.md#known-limitations-and-open-items) record in full:
+**Where the demo differs from the target design.** The design targets a bank in the UAE. This demo differs from it in these ways, which [Target design and prototype](Architecture%20Design/02-architecture.md#target-design-and-prototype) and [Known limitations and open items](Demo/README.md#known-limitations-and-open-items) record in full:
 
 * Inference runs on Global Standard deployments in Sweden Central, outside the UAE, not on regional provisioned capacity
 * The approval key is software-protected in Key Vault, not HSM-backed
@@ -289,23 +307,24 @@ Test status, as seen in the authors' environment. Do not read "the repository is
 
 Documentation notes:
 
-* Model evaluation results are summarised under [Scenarios](#scenarios). The benchmark harness.
+* Model evaluation results are summarised in [Model risk and evaluation](Architecture%20Design/06-model-risk-and-evaluation.md).
 
 </details>
 
 ## More
 
-| What you need                          | Start here                                                                                                                                                              |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deploy the estate                      | [Deploy runbook](Demo/docs/runbook/deploy.md)                                                                                                                            |
-| Run a demonstration                    | [Demo-day runbook](Demo/docs/runbook/demo-day.md)                                                                                                                        |
-| Run the scenarios                      | [Scenario runner](Demo/docs/runbook/scenario-runner.md)                                                                                                                  |
-| Fix a problem                          | [Troubleshooting](Demo/docs/runbook/troubleshooting.md)                                                                                                                  |
-| Tear down                              | [Teardown guide](Demo/docs/runbook/teardown.md)                                                                                                                          |
-| Understand why it is designed this way | [Why this design](#why-this-design)                                                                                                                                      |
+| What you need                          | Start here                                                                                                                                                                 |
+|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Deploy the estate                      | [Deploy runbook](Demo/docs/runbook/deploy.md)                                                                                                                              |
+| Run a demonstration                    | [Demo-day runbook](Demo/docs/runbook/demo-day.md)                                                                                                                          |
+| Run the scenarios                      | [Scenario runner](Demo/docs/runbook/scenario-runner.md)                                                                                                                    |
+| Fix a problem                          | [Troubleshooting](Demo/docs/runbook/troubleshooting.md)                                                                                                                    |
+| Tear down                              | [Teardown guide](Demo/docs/runbook/teardown.md)                                                                                                                            |
+| Understand why it is designed this way | [Why this design](#why-this-design)                                                                                                                                        |
+| Read the target design                 | [Architecture Design](Architecture%20Design/README.md) and the [Agentic Trade Finance site](https://baptisteohanes.github.io/agentictradefinance/)                         |
 | Understand the design                  | [Architecture](Demo/docs/architecture/architecture.md), [interfaces](Demo/docs/architecture/interfaces.md), [security posture](Demo/docs/architecture/security-posture.md) |
-| Browse the scenarios                   | [Scenario catalogue](Demo/docs/scenarios.md)                                                                                                                             |
-| Report a vulnerability                 | [SECURITY.md](SECURITY.md)                                                                                                                                               |
+| Browse the scenarios                   | [Scenario catalogue](Demo/docs/scenarios.md)                                                                                                                               |
+| Report a vulnerability                 | [SECURITY.md](SECURITY.md)                                                                                                                                                 |
 
 To contribute or ask a question, open an issue or pull request on [the project repository](https://github.com/baptisteohanes/multi-agent-trade-finance-examination). Contributions are handled on a best-effort basis, and there is no support commitment.
 
@@ -316,5 +335,3 @@ The Microsoft Azure architecture icons in the schematics are Microsoft material 
 ## Licence
 
 [MIT](LICENSE) for original code, scripts and text. Third-party material is excluded, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-<upload-id></upload>
